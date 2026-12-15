@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yosoko Launcher</title>
+<style>
+:root{--bg:#141414;--panel:#1b1b1b;--panel2:#202020;--line:#2a2a2a;--ink:#fff;--mute:#9e9e9e;--sel:#4f7cc2;--selbg:#161e2c;
+ font-family:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;box-sizing:border-box}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #6a8fd0;outline-offset:1px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#2f2f2f;border-radius:6px}::-webkit-scrollbar-track{background:transparent}
+.app{height:100%;display:grid;grid-template-rows:58px 1fr 30px}
+.toolbar{display:flex;align-items:center;gap:12px;padding:0 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;background:none;border:0;padding:0;color:var(--ink)}
+.logo{width:30px;height:30px;border-radius:7px;display:block}
+.tbtns{display:flex;gap:8px;margin-left:10px;flex:1;flex-wrap:wrap}
+.tb,.px,.flat{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 14px;color:var(--ink)}
+.tb:hover,.px:hover:not(:disabled),.flat:hover:not(:disabled){background:#272727;border-color:#3a3a3a}
+.tb.on{background:#2a2a2a;border-color:#5a5a5a}
+.px.on{background:#fff;color:#000;border-color:#fff}
+.px.on:hover:not(:disabled){background:#eee}
+.acct{display:flex;align-items:center;gap:9px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:5px 12px 5px 6px}
+.acct:hover{background:#272727}
+#head{width:30px;height:30px;image-rendering:pixelated;border-radius:6px;display:block}
+.mute{color:var(--mute)}
+.body{display:grid;grid-template-columns:1fr 300px;min-height:0}
+.center{overflow:auto;padding:16px 18px;min-width:0}
+.pane{display:none}.pane.on{display:block}
+.pane h2{font-size:18px;font-weight:600;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.inst{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.inst:hover{background:#202020}
+.inst.sel{border-color:var(--sel);background:var(--selbg)}
+.seldot{position:absolute;top:10px;right:10px;width:12px;height:12px;border-radius:4px;background:var(--sel)}
+.ico{width:64px;height:64px;border-radius:12px;display:grid;place-items:center;font-size:28px;font-weight:700;color:#fff;margin-bottom:4px}
+.inst b{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.inst small{color:var(--mute)}
+.empty{color:var(--mute);margin-top:30px;text-align:center}
+.inspector{background:var(--panel);border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:9px;overflow:auto}
+.launch{background:#fff;color:#000;border:0;border-radius:10px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.launch b{font-size:17px;font-weight:600}.launch small{color:#555;font-size:13px}
+.launch:hover:not(:disabled){background:#eee}
+.launch:disabled{opacity:.75;cursor:default}
+.flat{text-align:center;width:100%}
+.kill{background:#2a1717;border-color:#5a2a2a;color:#e07a7a}.kill:hover:not(:disabled){background:#341c1c;border-color:#6a3232}
+.danger{color:#e07a7a}
+.bar{height:6px;background:#2a2a2a;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#fff;transition:width .15s}
+hr{border:0;border-top:1px solid var(--line);margin:3px 0;width:100%}
+.summary{margin-top:auto;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);font-size:13px;color:var(--mute)}
+.summary b{color:var(--ink);display:block;margin-bottom:4px}
+.status{display:flex;gap:10px;align-items:center;padding:0 14px;background:var(--panel);border-top:1px solid var(--line);color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden}
+.status .sp{margin-left:auto;overflow:hidden;text-overflow:ellipsis}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 3px;font-size:15px;font-weight:600}
+.card p,.card small{color:var(--mute)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card.row{margin-bottom:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.seg .px{padding:6px 12px}
+label{color:var(--mute);font-size:13px}.fld{display:block;margin:10px 0 4px}
+h3.sec{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:18px 0 8px;font-weight:600}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}.tg .px{min-width:72px}
+.msgline{color:var(--mute);margin:6px 0;min-height:18px;font-size:13px}
+select,input,textarea{width:100%;padding:9px 11px;font:inherit;color:#fff;background:#101010;border:1px solid var(--line);border-radius:8px}
+select:focus,input:focus,textarea:focus{border-color:#555}
+textarea{resize:vertical;font-size:13px}
+input[type=range]{padding:0;accent-color:#fff}
+.mod{display:flex;gap:14px;align-items:center}
+.mi{width:56px;height:56px;flex:none;border-radius:10px;background:#262626;object-fit:cover}
+.mt{flex:1;min-width:0}.md{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0 4px;color:#d0d0d0!important}
+.skin{display:flex;flex-direction:column;align-items:center}
+.cv{width:min(100%,320px);height:300px;touch-action:none;cursor:grab}.cv canvas{width:100%;height:100%;display:block}
+.tag{margin-top:4px;padding:3px 12px;background:#101010;border:1px solid var(--line);border-radius:8px}
+.sk{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center}
+#skn{color:var(--mute);min-height:18px;margin-top:4px}
+.crash{border:1px solid #6a4a1f;background:#221a0e;border-radius:10px;padding:12px 14px;margin:0 0 10px}
+.crash b{color:#ffb86b;display:block;margin-bottom:3px}.crash p{margin:0;color:#fff!important}.crash small{color:#d9b98a!important}
+.vh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}.vh h2{margin:0}
+#logpre{background:#0f0f0f;border:1px solid var(--line);border-radius:10px;padding:12px;height:calc(100vh - 330px);min-height:220px;overflow:auto;margin:0 0 10px;font:12px/1.5 "Cascadia Mono",Consolas,monospace;white-space:pre-wrap;word-break:break-word;color:#d6d6d6}
+.lgbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.62);display:grid;place-items:center;z-index:50;padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;width:min(440px,100%);max-height:92vh;overflow:auto}
+.mbox h2{font-size:17px;margin:0 0 6px}
+.mact{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.chk{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--ink)}.chk input{width:auto}
+@media (max-width:900px){
+  body{overflow:auto}.app{height:auto;min-height:100%;grid-template-rows:auto auto auto}
+  .toolbar{flex-wrap:wrap;padding:8px 12px}.tbtns{order:3;width:100%;margin:0}
+  .body{grid-template-columns:1fr}.inspector{border-left:0;border-top:1px solid var(--line)}
+  #logpre{height:320px}.status{flex-wrap:wrap;height:auto;padding:6px 12px}
+}
+
+[hidden]{display:none!important}
+.upd{display:flex;align-items:center;gap:10px;border:1px solid #2f4f86;background:#14213a;border-radius:10px;padding:10px 14px;margin-bottom:12px}.upd .sp{flex:1}
+.hbar{display:flex;gap:10px;margin-bottom:12px}.hbar input{flex:1}.hbar select{width:230px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#777}.dot.on{background:#59d36b}.dot.off{background:#c9605a}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.shots .sh{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0f0f0f}
+.shots img{width:100%;height:140px;object-fit:cover;display:block;cursor:pointer}.shots .sh div{padding:6px 8px;font-size:12px;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:6px}.shots .px{padding:2px 9px}
+.mview{margin-bottom:10px}
+
+</style>
+</head>
+<body data-view="home">
+<div class="app">
+  <header class="toolbar">
+    <button class="brand" id="tb-home" title="К сборкам"><img class="logo" src="data:image/png;base64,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" alt="Y"><span>Yosoko Launcher</span></button>
+    <nav class="tbtns">
+      <button class="tb" id="tb-add">+ Добавить сборку</button>
+      <button class="tb" data-v="mods">Моды</button>
+      <button class="tb" data-v="fr">Друзья</button>
+      <button class="tb" data-v="shots">Скриншоты</button>
+      <button class="tb" data-v="set">Настройки</button>
+      <button class="tb" data-v="logs">Логи</button>
+    </nav>
+    <button class="acct" id="acct" title="Аккаунт и скин"><canvas id="head" width="8" height="8"></canvas><span id="accn">Player</span><span class="mute">·</span><span class="mute" id="accs">Офлайн</span><span class="mute">▾</span></button>
+  </header>
+  <div class="body">
+    <main class="center">
+      <div class="upd" id="updbar" hidden><span id="updtxt"></span><span class="sp"></span><button class="px on" id="updgo">Скачать</button><button class="px" id="updlater">Позже</button></div>
+      <div class="pane on" id="p-home"><div class="hbar"><input id="isearch" placeholder="Поиск сборок" aria-label="Поиск сборок"><select id="isort" aria-label="Сортировка"><option value="name">По названию</option><option value="last">По последнему запуску</option><option value="ver">По версии</option></select></div><div id="grid-wrap"></div><p class="empty" id="empty" hidden>Сборок пока нет. Нажми «+ Добавить сборку».</p></div>
+
+    <div class="pane" id="p-mods">
+      <h2>Моды</h2>
+      <p id="minfo" class="msgline"></p>
+      <div class="seg mview" id="mview"><button class="px on" data-m="search">Поиск</button><button class="px" data-m="installed">Установлено</button><button class="px" data-m="worlds">Миры и копии</button></div>
+      <div class="seg" id="mkind"><button class="px on" data-k="mod">Моды</button><button class="px" data-k="resourcepack">Ресурспаки</button><button class="px" data-k="shader">Шейдеры</button><button class="px" data-k="world">Карты</button><button class="px" data-k="modpack">Модпаки</button></div>
+      <div id="mv-search">
+      <div class="seg" id="msrc"><button class="px on" data-s="mr">Modrinth</button><button class="px" data-s="cf">CurseForge</button></div>
+      <select id="msort" aria-label="Сортировка"><option value="downloads">Сначала популярные</option><option value="newest">Сначала новые</option><option value="updated">Недавно обновлённые</option></select>
+      <br><br>
+      <input id="q" placeholder="Поиск" aria-label="Поиск модов">
+      <p id="mstat" class="msgline"></p>
+      <div id="list"></div>
+      </div>
+      <div id="mv-inst" hidden>
+        <div class="row" style="margin-bottom:10px"><span id="instinfo" class="msgline"></span><button class="px" id="updcheck">Проверить обновления модов</button></div>
+        <div class="card" id="updres" hidden></div>
+        <div id="instlist"></div>
+      </div>
+      <div id="mv-worlds" hidden>
+        <h3 class="sec">Миры</h3><div id="wlist"></div>
+        <h3 class="sec">Резервные копии</h3><div id="blist"></div>
+        <p class="msgline" id="wmsg"></p>
+      </div>
+    </div>
+    <div class="pane" id="p-fr">
+      <h2>Друзья</h2>
+      <h3 class="sec">Поделиться сборкой</h3>
+      <div class="card">
+        <p class="msgline" id="frinfo"></p>
+        <label class="fld" for="fraddr">Адрес твоего мира (IP:порт), если друг будет заходить</label><input id="fraddr" placeholder="Например, 123.45.67.89:25565">
+        <br><button class="px on" id="frmake">Создать код</button>
+        <textarea id="frcode" rows="3" readonly hidden></textarea>
+        <br><button class="px" id="frcopy" hidden>Копировать код</button>
+        <p class="msgline" id="frmsg"></p>
+      </div>
+      <h3 class="sec">Добавить друга</h3>
+      <div class="card">
+        <label class="fld" for="frname">Имя друга</label><input id="frname" placeholder="Например, Саша">
+        <label class="fld" for="frin">Код от друга</label><textarea id="frin" rows="3" placeholder="YOSOKO1:..."></textarea>
+        <br><button class="px on" id="fradd">Добавить</button>
+        <p class="msgline" id="fraddmsg"></p>
+      </div>
+      <h3 class="sec">Мои друзья</h3>
+      <div id="frlist"></div>
+    </div>
+    <div class="pane" id="p-shots">
+      <div class="vh"><h2>Скриншоты</h2><button class="px" id="shotdir">Открыть папку</button></div>
+      <p class="msgline" id="shotinfo"></p>
+      <div class="shots" id="shotgrid"></div>
+    </div>
+    <div class="pane" id="p-serv">
+      <div class="vh"><h2>Серверы</h2><button class="px" id="srefresh">Обновить статус</button></div>
+      <div class="card">
+        <label class="fld" for="sn">Название</label><input id="sn" placeholder="Мой сервер">
+        <label class="fld" for="sa">Адрес</label><input id="sa" placeholder="play.example.com">
+        <br><button class="px on" id="sadd">Добавить</button>
+      </div>
+      <div id="slist"></div>
+    </div>
+    <div class="pane" id="p-set">
+      <h2>Настройки</h2>
+      <h3 class="sec">Аккаунт</h3>
+      <div class="card">
+        <div class="seg" id="acc"><button class="px" data-a="offline">Офлайн</button><button class="px" data-a="microsoft">Microsoft</button><button class="px" data-a="ely">Ely.by</button></div>
+        <label class="fld" for="nick">Ник (для офлайна)</label><input id="nick" value="Player">
+        <p class="msgline" id="secnote"></p>
+        <div id="elybox" hidden>
+          <label class="fld" for="elyl">Логин или e-mail Ely.by</label><input id="elyl" autocomplete="off">
+          <label class="fld" for="elyp">Пароль</label><input id="elyp" type="password" autocomplete="off">
+          <label class="fld" for="elyc">Код 2FA (если включён)</label><input id="elyc" autocomplete="off">
+          <br><button class="px on" id="elygo">Войти</button>
+          <p class="msgline" id="elystat">Бесплатный аккаунт на ely.by. Работает на серверах с поддержкой Ely.by или без проверки лицензии. Пароль не сохраняется.</p>
+        </div>
+        <div id="msbox" hidden>
+          <label class="fld" for="cid">Azure Client ID</label><input id="cid" placeholder="Вставь Client ID из Azure">
+          <br><button class="px" id="msgo">1. Открыть вход Microsoft</button>
+          <label class="fld" for="mslink">Адрес из браузера после входа</label><input id="mslink" placeholder="https://login.live.com/oauth20_desktop.srf?code=...">
+          <br><button class="px on" id="msok">2. Подтвердить</button>
+          <p class="msgline" id="msstat"></p>
+        </div>
+      </div>
+      <h3 class="sec">Скин</h3>
+      <div class="card skin">
+        <div class="cv" id="cv" aria-label="3D-модель персонажа"></div>
+        <div class="tag" id="tag">Player</div>
+        <div class="sk"><button class="px" id="upl">Загрузить скин</button><button class="px" id="rst">Сбросить</button><input type="file" id="file" accept="image/png" hidden></div>
+        <div class="seg" id="sm" style="margin:8px 0 0"><button class="px on">Обычный</button><button class="px">Узкие руки</button></div>
+        <small id="skn"></small>
+      </div>
+      <h3 class="sec">Игра</h3>
+      <div class="card">
+        <label class="fld" for="ram">Память: <b id="ramv">4</b> ГБ</label>
+        <input type="range" id="ram" min="1" max="16" value="4" style="padding:0">
+        <p class="msgline" id="ramwarn"></p>
+        <label class="fld" for="res">Окно игры</label>
+        <select id="res"><option>854×480</option><option>1280×720</option><option>1920×1080</option></select>
+        <label class="fld" for="jv">Путь к Java (пусто = авто)</label><input id="jv" placeholder="Автоматически">
+        <label class="fld" for="ja">Аргументы JVM</label><input id="ja" value="-XX:+UseG1GC">
+        <label class="fld" for="gd">Папка лаунчера</label><input id="gd" readonly>
+        <div class="tg"><span>Закрывать лаунчер после запуска</span><button class="px tog" data-k="close">Выкл</button></div>
+        <div class="tg"><span>Открывать лог при запуске игры</span><button class="px tog" data-k="console">Выкл</button></div>
+        <div class="tg"><span>Копировать миры перед обновлением модов</span><button class="px tog on" data-k="backup">Вкл</button></div>
+        <div class="tg"><span>Проверять файлы перед запуском</span><button class="px tog on" data-k="verify">Вкл</button></div>
+      </div>
+      <h3 class="sec">Лаунчер</h3>
+      <div class="card">
+        <label class="fld" for="lng">Язык</label><select id="lng"><option>Русский</option><option>English</option></select>
+        <label class="fld" for="cfk">CurseForge API-ключ (для вкладки Моды)</label><input id="cfk" type="password" placeholder="Ключ с console.curseforge.com">
+        <br><button class="px" id="cfchk">Проверить ключ</button>
+        <p class="msgline" id="cfstat"></p>
+        <div class="tg"><span>Проверять обновления при запуске</span><button class="px tog on" data-k="upd">Вкл</button></div>
+        <label class="fld" for="updrepo">Репозиторий GitHub для обновлений (владелец/репозиторий)</label><input id="updrepo" placeholder="myname/yosoko-launcher">
+        <br><button class="px" id="updchk">Проверить обновления</button><p class="msgline" id="updstat"></p>
+        <div class="tg"><span>Показывать снапшоты и старые бета-версии</span><button class="px tog" data-k="snaps">Выкл</button></div>
+      </div>
+    </div>
+    <div class="pane" id="p-logs">
+      <div class="vh"><h2>Лог игры</h2><div class="seg" id="lgtab" style="margin:0"><button class="px on" data-k="console">Консоль</button><button class="px" data-k="latest">latest.log</button><button class="px" data-k="crash">Отчёт о вылете</button></div></div>
+      <div class="crash" id="crashbox" hidden><b>Возможная причина вылета</b><p id="crashcause"></p><small id="crashdetail"></small></div>
+      <pre id="logpre"></pre>
+      <div class="lgbar"><button class="px on" id="lgcopy">Скопировать лог</button><button class="px" id="lgsave">Сохранить в файл</button><button class="px" id="lgclear">Очистить</button><button class="px" id="dgcopy">Отчёт: скопировать</button><button class="px" id="dgsave">Отчёт: сохранить</button><span class="msgline" id="lgmsg"></span></div>
+    </div>
+    </main>
+    <aside class="inspector">
+      <button class="launch" id="launch"><b id="lt">Запустить</b><small id="ls">Играть</small></button>
+      <div class="bar" id="lbar" hidden><i id="fill"></i></div>
+      <button class="flat kill" id="kill" hidden>Прервать</button>
+      <hr>
+      <button class="flat" id="i-edit">Редактировать</button>
+      <button class="flat" id="i-dup">Дублировать сборку</button>
+      <button class="flat" id="i-mods">Моды (Modrinth)</button>
+      <button class="flat" id="i-sync">Синхронизировать с другом</button>
+      <button class="flat" id="i-serv">Серверы</button>
+      <button class="flat" id="i-dir">Папка игры</button>
+      <button class="flat" id="i-export">Экспорт в файл (.mrpack)</button>
+      <button class="flat" id="i-log">Лог игры</button>
+      <button class="flat danger" id="i-del">Удалить</button>
+      <div class="summary" id="sum"></div>
+    </aside>
+  </div>
+  <footer class="status"><span id="st-n"></span><span>|</span><span id="st-ram"></span><span>|</span><span id="st-mc"></span><span class="sp" id="st-msg"></span></footer>
+</div>
+<div class="modal" id="modal" hidden><div class="mbox" id="mbox"></div></div>
+
+<script src="three.min.js"></script>
+<script>
+(function(){
+const RX=[
+ [/Нужна Java (\d+), а сейчас используется Java (\d+)\./g,'Java {1} is required, but Java {2} is in use.'],
+ [/\(сейчас (\d+) ГБ\)/g,'(currently {1} GB)'],
+ [/Нужен мод «([^»]+)» \(его требует «([^»]+)»\)\./g,'Mod “{1}” is required (needed by “{2}”).'],
+ [/Неизвестная ошибка \(код выхода: ([^)]+)\)\. Подробности в логе ниже/g,'Unknown error (exit code: {1}). Details are in the log below'],
+ [/CurseForge не принял ключ \(ошибка (\d+)\)\. Скопируй ключ целиком с console\.curseforge\.com \(раздел API Keys\) и нажми «Проверить ключ» в настройках\./g,'CurseForge did not accept the key (error {1}). Copy the whole key from console.curseforge.com (API Keys section) and click “Check key” in Settings.'],
+ [/Ключ не принят\. Проверь, что скопировал его целиком \(он начинается с \$2a\$\) из console\.curseforge\.com\. Если всё верно, попробуй включить VPN: доступ мог быть закрыт для твоего региона\./g,'The key was not accepted. Make sure you copied the whole key (it starts with $2a$) from console.curseforge.com. If it is correct, try enabling a VPN: access may be blocked in your region.'],
+ [/CurseForge: ошибка (\d+)/g,'CurseForge: error {1}'],
+ [/Установлено файлов: (\d+)\./g,'Files installed: {1}.'],
+ [/Установлено: (\d+)\./g,'Installed: {1}.'],
+ [/Код готов: модов (\d+), ресурсов (\d+)\./g,'Code ready: {1} mods, {2} resources.'],
+ [/Не найдено на Modrinth: (\d+) \(друг не получит их автоматически\)\./g,'Not found on Modrinth: {1} (your friend will not get them automatically).'],
+ [/Предупреждений о модах: (\d+) \(см\. «Логи»\)/g,'Mod warnings: {1} (see “Logs”)'],
+ [/Вылет \(код ([^)]*)\)/g,'Crash (code {1})'],
+ [/По умолчанию \((\d+) ГБ\)/g,'Default ({1} GB)'],
+ [/Выделено больше 75% памяти ПК \((\d+) ГБ\): игра и система могут тормозить\./g,'More than 75% of the PC memory is allocated ({1} GB): the game and the system may lag.'],
+ [/Подключиться к «([^»]+)»\?/g,'Connect to “{1}”?'],
+ [/«([^»]+)» будет убрана из списка\./g,'“{1}” will be removed from the list.'],
+ [/Нужен код двухфакторной защиты: впиши его в поле «Код 2FA» и нажми «Войти» ещё раз/g,'A two-factor code is required: enter it in the “2FA code” field and click “Sign in” again'],
+  [/Скачано файлов: (\d+) из (\d+)/g,'Files downloaded: {1} of {2}'],
+  [/Мир восстановлен как «([^»]+)»\. Старый мир не тронут\./g,'The world was restored as “{1}”. The old world was not touched.'],
+];
+const FR=[
+ ['+ Добавить сборку','+ Add instance'],['Сборок пока нет. Нажми «+ Добавить сборку».','No instances yet. Click “+ Add instance”.'],
+ ['Моды (Modrinth)','Mods (Modrinth)'],['Моды','Mods'],['Друзья','Friends'],['Настройки','Settings'],['Логи','Logs'],['Офлайн','Offline'],
+ ['Запустить игру','Launch the game'],['Запустить','Launch'],['Играть ','Play '],['Играть','Play'],['Прервать','Stop'],['Редактировать сборку','Edit instance'],['Редактировать','Edit'],
+ ['Синхронизировать с другом','Sync with friend'],['Серверы','Servers'],['Папка игры','Game folder'],['Лог игры','Game log'],['Удалить сборку?','Delete instance?'],
+ ['Удалить также файлы сборки (моды, миры, настройки)','Also delete the instance files (mods, worlds, settings)'],['Удалить','Delete'],['К сборкам','Back to instances'],['Аккаунт и скин','Account and skin'],
+ ['Профили','Profiles'],['Название сборки','Instance name'],['Название','Name'],['Версия игры','Game version'],['Загрузчик','Loader'],['Создать код','Create code'],['Создать','Create'],['Новый профиль','New profile'],
+ ['Ресурспаки','Resource packs'],['Шейдеры','Shaders'],['Карты','Maps'],['Сначала популярные','Most popular first'],['Сначала новые','Newest first'],['Недавно обновлённые','Recently updated'],
+ ['Поделиться сборкой','Share an instance'],['Адрес твоего мира (IP:порт), если друг будет заходить','Your world address (IP:port), if a friend will join'],['Копировать код','Copy code'],
+ ['Добавить друга','Add a friend'],['Имя друга','Friend’s name'],['Код от друга','Code from a friend'],['Добавить','Add'],['Мои друзья','My friends'],['Адрес из браузера после входа','Address from the browser after sign-in'],['Адрес','Address'],
+ ['Аккаунт','Account'],['Ник (для офлайна)','Nickname (for offline)'],['Логин или e-mail Ely.by','Ely.by login or e-mail'],['Пароль','Password'],['Код 2FA (если включён)','2FA code (if enabled)'],['Войти','Sign in'],
+ ['Бесплатный аккаунт на ely.by. Работает на серверах с поддержкой Ely.by или без проверки лицензии. Пароль не сохраняется.','Free account at ely.by. Works on servers with Ely.by support or without license checks. The password is not saved.'],
+ ['1. Открыть вход Microsoft','1. Open Microsoft sign-in'],['2. Подтвердить','2. Confirm'],['Игра запущена','The game is running'],['Игра остановлена','Game stopped'],['Игра уже запущена','The game is already running'],['Игра','Game'],
+ ['Память:','Memory:'],['Память: ','Memory: '],['Память','Memory'],[' ГБ)',' GB)'],[' ГБ',' GB'],['ГБ','GB'],['Окно игры','Game window'],['Путь к Java (пусто = авто)','Java path (empty = auto)'],['Аргументы JVM','JVM arguments'],['Папка лаунчера','Launcher folder'],
+ ['Закрывать лаунчер после запуска','Close the launcher after launch'],['Открывать лог при запуске игры','Open the log when the game starts'],['Показывать консоль игры','Show the game console'],['Проверять файлы перед запуском','Check files before launch'],
+ ['Выкл','Off'],['Вкл','On'],['Лаунчер','Launcher'],['Тема','Theme'],['Язык','Language'],['CurseForge API-ключ (для вкладки Моды)','CurseForge API key (for the Mods tab)'],['Проверить ключ','Check key'],['Показывать снапшоты','Show snapshots'],
+ ['Например, Выживание с друзьями','For example, Survival with friends'],['Например, ','For example, '],['Выживание с друзьями','Survival with friends'],['Сортировка','Sort'],['Поиск модов','Search mods'],['Поиск','Search'],['Например, Саша','For example, Alex'],['Мой сервер','My server'],['Вставь Client ID из Azure','Paste the Client ID from Azure'],['Автоматически','Automatic'],['Ключ с console.curseforge.com','Key from console.curseforge.com'],
+ ['Скин','Skin'],['Загрузить скин','Upload skin'],['Сбросить','Reset'],['Обычный','Classic'],['Узкие руки','Slim arms'],['Консоль','Console'],['Отчёт о вылете','Crash report'],['Возможная причина вылета','Possible cause of the crash'],
+ ['Скопировать лог','Copy log'],['Сохранить в файл','Save to file'],['Очистить','Clear'],['Отчёт: скопировать','Report: copy'],['Отчёт: сохранить','Report: save'],['3D-модель персонажа','3D character model'],
+ ['Готово','Ready'],[' млн','M'],[' тыс','K'],['ещё не запускалась','never played'],['только что','just now'],[' мин назад',' min ago'],[' ч назад',' h ago'],[' дн назад',' d ago'],[' ч ',' h '],[' мин',' min'],
+ ['Делимся сборкой: ','Sharing instance: '],['Создай сборку','Create an instance'],['Выбрано: ','Selected: '],['Статус: ','Status: '],['Последний запуск: ','Last played: '],['Время в игре: ','Playtime: '],['Сборка не выбрана','No instance selected'],
+ ['Сборок: ','Instances: '],['своя','custom'],['Сборка: ','Instance: '],['Новая сборка','New instance'],['Сборка с таким именем уже есть','An instance with this name already exists'],['Отмена','Cancel'],['Сохранить','Save'],
+ ['Подготовка…','Preparing…'],['Подготовка','Preparing'],['Загрузка ','Loading '],['Ошибка запуска','Launch error'],['Ошибка входа: ','Sign-in error: '],['Ошибка: ','Error: '],['Ошибка','Error'],['Остановлена','Stopped'],
+ ['Лог пока пуст. Он появится при запуске игры.','The log is empty. It will appear when the game starts.'],['Отчётов о вылете нет.','No crash reports.'],['Файл latest.log пока не создан.','latest.log has not been created yet.'],
+ ['Лог скопирован. Секретные данные заменены на [СКРЫТО].','Log copied. Secrets were replaced with [HIDDEN].'],['Не удалось скопировать','Could not copy'],['Отчёт скопирован. Вставь его в сообщение (токены скрыты).','Report copied. Paste it into your message (tokens are hidden).'],
+ [' · модов: ',' · mods: '],[' · ресурсов: ',' · resources: '],[' · не найдено: ',' · not found: '],[' · ждёт подтверждения',' · awaiting confirmation'],['Подключиться','Connect'],
+ ['Пока никого. Попроси друга создать код и вставь его выше.','No friends yet. Ask a friend to create a code and paste it above.'],['Друг: ','Friend: '],
+ ['Моды — это программы: после запуска они работают на твоём ПК так же, как любое приложение. Подключайся только к друзьям, которым доверяешь.','Mods are programs: once launched, they run on your PC like any other application. Only connect to friends you trust.'],
+ ['Не найдено на Modrinth (не будут скачаны)','Not found on Modrinth (will not be downloaded)'],['Список пуст.','The list is empty.'],['Подтвердить и подключиться','Confirm and connect'],['Собираю список модов...','Collecting the mod list...'],
+ ['Код скопирован. Отправь его другу в любом мессенджере.','Code copied. Send it to your friend in any messenger.'],['Для модов выбери сборку с Fabric или Forge (на главном экране).','For mods, select an instance with Fabric or Forge (on the main screen).'],
+ ['Ищу...','Searching...'],['Ничего не найдено','Nothing found'],[' загрузок',' downloads'],['Установить','Install'],['Проверяю...','Checking...'],
+ ['Токены хранятся в защищённом хранилище Windows.','Tokens are stored in the Windows secure storage.'],['Внимание: защищённое хранилище недоступно, токены лежат в config.json.','Warning: the secure storage is unavailable, tokens are kept in config.json.'],
+ ['Файл настроек был повреждён, восстановлена резервная копия.','The settings file was damaged; the backup was restored.'],['Файл настроек был повреждён, резервной копии нет: настройки сброшены.','The settings file was damaged and there is no backup: settings were reset.'],
+ ['Неподходящая версия Java (проверьте выбранную версию Java для этой версии Minecraft)','Wrong Java version (check the selected Java version for this Minecraft version)'],['Недостаточно выделенной оперативной памяти (RAM)','Not enough allocated memory (RAM)'],
+ ['Увеличь память в настройках или в «Редактировать» для этой сборки','Increase the memory in Settings or in “Edit” for this instance'],['Не найден мод: ','Mod not found: '],
+ ['Не хватает обязательной библиотеки или конфликт модов','A required library is missing or the mods conflict'],['Вероятный мод: ','Likely mod: '],['Ошибка совместимости модов (Mixin)','Mod compatibility error (Mixin)'],
+ ['Сбой графического драйвера или OpenGL','Graphics driver or OpenGL failure'],['Обнови драйвер видеокарты и запусти игру снова.','Update your graphics driver and launch the game again.'],
+ ['Контрольная сумма файла не совпала (повреждён при скачивании)','The file checksum does not match (corrupted during download)'],['Не удалось скачать файл','Could not download the file'],['Сохранение отменено','Save cancelled'],['Сохранено: ','Saved: '],['Не удалось сохранить скин: ','Could not save the skin: '],['Не удалось сохранить: ','Could not save: '],
+ ['Некорректное имя','Invalid name'],['Скин отправлен в твой аккаунт Minecraft, его увидят все','The skin was sent to your Minecraft account; everyone will see it'],['Скин сохранён здесь. Для Ely.by скин меняется на сайте ely.by','Skin saved here. For Ely.by, change the skin on ely.by'],
+ ['Скин сохранён. В игре появится при запуске сборки с Fabric или Forge','Skin saved. It will appear in the game when you launch an instance with Fabric or Forge'],['Скин в игре: нужна сборка Fabric или Forge','In-game skin: requires a Fabric or Forge instance'],['Ставлю CustomSkinLoader...','Installing CustomSkinLoader...'],['Скин не применён: ','Skin not applied: '],
+ ['Нужен API-ключ CurseForge: Настройки, блок «Лаунчер»','A CurseForge API key is required: Settings, “Launcher” section'],['Ключ работает: ','The key works: '],[' Ключ неверный или не активирован.',' The key is invalid or not activated.'],
+ ['Нет файла под эту версию','No file for this version'],['Для модов нужен профиль с Fabric или Forge','Mods require an instance with Fabric or Forge'],[' Карта появится в списке миров игры.',' The map will appear in the game’s world list.'],[' Для шейдеров нужен мод Iris.',' Shaders require the Iris mod.'],
+ ['Автор запретил скачивание из лаунчеров. Открыл страницу: скачай файл вручную в нужную папку через «Папка игры»','The author forbids downloads from launchers. The page was opened: download the file manually into the right folder via “Game folder”'],['Не удалось запустить игру','Could not start the game'],['Не удалось: ','Failed: '],
+ ['Сборка не найдена','Instance not found'],['Введи имя друга','Enter the friend’s name'],['Это не код Yosoko','This is not a Yosoko code'],['неверный формат','invalid format'],['Друг добавлен: ','Friend added: '],['Код не подошёл: ','The code did not work: '],
+ ['Состав сборки друга не подтверждён. Нажми «Подключиться» и подтверди список модов.','The friend’s instance contents are not confirmed. Click “Connect” and confirm the mod list.'],['Скачиваю authlib-injector...','Downloading authlib-injector...'],['Скачиваю игру...','Downloading the game...'],['Скачиваю ','Downloading '],
+ ['Нет связи с Ely.by: ','No connection to Ely.by: '],['Введи логин и пароль Ely.by','Enter your Ely.by login and password'],['Вход выполнен: ','Signed in: '],['Сначала вставь Azure Client ID','Paste the Azure Client ID first'],
+ ['Войди в браузере, потом скопируй адрес из строки браузера и вставь ниже.','Sign in in your browser, then copy the address from the browser’s address bar and paste it below.'],['Сначала нажми «Открыть вход Microsoft»','First click “Open Microsoft sign-in”'],
+ ['Карт на Modrinth нет. Переключи источник на CurseForge.','Modrinth has no maps. Switch the source to CurseForge.'],['Нет связи с Modrinth: ','No connection to Modrinth: '],['Нет версии под этот профиль','No version for this instance'],['Уже идёт загрузка','A download is already in progress'],['Профиль не найден','Profile not found'],
+ ['Сначала войди через Microsoft в Настройках','Sign in with Microsoft in Settings first'],['Сначала войди через Ely.by в Настройках','Sign in with Ely.by in Settings first'],['Обновляю вход Microsoft...','Refreshing the Microsoft sign-in...'],['Проверяю вход Ely.by...','Checking the Ely.by sign-in...'],
+ ['Синхронизирую сборку с другом...','Syncing the instance with your friend...'],['Ставлю Fabric...','Installing Fabric...'],['Для этой версии нет Forge','There is no Forge for this version'],['Ставлю Forge...','Installing Forge...'],['Запуск игры...','Starting the game...'],
+ ['Модпаки','Modpacks'],['Установить как сборку','Install as instance'],['Установка сборки…','Installing the instance…'],['Импорт сборки…','Importing the instance…'],['Экспорт…','Exporting…'],
+ ['Импорт из файла (.mrpack)','Import from file (.mrpack)'],['Экспорт в файл (.mrpack)','Export to file (.mrpack)'],['Включить миры (файл может быть большим)','Include worlds (the file may be large)'],['Экспортировать','Export'],
+ [': файл можно открыть в этом лаунчере, Prism Launcher и других программах, поддерживающих формат Modrinth.',': this file can be opened in this launcher, Prism Launcher and other programs that support the Modrinth format.'],
+ ['Доступна новая версия ','A new version is available: '],['Доступна версия ','Version available: '],['Скачать','Download'],['Позже','Later'],['Проверять обновления при запуске','Check for updates on startup'],
+ ['Репозиторий GitHub для обновлений (владелец/репозиторий)','GitHub repository for updates (owner/repository)'],['Проверить обновления','Check for updates'],['Показывать снапшоты и старые бета-версии','Show snapshots and old beta versions'],
+ ['Fabric: с версии 1.14 · NeoForge: с 1.20.2 · Forge: почти все версии','Fabric: from 1.14 · NeoForge: from 1.20.2 · Forge: almost all versions'],
+ ['Для модов выбери сборку с Fabric, Forge или NeoForge (на главном экране).','For mods, select an instance with Fabric, Forge or NeoForge (on the main screen).'],
+ ['Дождись окончания текущей операции','Wait for the current operation to finish'],['Импорт отменён','Import cancelled'],['Экспорт отменён','Export cancelled'],['Ищу версию сборки...','Looking for the pack version...'],['У сборки нет версий','The pack has no versions'],
+ ['Скачиваю сборку...','Downloading the pack...'],['Сборка установлена: ','Instance installed: '],['Это не файл .mrpack (нет modrinth.index.json)','This is not a .mrpack file (no modrinth.index.json)'],['В сборке не указана версия Minecraft','The pack does not specify a Minecraft version'],
+ ['Сборки на Quilt пока не поддерживаются','Quilt packs are not supported yet'],['Небезопасный путь в сборке: ','Unsafe path in the pack: '],['Нет разрешённого адреса скачивания: ','No allowed download address: '],['Скачиваю файлы сборки...','Downloading the pack files...'],
+ ['Сборка слишком большая','The pack is too large'],['Ищу файлы на Modrinth...','Looking for files on Modrinth...'],['Собираю файл...','Building the file...'],['Сборка сохранена: ','Instance saved: '],['(на Modrinth найдено файлов: ','(files found on Modrinth: '],[', вложено: ',', embedded: '],
+ ['Не удалось определить версию загрузчика','Could not determine the loader version'],['Релизов пока нет','No releases yet'],['Не удалось проверить: ','Could not check: '],['У тебя последняя версия (','You have the latest version ('],
+ ['Укажи репозиторий GitHub в настройках (владелец/репозиторий)','Set the GitHub repository in Settings (owner/repository)'],['Модпаки CurseForge пока не поддерживаются, используй Modrinth.','CurseForge modpacks are not supported yet, use Modrinth.'],
+ ['NeoForge недоступен для этой версии игры (нужна 1.20.2 или новее)','NeoForge is not available for this game version (1.20.2 or newer is required)'],['Ставлю NeoForge...','Installing NeoForge...'],
+ ['Скриншоты','Screenshots'],['Поиск сборок','Search instances'],['По названию','By name'],['По последнему запуску','By last played'],['По версии','By version'],['Дублировать сборку','Duplicate instance'],
+ ['Копирование мира…','Copying the world…'],['Копирование…','Copying…'],['Копирую файлы...','Copying files...'],['Копирую мир: ','Copying world: '],['Копия создана: ','Copy created: '],['Копия мира создана: ','World copy created: '],
+ ['Установлено','Installed'],['Миры и копии','Worlds and backups'],['Проверить обновления модов','Check mod updates'],['Найдено: ','Found: '],['Ищу обновления…','Checking for updates…'],['Все моды актуальны.','All mods are up to date.'],
+ ['Обновить выбранные','Update selected'],['Обновление модов…','Updating mods…'],['Обновляю ','Updating '],['Обновлено модов: ','Mods updated: '],['Выключить','Disable'],['Включить','Enable'],['Точно?','Sure?'],
+ ['Резервные копии','Backups'],['Миры','Worlds'],['Создать копию','Create backup'],['Восстановить','Restore'],['Миров пока нет.','No worlds yet.'],['Копий пока нет.','No backups yet.'],
+ ['Копировать миры перед обновлением модов','Back up worlds before updating mods'],['Обновить статус','Refresh status'],['онлайн','online'],['не отвечает','not responding'],[' мс',' ms'],
+ ['Скриншотов пока нет. В игре нажми F2.','No screenshots yet. Press F2 in the game.'],['Открыть папку','Open folder'],['Группа (необязательно)','Group (optional)'],
+ ['Путь к Java (пусто = как в настройках)','Java path (empty = as in Settings)'],['Аргументы JVM (пусто = как в настройках)','JVM arguments (empty = as in Settings)'],['Для модов нужна сборка с загрузчиком','Mods require an instance with a loader'],
+ ['Мир не найден','World not found'],['Некорректное имя файла','Invalid file name'],['Сначала закрой игру','Close the game first'],[' МБ',' MB'],[' КБ',' KB'],
+ ['«','“'],['»','”'],
+].sort((a,b)=>b[0].length-a[0].length);
+const SKIP='script,style,textarea,#logpre,.mt h3,.mt .md,.inst b,.card.row h3,#accn,#tag,#frcode,.motd';
+const ATTRS=['placeholder','title','aria-label'];
+let lang='ru';try{lang=localStorage.getItem('yl')==='en'?'en':'ru'}catch(e){}
+const CYR=/[А-Яа-яЁё«»]/;
+function tr(text){
+  if(!CYR.test(text))return text;
+  let out=text;
+  for(const [re,tpl] of RX)out=out.replace(re,(...a)=>tpl.replace(/\{(\d)\}/g,(_,i)=>a[+i]));
+  for(const [k,v] of FR){if(out.includes(k))out=out.split(k).join(v)}
+  return out;
+}
+const tStore=new WeakMap(),aStore=new WeakMap();
+const skip=n=>{const el=n.nodeType===1?n:n.parentElement;return !el||!!el.closest(SKIP)};
+function doText(n){
+  if(skip(n))return;const cur=n.nodeValue,rec=tStore.get(n);
+  if(rec&&cur===rec.tr){if(lang==='ru'){n.nodeValue=rec.src;tStore.delete(n)}return}
+  if(lang==='en'){const t=tr(cur);if(t!==cur){tStore.set(n,{src:cur,tr:t});n.nodeValue=t}}else if(rec)tStore.delete(n);
+}
+function doAttr(el,a){
+  if(skip(el))return;const cur=el.getAttribute(a);if(cur==null)return;
+  let m=aStore.get(el);const rec=m&&m[a];
+  if(rec&&cur===rec.tr){if(lang==='ru'){el.setAttribute(a,rec.src);delete m[a]}return}
+  if(lang==='en'){const t=tr(cur);if(t!==cur){if(!m){m={};aStore.set(el,m)}m[a]={src:cur,tr:t};el.setAttribute(a,t)}}
+}
+function sweep(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n=w.currentNode;
+  do{if(n.nodeType===3)doText(n);else if(n.nodeType===1)ATTRS.forEach(a=>doAttr(n,a))}while((n=w.nextNode()));
+}
+function setLang(l){lang=l==='en'?'en':'ru';document.documentElement.lang=lang;try{localStorage.setItem('yl',lang)}catch(e){}sweep(document.body)}
+function init(){
+  document.documentElement.lang=lang;
+  new MutationObserver(ms=>{for(const m of ms){
+    if(m.type==='childList')m.addedNodes.forEach(n=>{if(n.nodeType===3)doText(n);else if(n.nodeType===1)sweep(n)});
+    else if(m.type==='characterData')doText(m.target);
+    else if(m.type==='attributes')doAttr(m.target,m.attributeName);
+  }}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+  sweep(document.body);
+}
+window.I18N={tr,setLang,get lang(){return lang}};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+let API=null,S={cfg:null,versions:[],root:'',sys:{}},started=false,busy=false,running=false,killed=false,gstatus='Готово';
+let logLines=[],logTab='console',crashInfo=null,logRaf=0;
+function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+const PAL=['#3b6fb6','#3f8f66','#a8613a','#7d55a8','#a8923a','#3a8fa8','#a8465f'];
+const hcol=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return PAL[h%PAL.length]};
+let st;function save(){if(!API)return;clearTimeout(st);st=setTimeout(()=>API.save(S.cfg),300)}
+async function flush(){clearTimeout(st);if(API&&S.cfg)await API.save(S.cfg)}
+function ramWarn(g){const t=S.sys&&S.sys.ram_gb;return t&&g>t*0.75?'Выделено больше 75% памяти ПК ('+t+' ГБ): игра и система могут тормозить.':''}
+const cur=()=>S.cfg&&(S.cfg.profiles.find(p=>p.name===S.cfg.selected)||S.cfg.profiles[0]);
+const fmt=n=>n>=1e6?(n/1e6).toFixed(1)+' млн':n>=1e3?Math.round(n/1e3)+' тыс':String(n||0);
+function ago(t){if(!t)return 'ещё не запускалась';const d=Math.floor(Date.now()/1000-t);if(d<60)return 'только что';if(d<3600)return Math.floor(d/60)+' мин назад';if(d<86400)return Math.floor(d/3600)+' ч назад';return Math.floor(d/86400)+' дн назад'}
+function dur(s){s=s||0;const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+' ч '+m+' мин':m+' мин'}
+function mcv(v){const m=/^1\.(\d+)(?:\.(\d+))?/.exec(v);return m?[+m[1],+(m[2]||0)]:null}
+function loaderOk(v,l){const x=mcv(v);if(!x||l==='Vanilla')return true;if(l==='Fabric')return x[0]>=14;if(l==='NeoForge')return x[0]>20||(x[0]===20&&x[1]>=2);return true}
+function javaFor(v){const m=/^1\.(\d+)(?:\.(\d+))?/.exec(v);if(!m)return 21;const mi=+m[1],pa=+(m[2]||0);if(mi>=21||(mi===20&&pa>=5))return 21;if(mi>=18)return 17;if(mi===17)return 16;return 8}
+
+/* ---------- навигация ---------- */
+function view(v){
+  document.body.dataset.view=v;
+  $$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+v));
+  $$('.tb[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  if(!S.cfg)return;
+  if(v==='mods')setMview(mview);
+  if(v==='shots')loadShots();
+  if(v==='serv')refreshServers();
+  if(v==='fr'){renderFriends();const p=cur();$('#frinfo').textContent=p?('Делимся сборкой: '+p.name+' · '+p.version+' · '+p.loader):''}
+  if(v==='logs')openLogs();
+  $('.center').scrollTop=0;
+}
+$$('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
+$('#tb-home').onclick=()=>view('home');
+$('#acct').onclick=()=>view('set');
+
+/* ---------- сборки, инспектор, статус ---------- */
+function vcmp(a,b){const x=(a.match(/\d+/g)||[]).map(Number),y=(b.match(/\d+/g)||[]).map(Number);for(let i=0;i<4;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
+function instCard(p){
+  const b=mk('button','inst'+(p.name===S.cfg.selected?' sel':''));
+  const ic=mk('div','ico',(p.name.replace(/^[^\wА-Яа-я]+/,'')[0]||'?').toUpperCase());ic.style.background=hcol(p.name);
+  b.append(ic,mk('b',null,p.name),mk('small',null,p.version+' · '+p.loader));
+  if(p.name===S.cfg.selected)b.appendChild(mk('i','seldot'));
+  b.onclick=()=>{S.cfg.selected=p.name;save();renderAll()};
+  b.ondblclick=()=>play(null);
+  return b;
+}
+function renderGrid(){
+  const wrap=$('#grid-wrap');wrap.innerHTML='';
+  const q=($('#isearch').value||'').trim().toLowerCase(),sort=$('#isort').value;
+  const cmp={name:(a,b)=>a.name.localeCompare(b.name),last:(a,b)=>(b.last||0)-(a.last||0)||a.name.localeCompare(b.name),ver:(a,b)=>vcmp(b.version,a.version)||a.name.localeCompare(b.name)}[sort]||((a,b)=>0);
+  const ps=S.cfg.profiles.filter(p=>!q||(p.name+' '+p.version+' '+p.loader+' '+(p.group||'')).toLowerCase().includes(q)).sort(cmp);
+  const groups={};ps.forEach(p=>(groups[p.group||'']=groups[p.group||'']||[]).push(p));
+  Object.keys(groups).sort((a,b)=>a===''?-1:b===''?1:a.localeCompare(b)).forEach(k=>{
+    if(k)wrap.appendChild(mk('h3','sec',k));
+    const g=mk('div','grid');groups[k].forEach(p=>g.appendChild(instCard(p)));wrap.appendChild(g);
+  });
+  const e=$('#empty');e.hidden=ps.length>0;e.textContent=S.cfg.profiles.length?'Ничего не найдено':'Сборок пока нет. Нажми «+ Добавить сборку».';
+}
+$('#isearch').oninput=()=>{if(S.cfg)renderGrid()};
+$('#isort').onchange=()=>{if(!S.cfg)return;S.cfg.settings.sort=$('#isort').value;save();renderGrid()};
+function renderInspector(){
+  const p=cur(),has=!!p;
+  ['i-edit','i-dup','i-mods','i-sync','i-serv','i-dir','i-export','i-log','i-del'].forEach(id=>$('#'+id).disabled=!has);
+  $('#launch').disabled=!has||busy||running;
+  if(running){$('#lt').textContent='Игра запущена';$('#ls').textContent=has?(p.version+' '+p.loader):''}
+  else if(!busy){$('#lt').textContent='Запустить';$('#ls').textContent=has?('Играть '+p.version+' '+p.loader):'Создай сборку'}
+  $('#kill').hidden=!running;$('#lbar').hidden=!busy;
+  const sm=$('#sum');sm.innerHTML='';
+  if(has)sm.append(mk('b',null,'Выбрано: '+p.name+' ('+p.version+')'),mk('div',null,'Статус: '+gstatus),mk('div',null,'Последний запуск: '+ago(p.last)),mk('div',null,'Время в игре: '+dur(p.play)));
+  else sm.textContent='Сборка не выбрана';
+}
+function renderStatus(){
+  const p=cur(),c=S.cfg;$('#st-n').textContent='Сборок: '+c.profiles.length;
+  const ram=p?(p.ram||c.settings.ram):c.settings.ram,tot=S.sys&&S.sys.ram_gb;
+  $('#st-ram').textContent='Память: '+ram+' ГБ'+(tot?' / '+tot+' ГБ':'');
+  $('#st-mc').textContent=p?('Minecraft '+p.version+' · Java '+((p.java||c.settings.java)?'своя':javaFor(p.version))):'Minecraft —';
+}
+function minfo(){const p=S.cfg&&cur();$('#minfo').textContent=p?('Сборка: '+p.name+' · '+p.version+' · '+p.loader):''}
+function renderAll(){renderGrid();renderInspector();renderStatus();minfo()}
+
+/* ---------- окна ---------- */
+function openModal(node){const b=$('#mbox');b.innerHTML='';b.appendChild(node);$('#modal').hidden=false}
+function closeModal(){$('#modal').hidden=true;if(window._mc){const f=window._mc;window._mc=null;f()}}
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function info(title,text){const f=mk('div');f.append(mk('h2',null,title),mk('p','msgline',text));const act=mk('div','mact'),ok=mk('button','px on','OK');ok.onclick=closeModal;act.append(ok);f.append(act);openModal(f)}
+function packStart(label){busy=true;gstatus=label;$('#fill').style.width='0';$('#lt').textContent=label;$('#ls').textContent='';$('#st-msg').textContent='';renderInspector()}
+window.onPackDone=i=>{
+  busy=false;gstatus=i.ok?'Готово':'Ошибка';$('#fill').style.width='0';$('#st-msg').textContent='';
+  if(i.ok&&i.profile){const p=i.profile;if(!S.cfg.profiles.some(x=>x.name===p.name))S.cfg.profiles.push(p);S.cfg.selected=p.name;save();view('home')}
+  renderAll();info(i.ok?'Готово':'Ошибка',i.msg||'');const v=document.body.dataset.view;if(v==='mods'){if(mview==='installed')loadInstalled();if(mview==='worlds')loadWorlds()}
+};
+function openExport(){
+  const p=cur();if(!p)return;const f=mk('div');
+  f.append(mk('h2',null,'Экспорт в файл (.mrpack)'),mk('p','msgline','«'+p.name+'»: файл можно открыть в этом лаунчере, Prism Launcher и других программах, поддерживающих формат Modrinth.'));
+  const lab=mk('label','chk'),cb=mk('input');cb.type='checkbox';lab.append(cb,document.createTextNode('Включить миры (файл может быть большим)'));f.append(lab);
+  const act=mk('div','mact'),no=mk('button','px','Отмена'),go=mk('button','px on','Экспортировать');
+  no.onclick=closeModal;
+  go.onclick=async()=>{closeModal();packStart('Экспорт…');await flush();const r=await API.pack_export(p.name,cb.checked);if(!r.ok){busy=false;gstatus='Готово';renderInspector();if(r.msg&&!/отменён/.test(r.msg))info('Ошибка',r.msg)}};
+  act.append(no,go);f.append(act);openModal(f);
+}
+function armed(b,fn,label){b.onclick=()=>{if(b.dataset.s){b.dataset.s='';fn()}else{b.dataset.s=1;b.textContent='Точно?';setTimeout(()=>{b.dataset.s='';b.textContent=label},3000)}}}
+const mb=n=>n>=1048576?(n/1048576).toFixed(1)+' МБ':Math.max(1,Math.round(n/1024))+' КБ';
+$('#i-dup').onclick=async()=>{const p=cur();if(!p||busy||running)return;packStart('Копирование…');await flush();const r=await API.profile_duplicate(p.name);if(!r.ok){busy=false;gstatus='Готово';renderInspector();info('Ошибка',r.msg)}};
+function field(label,el){const w=mk('div');w.append(mk('label','fld',label),el);return w}
+function openInstForm(p){
+  const isNew=!p,f=mk('div');f.append(mk('h2',null,isNew?'Новая сборка':'Редактировать сборку'));
+  if(isNew){const imp=mk('button','px','Импорт из файла (.mrpack)');imp.style.cssText='width:100%;margin:6px 0 4px';
+    imp.onclick=async()=>{closeModal();packStart('Импорт сборки…');const r=await API.pack_import();if(!r.ok){busy=false;gstatus='Готово';renderInspector();if(r.msg&&!/отменён/.test(r.msg))info('Ошибка',r.msg)}};f.append(imp)}
+  const nm=mk('input');nm.value=p?p.name:'';nm.placeholder='Название сборки';
+  const ver=mk('select');const vs=S.versions.slice();if(p&&!vs.includes(p.version))vs.unshift(p.version);if(!vs.length)vs.push('1.21.1');
+  vs.forEach(v=>ver.appendChild(mk('option',null,v)));if(p)ver.value=p.version;
+  let loader=p?p.loader:'Vanilla';const ld=mk('div','seg'),lbtn={},LD=['Vanilla','Fabric','Forge','NeoForge'];
+  const paint=()=>{if(!loaderOk(ver.value,loader))loader='Vanilla';LD.forEach(n=>{lbtn[n].classList.toggle('on',n===loader);lbtn[n].disabled=!loaderOk(ver.value,n)})};
+  LD.forEach(n=>{const b=mk('button','px',n);lbtn[n]=b;b.onclick=()=>{loader=n;paint()};ld.appendChild(b)});
+  ver.onchange=paint;paint();const hint=mk('p','msgline','Fabric: с версии 1.14 · NeoForge: с 1.20.2 · Forge: почти все версии');
+  const rm=mk('select');const o0=mk('option',null,'По умолчанию ('+S.cfg.settings.ram+' ГБ)');o0.value='';rm.appendChild(o0);
+  for(let i=1;i<=16;i++){const o=mk('option',null,i+' ГБ');o.value=String(i);rm.appendChild(o)}rm.value=p&&p.ram?String(p.ram):'';
+  const grp=mk('input'),jv=mk('input'),ja=mk('input');grp.value=(p&&p.group)||'';jv.value=(p&&p.java)||'';ja.value=(p&&p.jvm)||'';
+  grp.setAttribute('list','grplist');const dl=mk('datalist');dl.id='grplist';[...new Set(S.cfg.profiles.map(x=>x.group).filter(Boolean))].forEach(g=>dl.appendChild(mk('option',null,g)));f.append(dl);
+  const extra=o=>{const g=grp.value.trim(),x=jv.value.trim(),y=ja.value.trim();g?o.group=g:delete o.group;x?o.java=x:delete o.java;y?o.jvm=y:delete o.jvm};
+  const msg=mk('p','msgline');rm.onchange=()=>{msg.textContent=ramWarn(+rm.value||S.cfg.settings.ram)};
+  f.append(field('Название',nm),field('Версия игры',ver),field('Загрузчик',ld),hint,field('Память',rm),field('Группа (необязательно)',grp),field('Путь к Java (пусто = как в настройках)',jv),field('Аргументы JVM (пусто = как в настройках)',ja),msg);
+  const act=mk('div','mact'),cancel=mk('button','px','Отмена'),ok=mk('button','px on',isNew?'Создать':'Сохранить');
+  cancel.onclick=closeModal;
+  ok.onclick=async()=>{
+    const name=(nm.value||'').trim()||'Новая сборка';
+    if(isNew){let n=name,i=2;while(S.cfg.profiles.some(x=>x.name===n))n=name+' '+i++;
+      const np={name:n,version:ver.value,loader};if(rm.value)np.ram=+rm.value;extra(np);S.cfg.profiles.push(np);S.cfg.selected=n}
+    else{
+      if(name!==p.name){
+        if(S.cfg.profiles.some(x=>x!==p&&x.name===name)){msg.textContent='Сборка с таким именем уже есть';return}
+        const r=await API.profile_rename(p.name,name);if(!r.ok){msg.textContent=r.msg;return}
+        if(S.cfg.selected===p.name)S.cfg.selected=name;p.name=name;
+      }
+      p.version=ver.value;p.loader=loader;if(rm.value)p.ram=+rm.value;else delete p.ram;extra(p);
+    }
+    save();closeModal();renderAll();view('home');
+  };
+  act.append(cancel,ok);f.append(act);openModal(f);nm.focus();
+}
+function openDelete(){
+  const p=cur();if(!p)return;const f=mk('div');
+  f.append(mk('h2',null,'Удалить сборку?'),mk('p','msgline','«'+p.name+'» будет убрана из списка.'));
+  const lab=mk('label','chk'),cb=mk('input');cb.type='checkbox';lab.append(cb,document.createTextNode('Удалить также файлы сборки (моды, миры, настройки)'));f.append(lab);
+  const act=mk('div','mact'),cancel=mk('button','px','Отмена'),ok=mk('button','px','Удалить');ok.classList.add('danger');
+  cancel.onclick=closeModal;
+  ok.onclick=async()=>{await API.profile_delete(p.name,cb.checked);S.cfg.profiles=S.cfg.profiles.filter(x=>x!==p);
+    S.cfg.selected=S.cfg.profiles.length?S.cfg.profiles[0].name:'';save();closeModal();renderAll()};
+  act.append(cancel,ok);f.append(act);openModal(f);
+}
+$('#tb-add').onclick=()=>openInstForm(null);
+$('#i-edit').onclick=()=>openInstForm(cur());
+$('#i-mods').onclick=()=>view('mods');
+$('#i-sync').onclick=()=>view('fr');
+$('#i-serv').onclick=()=>view('serv');
+$('#i-export').onclick=openExport;
+$('#i-dir').onclick=async()=>{const p=cur();if(p&&API){await flush();API.open_folder(p.name)}};
+$('#i-log').onclick=()=>view('logs');
+$('#i-del').onclick=openDelete;
+
+/* ---------- запуск и события игры ---------- */
+async function play(server){
+  if(busy||running||!S.cfg)return;const p=cur();if(!p)return;
+  busy=true;killed=false;crashInfo=null;logLines=[];gstatus='Подготовка…';$('#fill').style.width='0';
+  $('#lt').textContent='Подготовка…';$('#ls').textContent='';$('#st-msg').textContent='';renderInspector();renderLog();
+  await flush();const r=await API.play(p.name,server||null);
+  if(!r.ok)onDone(false,r.msg);
+}
+$('#launch').onclick=()=>play(null);
+$('#kill').onclick=async()=>{killed=true;await API.kill()};
+window.onProgress=f=>{$('#fill').style.width=Math.round(f*100)+'%';if(busy)$('#lt').textContent='Загрузка '+Math.round(f*100)+'%'};
+window.onStatus=t=>{if(busy)$('#ls').textContent=t;$('#st-msg').textContent=t};
+window.onDone=(ok,msg)=>{busy=false;if(!ok)gstatus='Ошибка';$('#fill').style.width='0';$('#st-msg').textContent=msg||'';renderInspector()};
+window.onGameState=r=>{
+  running=!!r;
+  if(r){gstatus='Игра запущена';if(S.cfg.settings.console)view('logs')}
+  else if(killed)gstatus='Остановлена';
+  else if(gstatus==='Игра запущена')gstatus='Готово';
+  renderInspector();
+};
+window.onStats=(name,last,play)=>{const p=S.cfg.profiles.find(x=>x.name===name);if(p){p.last=last;p.play=play;renderInspector()}};
+window.onLog=lines=>{for(const l of lines)logLines.push(l);if(logLines.length>6000)logLines.splice(0,1000);renderLog()};
+window.onCrash=async info=>{
+  crashInfo=info;running=false;busy=false;
+  gstatus=info.rc==null?'Ошибка запуска':'Вылет (код '+info.rc+')';
+  const p=cur();if(p&&API){const r=await API.log_get('console',p.name);logLines=(r.text||'').split('\n')}
+  logTab='console';renderInspector();renderStatus();view('logs');
+};
+
+/* ---------- логи ---------- */
+function renderLog(){
+  if(logTab!=='console'||logRaf)return;
+  logRaf=requestAnimationFrame(()=>{logRaf=0;if(logTab!=='console')return;const pre=$('#logpre');
+    const near=pre.scrollHeight-pre.scrollTop-pre.clientHeight<80;
+    pre.textContent=logLines.length?logLines.join('\n'):'Лог пока пуст. Он появится при запуске игры.';
+    if(near)pre.scrollTop=pre.scrollHeight});
+}
+function showCrash(){const b=$('#crashbox');b.hidden=!crashInfo;if(crashInfo){$('#crashcause').textContent=crashInfo.cause;$('#crashdetail').textContent=crashInfo.detail||''}}
+async function loadTab(k){
+  logTab=k;$$('#lgtab .px').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  if(k==='console'){renderLog();return}
+  const p=cur();const r=p?await API.log_get(k,p.name):{text:''};
+  $('#logpre').textContent=r.text||(k==='crash'?'Отчётов о вылете нет.':'Файл latest.log пока не создан.');
+}
+async function openLogs(){
+  showCrash();
+  if(!logLines.length&&API){const p=cur();if(p){const r=await API.log_get('console',p.name);if(r&&r.text)logLines=r.text.split('\n')}}
+  loadTab(logTab);
+}
+$$('#lgtab .px').forEach(b=>b.onclick=()=>loadTab(b.dataset.k));
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){
+    const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}
+}
+$('#lgcopy').onclick=async()=>{const p=cur();if(!p)return;const r=await API.log_get(logTab,p.name);const ok=await copyText(r.text||'');
+  $('#lgmsg').textContent=ok?'Лог скопирован. Секретные данные заменены на [СКРЫТО].':'Не удалось скопировать'};
+$('#lgsave').onclick=async()=>{const p=cur();if(!p)return;const r=await API.log_save(logTab,p.name);$('#lgmsg').textContent=r.msg||''};
+$('#dgcopy').onclick=async()=>{const p=cur();if(!p)return;const r=await API.diag_get(p.name);const ok=await copyText(r.text||'');$('#lgmsg').textContent=ok?'Отчёт скопирован. Вставь его в сообщение (токены скрыты).':'Не удалось скопировать'};
+$('#dgsave').onclick=async()=>{const p=cur();if(!p)return;const r=await API.diag_save(p.name);$('#lgmsg').textContent=r.msg||''};
+$('#lgclear').onclick=()=>{logLines=[];crashInfo=null;showCrash();if(logTab==='console')renderLog()};
+
+/* ---------- скин и аккаунт ---------- */
+function drawHead(url){
+  const x=$('#head').getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,8,8);
+  const def=()=>{x.clearRect(0,0,8,8);x.fillStyle='#7d55a8';x.fillRect(0,0,8,8);x.fillStyle='#101010';x.fillRect(1,3,6,2);x.fillStyle='#e56b9a';x.fillRect(2,3,1,1);x.fillRect(5,3,1,1)};
+  if(!url){def();return}
+  const im=new Image();im.onload=()=>{x.clearRect(0,0,8,8);x.drawImage(im,8,8,8,8,0,0,8,8);x.drawImage(im,40,8,8,8,0,0,8,8)};im.onerror=def;im.src=url;
+}
+function refreshSkin(){API.get_skin().then(x=>{if(x&&x.ok){if(window.applySkin)window.applySkin(x.data,x.slim);drawHead(x.data)}else drawHead(null)}).catch(()=>drawHead(null))}
+window.onSkinChosen=async(d,s)=>{drawHead(d);const x=await API.set_skin(d,s);$('#skn').textContent=x.msg||''};
+window.onSkinMode=async s=>{S.cfg.account.slim=s;save();const x=await API.set_skin(null,s);if(x.msg)$('#skn').textContent=x.msg};
+window.onSkinReset=()=>{drawHead(null);API.clear_skin()};
+function chip(){const a=S.cfg.account;const n=(a.type==='microsoft'&&a.ms_name)?a.ms_name:(a.type==='ely'&&a.ely_name)?a.ely_name:a.nick;
+  $('#accn').textContent=n;$('#tag').textContent=n;$('#accs').textContent=a.type==='microsoft'?'Microsoft':a.type==='ely'?'Ely.by':'Офлайн'}
+function accUI(){const a=S.cfg.account;$$('#acc .px[data-a]').forEach(b=>b.classList.toggle('on',b.dataset.a===a.type));$('#msbox').hidden=a.type!=='microsoft';$('#elybox').hidden=a.type!=='ely';chip()}
+
+/* ---------- друзья ---------- */
+function renderFriends(){
+  const l=$('#frlist');l.innerHTML='';const fs=S.cfg.friends||[];
+  fs.forEach(f=>{
+    const d=mk('div','card row'),t=mk('div');
+    t.append(mk('h3',null,f.name),mk('small',null,f.version+' · '+f.loader+' · модов: '+f.mods+' · ресурсов: '+f.packs+(f.addr?' · '+f.addr:'')+(f.miss?' · не найдено: '+f.miss:'')+(f.confirmed?'':' · ждёт подтверждения')));
+    const bx=mk('div');bx.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+    const c=mk('button','px on','Подключиться');c.onclick=()=>friendConnect(f);
+    const x=mk('button','px','Удалить');x.onclick=async()=>{const r=await API.friend_remove(f.name);S.cfg.friends=r.friends;renderFriends()};
+    bx.append(c,x);d.append(t,bx);l.appendChild(d);
+  });
+  if(!fs.length)l.appendChild(mk('p','msgline','Пока никого. Попроси друга создать код и вставь его выше.'));
+}
+async function friendConnect(f){
+  const d=await API.friend_details(f.name);if(!d||!d.ok)return;
+  if(!d.confirmed){
+    if(!await askFriend(f,d))return;
+    const r=await API.friend_confirm(f.name);S.cfg.friends=r.friends;renderFriends();
+  }
+  const name='Друг: '+f.name;let p=S.cfg.profiles.find(x=>x.name===name);
+  if(!p){p={name,version:f.version,loader:f.loader,friend:f.name};S.cfg.profiles.push(p)}else{p.version=f.version;p.loader=f.loader;p.friend=f.name}
+  S.cfg.selected=name;await flush();renderAll();view('home');play(f.addr||null);
+}
+function askFriend(f,d){
+  return new Promise(res=>{
+    const box=mk('div');box.append(mk('h2',null,'Подключиться к «'+f.name+'»?'));
+    box.append(mk('p','msgline','Моды — это программы: после запуска они работают на твоём ПК так же, как любое приложение. Подключайся только к друзьям, которым доверяешь.'));
+    box.append(mk('p','msgline',d.mc+' · '+d.loader+(d.addr?' · '+d.addr:'')));
+    const list=mk('div');list.style.cssText='max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.6;margin-top:6px';
+    const sec=(t,arr)=>{if(!arr||!arr.length)return;list.append(mk('b',null,t+' ('+arr.length+')'));arr.forEach(x=>list.append(mk('div','mute','• '+x)))};
+    sec('Моды',d.mods);sec('Ресурспаки',d.res);sec('Шейдеры',d.shd);sec('Не найдено на Modrinth (не будут скачаны)',d.miss);
+    if(!list.children.length)list.textContent='Список пуст.';
+    box.append(list);
+    const act=mk('div','mact'),no=mk('button','px','Отмена'),yes=mk('button','px on','Подтвердить и подключиться');
+    window._mc=()=>res(false);
+    no.onclick=()=>closeModal();yes.onclick=()=>{window._mc=null;closeModal();res(true)};
+    act.append(no,yes);box.append(act);openModal(box);
+  });
+}
+$('#frmake').onclick=async()=>{const p=cur();if(!p)return;$('#frmsg').textContent='Собираю список модов...';await flush();const r=await API.friend_code(p.name,$('#fraddr').value.trim());$('#frmsg').textContent=r.msg;if(r.ok){const t=$('#frcode');t.value=r.code;t.hidden=false;$('#frcopy').hidden=false}};
+$('#frcopy').onclick=async()=>{const ok=await copyText($('#frcode').value);$('#frmsg').textContent=ok?'Код скопирован. Отправь его другу в любом мессенджере.':'Не удалось скопировать'};
+$('#fradd').onclick=async()=>{const r=await API.friend_add($('#frname').value.trim(),$('#frin').value.trim());$('#fraddmsg').textContent=r.msg;if(r.ok){S.cfg.friends=r.friends;renderFriends();$('#frin').value='';$('#frname').value=''}};
+
+/* ---------- серверы ---------- */
+let sstat={};
+async function refreshServers(){
+  if(!S.cfg||!S.cfg.servers.length)return;await flush();
+  const r=await API.servers_status(S.cfg.servers.map(s=>s.addr));sstat={};(r.items||[]).forEach(x=>sstat[x.addr]=x);renderServers();
+}
+$('#srefresh').onclick=refreshServers;
+function renderServers(){
+  const l=$('#slist');l.innerHTML='';
+  S.cfg.servers.forEach((s,i)=>{
+    const d=mk('div','card row'),t=mk('div'),st=sstat[s.addr];
+    const sm=mk('small');sm.appendChild(document.createTextNode(s.addr));
+    if(st){const dot=mk('span','dot '+(st.online?'on':'off'));const line=mk('small');line.append(dot,document.createTextNode(st.online?('онлайн · '+st.players+(st.version?' · '+st.version:'')+(st.ms!=null?' · '+st.ms+' мс':'')):'не отвечает'));
+      t.append(mk('h3',null,s.name||s.addr),sm,document.createElement('br'),line);if(st.motd){t.append(document.createElement('br'),mk('small','motd',st.motd))}}
+    else t.append(mk('h3',null,s.name||s.addr),sm);
+    const bx=mk('div');bx.style.cssText='display:flex;gap:8px';
+    const g=mk('button','px on','Играть');g.onclick=()=>{view('home');play(s.addr)};
+    const x=mk('button','px','Удалить');x.onclick=()=>{S.cfg.servers.splice(i,1);save();renderServers()};
+    bx.append(g,x);d.append(t,bx);l.appendChild(d);
+  });
+}
+$('#sadd').onclick=()=>{const a=$('#sa').value.trim();if(!a)return;S.cfg.servers.push({name:$('#sn').value.trim(),addr:a});$('#sn').value='';$('#sa').value='';save();renderServers()};
+
+/* ---------- моды ---------- */
+let mt,mdone='',msrc='mr',mkind='mod';
+async function msearch(){
+  const p=cur(),l=$('#list');l.innerHTML='';
+  if(mkind!=='modpack'&&(!p||(mkind==='mod'&&p.loader==='Vanilla'))){$('#mstat').textContent='Для модов выбери сборку с Fabric, Forge или NeoForge (на главном экране).';return}
+  $('#mstat').textContent='Ищу...';
+  const args=[$('#q').value.trim(),p?p.version:'',p?p.loader:'',mkind,$('#msort').value];const r=msrc==='cf'?await API.cf_search(...args):await API.mods_search(...args);
+  if(!r.ok){$('#mstat').textContent=r.msg;return}
+  $('#mstat').textContent=r.items.length?'':'Ничего не найдено';
+  r.items.forEach(m=>{
+    const d=mk('div','card mod'),img=mk('img','mi');img.alt='';img.loading='lazy';
+    if(m.icon)img.src=m.icon;
+    img.onerror=()=>img.removeAttribute('src');
+    const t=mk('div','mt');t.append(mk('h3',null,m.title),mk('p','md',m.desc||''),mk('small',null,(m.author?m.author+' · ':'')+fmt(m.downloads)+' загрузок'));
+    const b=mk('button','px',mkind==='modpack'?'Установить как сборку':'Установить');
+    b.onclick=async()=>{
+      if(mkind==='modpack'){if(busy||running)return;packStart('Установка сборки…');await flush();const x=await API.pack_install_modrinth(m.id,m.title);
+        if(!x.ok){busy=false;gstatus='Готово';renderInspector();info('Ошибка',x.msg)}return}
+      b.disabled=true;b.textContent='...';await flush();const x=msrc==='cf'?await API.cf_install(m.id,p.name,m.url||'',mkind):await API.mod_install(m.id,p.name,mkind);b.disabled=false;
+      if(x.ok){b.textContent='Готово';b.classList.add('on')}else b.textContent='Установить';$('#mstat').textContent=x.msg};
+    d.append(img,t,b);l.appendChild(d);
+  });
+}
+function modsOpen(){minfo();const p=cur();const key=p?p.name+p.version+p.loader+msrc+mkind:'';if(key!==mdone){mdone=key;msearch()}}
+$$('#msrc .px').forEach(b=>b.onclick=()=>{msrc=b.dataset.s;$$('#msrc .px').forEach(x=>x.classList.toggle('on',x===b));mdone='';msearch()});
+$$('#mkind .px').forEach(b=>b.onclick=()=>{mkind=b.dataset.k;$$('#mkind .px').forEach(x=>x.classList.toggle('on',x===b));mdone='';if(mview==='installed')loadInstalled();else msearch()});
+let mview='search';
+function setMview(v){
+  mview=v;$$('#mview .px').forEach(b=>b.classList.toggle('on',b.dataset.m===v));
+  $('#mv-search').hidden=v!=='search';$('#mv-inst').hidden=v!=='installed';$('#mv-worlds').hidden=v!=='worlds';$('#mkind').hidden=v==='worlds';
+  $$('#mkind .px').forEach(b=>{if(b.dataset.k==='modpack'||b.dataset.k==='world')b.hidden=v==='installed'});
+  if(v==='installed'&&(mkind==='modpack'||mkind==='world')){mkind='mod';$$('#mkind .px').forEach(x=>x.classList.toggle('on',x.dataset.k==='mod'))}
+  if(v==='search')modsOpen();if(v==='installed')loadInstalled();if(v==='worlds')loadWorlds();
+}
+$$('#mview .px').forEach(b=>b.onclick=()=>setMview(b.dataset.m));
+async function loadInstalled(){
+  const p=cur(),l=$('#instlist');l.innerHTML='';$('#updres').hidden=true;$('#updcheck').hidden=mkind!=='mod';
+  if(!p){$('#instinfo').textContent='';return}
+  await flush();const r=await API.installed_list(p.name,mkind);const items=r.items||[];
+  $('#instinfo').textContent='Найдено: '+items.length;
+  items.forEach(it=>{
+    const d=mk('div','card row'),t=mk('div');if(!it.enabled)d.style.opacity='.55';
+    t.append(mk('h3',null,it.title),mk('small',null,it.file+(it.ver?' · '+it.ver:'')+' · '+mb(it.size)));
+    const bx=mk('div');bx.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+    const tg=mk('button','px',it.enabled?'Выключить':'Включить');tg.onclick=async()=>{await API.installed_toggle(p.name,mkind,it.file);loadInstalled()};
+    const dl=mk('button','px','Удалить');armed(dl,async()=>{await API.installed_delete(p.name,mkind,it.file);loadInstalled()},'Удалить');
+    bx.append(tg,dl);d.append(t,bx);l.appendChild(d);
+  });
+}
+$('#updcheck').onclick=async()=>{
+  const p=cur();if(!p)return;const box=$('#updres');box.hidden=false;box.textContent='Ищу обновления…';await flush();
+  const r=await API.mods_updates(p.name);box.innerHTML='';
+  if(!r.ok){box.textContent=r.msg;return}
+  if(!r.items.length){box.textContent='Все моды актуальны.';return}
+  const checks=[];
+  r.items.forEach(it=>{const row=mk('label','chk'),cb=mk('input');cb.type='checkbox';cb.checked=true;checks.push([cb,it.file]);row.append(cb,document.createTextNode(it.title+': '+it.from+' → '+it.to));box.append(row)});
+  const go=mk('button','px on','Обновить выбранные');go.style.marginTop='10px';
+  go.onclick=async()=>{const files=checks.filter(c=>c[0].checked).map(c=>c[1]);if(!files.length)return;packStart('Обновление модов…');await flush();const x=await API.mods_update_apply(p.name,files);if(!x.ok){busy=false;gstatus='Готово';renderInspector();info('Ошибка',x.msg)}};
+  box.append(go);
+};
+async function loadWorlds(){
+  const p=cur();if(!p)return;await flush();const wl=$('#wlist'),bl=$('#blist');wl.innerHTML='';bl.innerHTML='';
+  const w=await API.installed_list(p.name,'world');
+  (w.items||[]).forEach(it=>{
+    const d=mk('div','card row'),t=mk('div');t.append(mk('h3',null,it.title),mk('small',null,mb(it.size)));
+    const bx=mk('div');bx.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+    const bk=mk('button','px on','Создать копию');bk.onclick=async()=>{packStart('Копирование мира…');await flush();const x=await API.backup_world(p.name,it.file);if(!x.ok){busy=false;gstatus='Готово';renderInspector();info('Ошибка',x.msg)}};
+    const dl=mk('button','px','Удалить');armed(dl,async()=>{await API.installed_delete(p.name,'world',it.file);loadWorlds()},'Удалить');
+    bx.append(bk,dl);d.append(t,bx);wl.appendChild(d);
+  });
+  if(!(w.items||[]).length)wl.appendChild(mk('p','msgline','Миров пока нет.'));
+  const b=await API.backups_list(p.name);
+  (b.items||[]).forEach(it=>{
+    const d=mk('div','card row'),t=mk('div');t.append(mk('h3',null,it.world),mk('small',null,new Date(it.time*1000).toLocaleString()+' · '+mb(it.size)));
+    const bx=mk('div');bx.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+    const rs=mk('button','px on','Восстановить');rs.onclick=async()=>{const x=await API.backup_restore(p.name,it.file);$('#wmsg').textContent=x.msg||'';loadWorlds()};
+    const dl=mk('button','px','Удалить');armed(dl,async()=>{await API.backup_delete(p.name,it.file);loadWorlds()},'Удалить');
+    bx.append(rs,dl);d.append(t,bx);bl.appendChild(d);
+  });
+  if(!(b.items||[]).length)bl.appendChild(mk('p','msgline','Копий пока нет.'));
+}
+async function loadShots(){
+  const p=cur(),g=$('#shotgrid');g.innerHTML='';if(!p)return;await flush();
+  const r=await API.shots_list(p.name),it=r.items||[];$('#shotinfo').textContent=it.length?'':'Скриншотов пока нет. В игре нажми F2.';
+  it.forEach(s=>{
+    const d=mk('div','sh'),im=document.createElement('img');im.loading='lazy';im.alt='';im.src=s.url;im.onclick=()=>API.shot_open(p.name,s.file);
+    const f=mk('div');f.append(mk('span',null,new Date(s.time*1000).toLocaleString()));
+    const x=mk('button','px','×');armed(x,async()=>{await API.shot_delete(p.name,s.file);loadShots()},'×');f.append(x);d.append(im,f);g.appendChild(d);
+  });
+}
+$('#shotdir').onclick=()=>{const p=cur();if(p)API.open_subfolder(p.name,'screenshots')};
+$('#msort').onchange=()=>{mdone='';msearch()};
+$('#q').oninput=()=>{clearTimeout(mt);mt=setTimeout(msearch,500)};
+
+/* ---------- обновления ---------- */
+function showUpd(r){$('#updtxt').textContent='Доступна новая версия '+r.version;$('#updbar').hidden=false;$('#updgo').onclick=()=>API.open_url(r.url);$('#updlater').onclick=()=>{$('#updbar').hidden=true}}
+$('#updrepo').oninput=e=>{S.cfg.settings.update_repo=e.target.value.trim();save()};
+$('#updchk').onclick=async()=>{$('#updstat').textContent='Проверяю...';await flush();const r=await API.check_update(true);if(r.new){showUpd(r);$('#updstat').textContent='Доступна версия '+r.version}else $('#updstat').textContent=r.msg||''};
+
+/* ---------- настройки ---------- */
+$('#lng').addEventListener('change',e=>I18N.setLang(e.target.value==='English'?'en':'ru'));
+$('#nick').oninput=e=>{S.cfg.account.nick=e.target.value||'Player';chip();save()};
+$('#cid').oninput=e=>{S.cfg.account.client_id=e.target.value.trim();save()};
+$('#ram').oninput=e=>{S.cfg.settings.ram=+e.target.value;$('#ramv').textContent=e.target.value;$('#ramwarn').textContent=ramWarn(+e.target.value);save();renderStatus()};
+$('#cfk').oninput=e=>{S.cfg.settings.cf_key=e.target.value.replace(/\s+/g,'');save()};
+$('#cfchk').onclick=async()=>{$('#cfstat').textContent='Проверяю...';await API.save(S.cfg);const r=await API.cf_check();$('#cfstat').textContent=r.msg};
+[['res','res'],['jv','java'],['ja','jvm'],['lng','lang']].forEach(([id,k])=>{$('#'+id).oninput=$('#'+id).onchange=e=>{S.cfg.settings[k]=e.target.value;save();renderStatus()}});
+$$('.tog').forEach(b=>b.onclick=async()=>{
+  const on=!b.classList.contains('on');b.classList.toggle('on',on);b.textContent=on?'Вкл':'Выкл';S.cfg.settings[b.dataset.k]=on;save();
+  if(b.dataset.k==='snaps'){S.versions=await API.versions(on)}
+});
+$$('#acc .px[data-a]').forEach(b=>b.onclick=()=>{S.cfg.account.type=b.dataset.a;accUI();save();refreshSkin()});
+$('#elygo').onclick=async()=>{const r=await API.ely_login($('#elyl').value.trim(),$('#elyp').value,$('#elyc').value);$('#elystat').textContent=r.msg;if(r.ok){S.cfg.account.ely_name=r.name;S.cfg.account.type='ely';$('#elyp').value='';$('#elyc').value='';accUI();save();refreshSkin()}};
+$('#msgo').onclick=async()=>{const r=await API.ms_url(S.cfg.account.client_id||'');$('#msstat').textContent=r.msg};
+$('#msok').onclick=async()=>{
+  const r=await API.ms_finish($('#mslink').value.trim());$('#msstat').textContent=r.msg;
+  if(r.ok){S.cfg.account.ms_name=r.name;S.cfg.account.type='microsoft';accUI();save();refreshSkin()}
+};
+
+/* ---------- запуск приложения ---------- */
+function hydrate(){
+  const c=S.cfg,s=c.settings,a=c.account;
+  $('#nick').value=a.nick;$('#cid').value=a.client_id||'';
+  $('#ram').value=s.ram;$('#ramv').textContent=s.ram;
+  $('#res').value=s.res;$('#jv').value=s.java||'';$('#ja').value=s.jvm;$('#gd').value=S.root;$('#lng').value=s.lang;I18N.setLang(s.lang==='English'?'en':'ru');
+  $$('.tog').forEach(b=>{b.classList.toggle('on',!!s[b.dataset.k]);b.textContent=s[b.dataset.k]?'Вкл':'Выкл'});
+  if(!c.profiles.length){const dn=s.lang==='English'?'Clean game':'Чистая игра';c.profiles.push({name:dn,version:S.versions[0]||'1.21.1',loader:'Vanilla'});c.selected=dn;save()}
+  $('#secnote').textContent=c.secure?'Токены хранятся в защищённом хранилище Windows.':'Внимание: защищённое хранилище недоступно, токены лежат в config.json.';accUI();renderAll();renderServers();renderFriends();$('#cfk').value=s.cf_key||'';drawHead(null);refreshSkin();if(c.notice)$('#st-msg').textContent=c.notice;
+  $('#updrepo').value=s.update_repo||'';$('#isort').value=s.sort||'name';renderGrid();
+  if(s.upd!==false)API.check_update(false).then(r=>{if(r&&r.new)showUpd(r)}).catch(()=>{});$('#ramwarn').textContent=ramWarn(s.ram);
+}
+const DEMO=[['Yosoko Vanilla','1.21.1','Vanilla'],['Fabric Fresh','1.21.4','Fabric'],['Forge Adventures','1.20.1','Forge'],['Create: Optimized','1.21.1','Forge'],['Modded SMP Season 2','1.20.4','Fabric'],['Hardcore Skyblock','1.21.1','Fabric'],['Vanilla Test 1.21.4','1.21.4','Vanilla'],['Speedrun Practice','1.16.5','Vanilla']];
+let mockLog=[],mockTimers=[];
+const mock={
+  async init(){const demo=location.hash==='#demo';return{cfg:{account:{type:demo?'ely':'offline',nick:'Player',client_id:'',ms_name:'',ely_name:demo?'Charlie_isKING':''},settings:{ram:4,res:'854×480',java:'',jvm:'-XX:+UseG1GC',close:false,console:false,verify:true,lang:location.hash.includes('en')?'English':'Русский',snaps:false},profiles:demo?DEMO.map((d,i)=>({name:d[0],version:d[1],loader:d[2],last:i==1?Math.floor(Date.now()/1000)-7200:0,play:i==1?42*3600+900:0})):[],selected:demo?'Fabric Fresh':'',servers:[],friends:[],secure:true},versions:['1.21.4','1.21.1','1.20.1','1.16.5','1.12.2'],root:'(демо) ~/.yosoko',sys:{ram_gb:16}}},
+  async save(){return true},async versions(){return['1.21.4','1.21.1','1.20.1']},
+  async play(name){
+    mockLog=[];let n=0;const crash=/crash/i.test(name);mockTimers.forEach(clearInterval);
+    const id=setInterval(()=>{n+=.1;onStatus('Демо: скачиваю файлы...');onProgress(n);
+      if(n>=1){clearInterval(id);onGameState(true);onDone(true,'Демо: игра запущена');let i=0;
+        const lg=setInterval(()=>{i++;const l='[12:00:0'+i+'] [Render thread/INFO]: Демо-строка лога '+i+' --accessToken SECRET';mockLog.push(l.replace('SECRET','[СКРЫТО]'));onLog([mockLog[mockLog.length-1]]);
+          if(i>=6){clearInterval(lg);onGameState(false);if(crash){mockLog.push('java.lang.OutOfMemoryError: Java heap space');onCrash({rc:1,cause:'Недостаточно выделенной оперативной памяти (RAM)',detail:'Увеличь память в настройках или в «Редактировать» для этой сборки (сейчас 4 ГБ).',has_crash:true})}}},200);mockTimers.push(lg)}},80);
+    mockTimers.push(id);return{ok:true}},
+  async kill(){mockTimers.forEach(clearInterval);onGameState(false);return{ok:true}},
+  async log_get(k){return{ok:true,text:k==='console'?mockLog.join('\n'):''}},async log_save(){return{ok:true,msg:'Сохранено (демо)'}},
+  async profile_rename(){return{ok:true}},async profile_delete(){return{ok:true}},
+  async ms_url(){return{ok:false,msg:'В демо вход недоступен'}},async ms_finish(){return{ok:false,msg:'В демо вход недоступен'}},
+  async mods_search(q){const all=[['Sodium','Ускорение графики'],['Iris Shaders','Шейдеры'],['Lithium','Оптимизация'],['Mod Menu','Меню модов']];return{ok:true,items:all.filter(m=>m[0].toLowerCase().includes((q||'').toLowerCase())).map((m,i)=>({id:'x'+i,title:m[0],desc:m[1]+'. Описание мода показывается полностью, в несколько строк.',icon:'',author:'автор',downloads:123456}))}},
+  async mod_install(){return{ok:true,msg:'Демо: мод «установлен»'}},async open_folder(){},
+  async cf_check(){return{ok:false,msg:'В демо проверка недоступна'}},
+  async friend_code(){return{ok:true,code:'YOSOKO1:demo',msg:'Код готов (демо): модов 3, ресурсов 1.'}},
+  async friend_add(n){return{ok:true,msg:'Друг добавлен: '+n,friends:[{name:n,version:'1.21.1',loader:'Fabric',mods:3,packs:1,addr:'1.2.3.4:25565',miss:1,confirmed:false}]}},
+  async friend_remove(){return{ok:true,friends:[]}},
+  async installed_list(n,k){if(k==='world')return{ok:true,items:[{file:'World1',title:'World1',ver:'',size:52428800,enabled:true}]};return{ok:true,items:[{file:'sodium.jar',title:'Sodium',ver:'0.5.0',size:1200000,enabled:true},{file:'lithium.jar.disabled',title:'Lithium',ver:'0.1',size:800000,enabled:false}]}},
+  async installed_toggle(){return{ok:true}},async installed_delete(){return{ok:true}},
+  async mods_updates(){return{ok:true,items:[{file:'sodium.jar',title:'Sodium',from:'0.5.0',to:'0.6.0'}]}},
+  async mods_update_apply(){setTimeout(()=>onPackDone({ok:true,msg:'Обновлено модов: 1'}),600);return{ok:true}},
+  async backup_world(){setTimeout(()=>onPackDone({ok:true,msg:'Копия мира создана: World1'}),600);return{ok:true}},
+  async backups_list(){return{ok:true,items:[{file:'World1__20261214-120000.zip',world:'World1',time:Math.floor(Date.now()/1000)-3600,size:20971520}]}},
+  async backup_restore(){return{ok:true,msg:'Мир восстановлен как «World1 (восстановлено)». Старый мир не тронут.'}},async backup_delete(){return{ok:true}},
+  async profile_duplicate(n){setTimeout(()=>onPackDone({ok:true,msg:'Копия создана: '+n+' (копия)',profile:{name:n+' (копия)',version:'1.21.1',loader:'Vanilla',dir:'copy'}}),600);return{ok:true}},
+  async servers_status(a){return{ok:true,items:a.map((x,i)=>i?{addr:x,online:false}:{addr:x,online:true,players:'3/20',version:'1.21.1',motd:'Привет, мир',ms:45})}},
+  async shots_list(){const svg=c=>'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="220" height="140"><rect width="220" height="140" fill="'+c+'"/></svg>');return{ok:true,items:[{file:'a.png',time:Math.floor(Date.now()/1000)-600,url:svg('#3b6fb6')},{file:'b.png',time:Math.floor(Date.now()/1000)-9000,url:svg('#3f8f66')}]}},
+  async shot_open(){},async shot_delete(){return{ok:true}},async open_subfolder(){},
+  async check_update(){return{ok:true,new:true,version:'v9.9',url:'https://github.com/x/y/releases/latest'}},async open_url(){},
+  async pack_import(){return{ok:false,msg:'Импорт отменён'}},
+  async pack_install_modrinth(pid,title){let n=0;const id=setInterval(()=>{n+=.1;onStatus('Демо: скачиваю файлы сборки...');onProgress(n);if(n>=1){clearInterval(id);onPackDone({ok:true,msg:'Сборка установлена: '+title,profile:{name:title,version:'1.20.1',loader:'Fabric',loader_ver:'0.15.7',dir:'demo'}})}},100);return{ok:true}},
+  async pack_export(name){let n=0;const id=setInterval(()=>{n+=.2;onProgress(n);if(n>=1){clearInterval(id);onPackDone({ok:true,export:true,msg:'Сборка сохранена: C:/demo/'+name+'.mrpack'})}},100);return{ok:true}},async diag_get(){return{ok:true,text:'Демо-отчёт'}},async diag_save(){return{ok:true,msg:'Сохранено (демо)'}},async friend_details(){return{ok:true,mc:'1.21.1',loader:'Fabric',addr:'1.2.3.4:25565',mods:['Sodium (sodium.jar)','Lithium (lithium.jar)'],res:['Faithful (f.zip)'],shd:[],miss:['custom.jar'],confirmed:false}},async friend_confirm(n){return{ok:true,friends:[{name:n,version:'1.21.1',loader:'Fabric',mods:3,packs:1,addr:'1.2.3.4:25565',miss:1,confirmed:true}]}},
+  async ely_login(){return{ok:false,msg:'В демо вход недоступен'}},async get_skin(){return{ok:false}},async set_skin(){return{ok:true,msg:'Демо: скин сохранён'}},async clear_skin(){return{ok:true}},
+  async cf_search(){return{ok:true,items:[{id:'1',title:'JourneyMap (CurseForge)',desc:'Карта мира в реальном времени. Демо-описание мода.',icon:'',author:'автор',downloads:987654,url:''}]}},
+  async cf_install(){return{ok:true,msg:'Демо: мод «установлен»'}}
+};
+async function start(api){if(started)return;started=true;API=api;const r=await API.init();S.cfg=r.cfg;S.versions=r.versions;S.root=r.root;S.sys=r.sys||{};hydrate()}
+function realApi(){return window.pywebview&&window.pywebview.api&&typeof window.pywebview.api.init==='function'?window.pywebview.api:null}
+window.addEventListener('pywebviewready',()=>{const a=realApi();if(a)start(a)});
+let tries=0;
+const iv=setInterval(()=>{const a=realApi();
+  if(a&&!started){clearInterval(iv);start(a)}
+  else if(!started&&++tries>48){clearInterval(iv);start(mock);setInterval(()=>{if(realApi())location.reload()},500)}
+},250);
+
+(function(){
+  const el=$('#cv');
+  if(!window.THREE){el.textContent='3D не загрузился';return}
+  const T=THREE,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let W=el.clientWidth||300,H=el.clientHeight||400;
+  const r=new T.WebGLRenderer({antialias:false,alpha:true});
+  r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.setSize(W,H);el.appendChild(r.domElement);
+  const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,W/H,.1,200);cam.position.set(0,0,78);
+  sc.add(new T.AmbientLight(0xffffff,.9));const dl=new T.DirectionalLight(0xffffff,.45);dl.position.set(10,20,30);sc.add(dl);
+  const m=new T.Group();m.position.y=2;sc.add(m);
+  let parts={};
+  function defSkin(){
+    const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');
+    const f=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)};
+    f('#8a45d6',0,0,32,16);f('#1b1038',9,10,6,3);f('#ff4fb8',10,11,1,1);f('#ff4fb8',13,11,1,1);f('#ff4fb8',3,0,2,2);
+    f('#b46cf0',16,16,24,16);f('#ff4fb8',22,22,4,3);f('#7a2fc4',16,30,24,2);
+    f('#8a45d6',40,16,16,16);f('#8a45d6',32,48,16,16);
+    f('#5a2299',0,16,16,16);f('#4a1a80',16,48,16,16);
+    if(document.documentElement.dataset.theme==='mono'){const d=x.getImageData(0,0,64,64),p=d.data;for(let i=0;i<p.length;i+=4){const g=.3*p[i]+.59*p[i+1]+.11*p[i+2];p[i]=p[i+1]=p[i+2]=Math.min(255,g<40?g:g*1.7)}x.putImageData(d,0,0)}
+    return c;
+  }
+  function box(w,h,d,u,v,g){
+    const geo=new T.BoxGeometry(w+g,h+g,d+g),uv=geo.attributes.uv;
+    const reg=[[u+d+w,v+d,d,h],[u,v+d,d,h],[u+d,v,w,d],[u+d+w,v,w,d],[u+d,v+d,w,h],[u+2*d+w,v+d,w,h]];
+    for(let f=0;f<6;f++){const q=reg[f];for(let k=0;k<4;k++){const i=f*4+k;uv.setXY(i,(q[0]+q[2]*uv.getX(i))/64,1-(q[1]+q[3]*(1-uv.getY(i)))/64)}}
+    return geo;
+  }
+  let cur=null,slimMode=false,usingDefault=true;
+  function build(cv,legacy){cur={cv,legacy};const aw=slimMode?3:4,ax=slimMode?5.5:6;
+    while(m.children.length)m.remove(m.children[0]);
+    const tex=new T.CanvasTexture(cv);tex.magFilter=T.NearestFilter;tex.minFilter=T.NearestFilter;tex.generateMipmaps=false;
+    const mb=new T.MeshLambertMaterial({map:tex,alphaTest:.5,transparent:true});
+    const mo=new T.MeshLambertMaterial({map:tex,alphaTest:.5,transparent:true,side:T.DoubleSide});
+    function part(w,h,d,u,v,ou,ov,x,y,oy,key){
+      const g=new T.Group();g.position.set(x,y,0);
+      const a=new T.Mesh(box(w,h,d,u,v,0),mb);a.position.y=oy;g.add(a);
+      const b=new T.Mesh(box(w,h,d,ou,ov,key==='head'?1:.5),mo);b.position.y=oy;g.add(b);
+      m.add(g);parts[key]=g;
+    }
+    part(8,8,8,0,0,32,0,0,6,4,'head');
+    part(8,12,4,16,16,16,32,0,0,0,'body');
+    part(aw,12,4,40,16,40,32,-ax,6,-6,'ra');
+    part(aw,12,4,legacy?40:32,legacy?16:48,legacy?40:48,legacy?32:48,ax,6,-6,'la');
+    part(4,12,4,0,16,0,32,-2,-6,-6,'rl');
+    part(4,12,4,legacy?0:16,legacy?16:48,legacy?0:0,legacy?32:48,2,-6,-6,'ll');
+  }
+  build(defSkin(),false);
+  let drag=false,lx=0,ly=0,ry=.6,rx=.08,t=0;
+  el.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;el.setPointerCapture(e.pointerId);el.style.cursor='grabbing'});
+  el.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-lx)*.012;rx=Math.max(-.8,Math.min(.8,rx+(e.clientY-ly)*.01));lx=e.clientX;ly=e.clientY});
+  ['pointerup','pointercancel'].forEach(n=>el.addEventListener(n,()=>{drag=false;el.style.cursor='grab'}));
+  new ResizeObserver(()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}).observe(el);
+  (function loop(){
+    requestAnimationFrame(loop);
+    if(!reduce){if(!drag)ry+=.008;t+=.05;const s=Math.sin(t)*.45;
+      parts.ra.rotation.x=s;parts.la.rotation.x=-s;parts.rl.rotation.x=-s;parts.ll.rotation.x=s;}
+    m.rotation.y=ry;m.rotation.x=rx;r.render(sc,cam);
+  })();
+  $$('#sm .px').forEach((b,i)=>b.onclick=()=>{slimMode=i===1;$$('#sm .px').forEach(x=>x.classList.toggle('on',x===b));build(cur.cv,cur.legacy);window.onSkinMode&&window.onSkinMode(slimMode)});
+  window.applySkin=(url,slim)=>{slimMode=!!slim;$$('#sm .px').forEach((x,i)=>x.classList.toggle('on',(i===1)===slimMode));const im=new Image();im.onload=()=>{if(im.width!==64||(im.height!==64&&im.height!==32))return;const c=document.createElement('canvas');c.width=c.height=64;c.getContext('2d').drawImage(im,0,0);usingDefault=false;build(c,im.height===32)};im.src=url};
+  window.refreshMascot=()=>{if(usingDefault)build(defSkin(),false)};
+  $('#upl').onclick=()=>$('#file').click();
+  $('#rst').onclick=()=>{usingDefault=true;build(defSkin(),false);$('#skn').textContent='Скин сброшен';window.onSkinReset&&window.onSkinReset()};
+  $('#file').onchange=e=>{
+    const f=e.target.files[0];if(!f)return;
+    const rd=new FileReader();
+    rd.onload=()=>{const im=new Image();
+      im.onload=()=>{
+        if(im.width!==64||(im.height!==64&&im.height!==32)){$('#skn').textContent='Нужен PNG 64×64 или 64×32';return}
+        const c=document.createElement('canvas');c.width=c.height=64;c.getContext('2d').drawImage(im,0,0);
+        usingDefault=false;build(c,im.height===32);$('#skn').textContent='Скин загружен';window.onSkinChosen&&window.onSkinChosen(rd.result,slimMode);
+      };
+      im.onerror=()=>{$('#skn').textContent='Не удалось прочитать файл'};
+      im.src=rd.result};
+    rd.readAsDataURL(f);e.target.value='';
+  };
+})();
+</script>
+</body>
+</html>
