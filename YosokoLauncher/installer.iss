@@ -1,6 +1,6 @@
 [Setup]
 AppName=Yosoko Launcher
-AppVersion=2.3
+AppVersion=3.0
 AppPublisher=Yosoko
 DefaultDirName={autopf}\Yosoko Launcher
 DefaultGroupName=Yosoko Launcher

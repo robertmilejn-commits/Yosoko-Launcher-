@@ -13,6 +13,6 @@ if not defined PY (
   exit /b
 )
 echo Подготовка, первый раз это занимает минуту...
-%PY% -m pip install -q pywebview "minecraft-launcher-lib>=6.0"
+%PY% -m pip install -q pywebview "minecraft-launcher-lib>=6.0" keyring
 %PY% launcher.py
 pause

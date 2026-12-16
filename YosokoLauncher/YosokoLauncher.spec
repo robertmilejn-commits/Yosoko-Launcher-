@@ -1,11 +1,13 @@
 # -*- mode: python ; coding: utf-8 -*-
 from PyInstaller.utils.hooks import collect_data_files
+from PyInstaller.utils.hooks import collect_submodules
 from PyInstaller.utils.hooks import collect_all
 
-datas = [('ui', 'ui')]
+datas = [('ui', 'ui'), ('yosoko.ico', '.')]
 binaries = []
-hiddenimports = []
+hiddenimports = ['keyring.backends.Windows']
 datas += collect_data_files('minecraft_launcher_lib')
+hiddenimports += collect_submodules('keyring')
 tmp_ret = collect_all('webview')
 datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 

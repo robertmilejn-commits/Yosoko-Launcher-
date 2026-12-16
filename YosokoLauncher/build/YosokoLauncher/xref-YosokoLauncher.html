@@ -15,7 +15,7 @@
 
 <div class="node">
   <a name="launcher.py"></a>
-  <a target="code" href="///C:/Users/Olly/Downloads/YosokoLauncher_v2.3/YosokoLauncher/launcher.py" type="text/plain"><tt>launcher.py</tt></a>
+  <a target="code" href="///C:/Users/Olly/Downloads/YosokoLauncher_v3.0/YosokoLauncher/launcher.py" type="text/plain"><tt>launcher.py</tt></a>
 <span class="moduletype">Script</span>  <div class="import">
 imports:
     <a href="#_collections_abc">_collections_abc</a>
@@ -25,6 +25,7 @@ imports:
  &#8226;   <a href="#codecs">codecs</a>
  &#8226;   <a href="#collections">collections</a>
  &#8226;   <a href="#collections.abc">collections.abc</a>
+ &#8226;   <a href="#concurrent.futures">concurrent.futures</a>
  &#8226;   <a href="#copyreg">copyreg</a>
  &#8226;   <a href="#ctypes">ctypes</a>
  &#8226;   <a href="#encodings">encodings</a>
@@ -157,6 +158,34 @@ imports:
  &#8226;   <a href="#inspect">inspect</a>
  &#8226;   <a href="#io">io</a>
  &#8226;   <a href="#json">json</a>
+ &#8226;   <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.__main__">keyring.__main__</a>
+ &#8226;   <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.backends">keyring.backends</a>
+ &#8226;   <a href="#keyring.backends.SecretService">keyring.backends.SecretService</a>
+ &#8226;   <a href="#keyring.backends.Windows">keyring.backends.Windows</a>
+ &#8226;   <a href="#keyring.backends.chainer">keyring.backends.chainer</a>
+ &#8226;   <a href="#keyring.backends.fail">keyring.backends.fail</a>
+ &#8226;   <a href="#keyring.backends.kwallet">keyring.backends.kwallet</a>
+ &#8226;   <a href="#keyring.backends.libsecret">keyring.backends.libsecret</a>
+ &#8226;   <a href="#keyring.backends.macOS">keyring.backends.macOS</a>
+ &#8226;   <a href="#keyring.backends.macOS.api">keyring.backends.macOS.api</a>
+ &#8226;   <a href="#keyring.backends.null">keyring.backends.null</a>
+ &#8226;   <a href="#keyring.cli">keyring.cli</a>
+ &#8226;   <a href="#keyring.compat">keyring.compat</a>
+ &#8226;   <a href="#keyring.compat.properties">keyring.compat.properties</a>
+ &#8226;   <a href="#keyring.compat.py312">keyring.compat.py312</a>
+ &#8226;   <a href="#keyring.completion">keyring.completion</a>
+ &#8226;   <a href="#keyring.core">keyring.core</a>
+ &#8226;   <a href="#keyring.credentials">keyring.credentials</a>
+ &#8226;   <a href="#keyring.devpi_client">keyring.devpi_client</a>
+ &#8226;   <a href="#keyring.errors">keyring.errors</a>
+ &#8226;   <a href="#keyring.http">keyring.http</a>
+ &#8226;   <a href="#keyring.testing">keyring.testing</a>
+ &#8226;   <a href="#keyring.testing.backend">keyring.testing.backend</a>
+ &#8226;   <a href="#keyring.testing.util">keyring.testing.util</a>
+ &#8226;   <a href="#keyring.util">keyring.util</a>
+ &#8226;   <a href="#keyring.util.platform_">keyring.util.platform_</a>
  &#8226;   <a href="#keyword">keyword</a>
  &#8226;   <a href="#linecache">linecache</a>
  &#8226;   <a href="#locale">locale</a>
@@ -165,6 +194,7 @@ imports:
  &#8226;   <a href="#operator">operator</a>
  &#8226;   <a href="#os">os</a>
  &#8226;   <a href="#pathlib">pathlib</a>
+ &#8226;   <a href="#platform">platform</a>
  &#8226;   <a href="#posixpath">posixpath</a>
  &#8226;   <a href="#pyi_rth_inspect.py">pyi_rth_inspect.py</a>
  &#8226;   <a href="#pyi_rth_multiprocessing.py">pyi_rth_multiprocessing.py</a>
@@ -178,10 +208,12 @@ imports:
  &#8226;   <a href="#reprlib">reprlib</a>
  &#8226;   <a href="#shlex">shlex</a>
  &#8226;   <a href="#shutil">shutil</a>
+ &#8226;   <a href="#socket">socket</a>
  &#8226;   <a href="#sre_compile">sre_compile</a>
  &#8226;   <a href="#sre_constants">sre_constants</a>
  &#8226;   <a href="#sre_parse">sre_parse</a>
  &#8226;   <a href="#stat">stat</a>
+ &#8226;   <a href="#struct">struct</a>
  &#8226;   <a href="#subprocess">subprocess</a>
  &#8226;   <a href="#sys">sys</a>
  &#8226;   <a href="#threading">threading</a>
@@ -479,11 +511,23 @@ imported by:
 </div>
 
 <div class="node">
+  <a name="'dbus.mainloop'"></a>
+  <a target="code" href="" type="text/plain"><tt>'dbus.mainloop'</tt></a>
+<span class="moduletype">MissingModule</span>  <div class="import">
+imported by:
+    <a href="#keyring.backends.kwallet">keyring.backends.kwallet</a>
+
+  </div>
+
+</div>
+
+<div class="node">
   <a name="'gi.repository'"></a>
   <a target="code" href="" type="text/plain"><tt>'gi.repository'</tt></a>
 <span class="moduletype">MissingModule</span>  <div class="import">
 imported by:
-    <a href="#webview.platforms.gtk">webview.platforms.gtk</a>
+    <a href="#keyring.backends.libsecret">keyring.backends.libsecret</a>
+ &#8226;   <a href="#webview.platforms.gtk">webview.platforms.gtk</a>
 
   </div>
 
@@ -682,6 +726,17 @@ imported by:
 <span class="moduletype">MissingModule</span>  <div class="import">
 imported by:
     <a href="#webview.platforms.qt">webview.platforms.qt</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="'secretstorage.exceptions'"></a>
+  <a target="code" href="" type="text/plain"><tt>'secretstorage.exceptions'</tt></a>
+<span class="moduletype">MissingModule</span>  <div class="import">
+imported by:
+    <a href="#keyring.backends.SecretService">keyring.backends.SecretService</a>
 
   </div>
 
@@ -1492,6 +1547,15 @@ imported by:
  &#8226;   <a href="#charset_normalizer.version">charset_normalizer.version</a>
  &#8226;   <a href="#idna.core">idna.core</a>
  &#8226;   <a href="#idna.uts46data">idna.uts46data</a>
+ &#8226;   <a href="#jaraco.classes.properties">jaraco.classes.properties</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
+ &#8226;   <a href="#jaraco.functools">jaraco.functools</a>
+ &#8226;   <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.backends.Windows">keyring.backends.Windows</a>
+ &#8226;   <a href="#keyring.backends.macOS.api">keyring.backends.macOS.api</a>
+ &#8226;   <a href="#keyring.cli">keyring.cli</a>
+ &#8226;   <a href="#keyring.core">keyring.core</a>
+ &#8226;   <a href="#keyring.credentials">keyring.credentials</a>
  &#8226;   <a href="#packaging._elffile">packaging._elffile</a>
  &#8226;   <a href="#packaging._manylinux">packaging._manylinux</a>
  &#8226;   <a href="#packaging._musllinux">packaging._musllinux</a>
@@ -1554,8 +1618,6 @@ imported by:
  &#8226;   <a href="#setuptools._vendor.importlib_metadata">setuptools._vendor.importlib_metadata</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata._meta">setuptools._vendor.importlib_metadata._meta</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata.compat.py39">setuptools._vendor.importlib_metadata.compat.py39</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.context">setuptools._vendor.jaraco.context</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.functools">setuptools._vendor.jaraco.functools</a>
  &#8226;   <a href="#setuptools._vendor.packaging._elffile">setuptools._vendor.packaging._elffile</a>
  &#8226;   <a href="#setuptools._vendor.packaging._manylinux">setuptools._vendor.packaging._manylinux</a>
  &#8226;   <a href="#setuptools._vendor.packaging._musllinux">setuptools._vendor.packaging._musllinux</a>
@@ -2619,7 +2681,8 @@ imported by:
   <a target="code" href="" type="text/plain"><tt>_typeshed</tt></a>
 <span class="moduletype">MissingModule</span>  <div class="import">
 imported by:
-    <a href="#requests.cookies">requests.cookies</a>
+    <a href="#jaraco.context">jaraco.context</a>
+ &#8226;   <a href="#requests.cookies">requests.cookies</a>
  &#8226;   <a href="#setuptools._distutils.dist">setuptools._distutils.dist</a>
  &#8226;   <a href="#setuptools._vendor.wheel.wheelfile">setuptools._vendor.wheel.wheelfile</a>
  &#8226;   <a href="#setuptools.command.bdist_egg">setuptools.command.bdist_egg</a>
@@ -2762,6 +2825,8 @@ imported by:
  &#8226;   <a href="#importlib.resources.abc">importlib.resources.abc</a>
  &#8226;   <a href="#inspect">inspect</a>
  &#8226;   <a href="#io">io</a>
+ &#8226;   <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.credentials">keyring.credentials</a>
  &#8226;   <a href="#launcher.py">launcher.py</a>
  &#8226;   <a href="#minecraft_launcher_lib.mod_loader._base">minecraft_launcher_lib.mod_loader._base</a>
  &#8226;   <a href="#multiprocessing.reduction">multiprocessing.reduction</a>
@@ -2907,6 +2972,8 @@ imported by:
  &#8226;   <a href="#gzip">gzip</a>
  &#8226;   <a href="#http.server">http.server</a>
  &#8226;   <a href="#inspect">inspect</a>
+ &#8226;   <a href="#keyring.cli">keyring.cli</a>
+ &#8226;   <a href="#keyring.completion">keyring.completion</a>
  &#8226;   <a href="#py_compile">py_compile</a>
  &#8226;   <a href="#setuptools._vendor.backports.tarfile">setuptools._vendor.backports.tarfile</a>
  &#8226;   <a href="#tarfile">tarfile</a>
@@ -3933,8 +4000,8 @@ imports:
   </div>
   <div class="import">
 imported by:
-    <a href="#setuptools._vendor.backports.tarfile">setuptools._vendor.backports.tarfile</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.context">setuptools._vendor.jaraco.context</a>
+    <a href="#jaraco.context">jaraco.context</a>
+ &#8226;   <a href="#setuptools._vendor.backports.tarfile">setuptools._vendor.backports.tarfile</a>
  &#8226;   <a href="#urllib3.response">urllib3.response</a>
  &#8226;   <a href="#urllib3.util.request">urllib3.util.request</a>
 
@@ -4013,11 +4080,11 @@ imported by:
     <a href="#charset_normalizer.utils">charset_normalizer.utils</a>
  &#8226;   <a href="#idna.core">idna.core</a>
  &#8226;   <a href="#idna.intranges">idna.intranges</a>
+ &#8226;   <a href="#more_itertools.recipes">more_itertools.recipes</a>
  &#8226;   <a href="#multiprocessing.heap">multiprocessing.heap</a>
  &#8226;   <a href="#packaging._ranges">packaging._ranges</a>
  &#8226;   <a href="#packaging.ranges">packaging.ranges</a>
  &#8226;   <a href="#random">random</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.recipes">setuptools._vendor.more_itertools.recipes</a>
  &#8226;   <a href="#statistics">statistics</a>
  &#8226;   <a href="#urllib.request">urllib.request</a>
 
@@ -4167,6 +4234,7 @@ imported by:
  &#8226;   <a href="#gettext">gettext</a>
  &#8226;   <a href="#gzip">gzip</a>
  &#8226;   <a href="#inspect">inspect</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
  &#8226;   <a href="#locale">locale</a>
  &#8226;   <a href="#lzma">lzma</a>
  &#8226;   <a href="#operator">operator</a>
@@ -5546,6 +5614,8 @@ imported by:
  &#8226;   <a href="#importlib.resources.readers">importlib.resources.readers</a>
  &#8226;   <a href="#inspect">inspect</a>
  &#8226;   <a href="#launcher.py">launcher.py</a>
+ &#8226;   <a href="#more_itertools.more">more_itertools.more</a>
+ &#8226;   <a href="#more_itertools.recipes">more_itertools.recipes</a>
  &#8226;   <a href="#multiprocessing.heap">multiprocessing.heap</a>
  &#8226;   <a href="#multiprocessing.pool">multiprocessing.pool</a>
  &#8226;   <a href="#multiprocessing.queues">multiprocessing.queues</a>
@@ -5564,8 +5634,6 @@ imported by:
  &#8226;   <a href="#setuptools._vendor.importlib_metadata">setuptools._vendor.importlib_metadata</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata._collections">setuptools._vendor.importlib_metadata._collections</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata._itertools">setuptools._vendor.importlib_metadata._itertools</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.more">setuptools._vendor.more_itertools.more</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.recipes">setuptools._vendor.more_itertools.recipes</a>
  &#8226;   <a href="#setuptools._vendor.packaging._manylinux">setuptools._vendor.packaging._manylinux</a>
  &#8226;   <a href="#setuptools._vendor.zipp._functools">setuptools._vendor.zipp._functools</a>
  &#8226;   <a href="#setuptools.command._requirestxt">setuptools.command._requirestxt</a>
@@ -5626,8 +5694,12 @@ imported by:
  &#8226;   <a href="#configparser">configparser</a>
  &#8226;   <a href="#http.client">http.client</a>
  &#8226;   <a href="#inspect">inspect</a>
+ &#8226;   <a href="#jaraco.classes.properties">jaraco.classes.properties</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
+ &#8226;   <a href="#jaraco.functools">jaraco.functools</a>
  &#8226;   <a href="#launcher.py">launcher.py</a>
  &#8226;   <a href="#logging">logging</a>
+ &#8226;   <a href="#more_itertools.more">more_itertools.more</a>
  &#8226;   <a href="#packaging._manylinux">packaging._manylinux</a>
  &#8226;   <a href="#packaging._musllinux">packaging._musllinux</a>
  &#8226;   <a href="#packaging._ranges">packaging._ranges</a>
@@ -5674,9 +5746,6 @@ imported by:
  &#8226;   <a href="#setuptools._shutil">setuptools._shutil</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata">setuptools._vendor.importlib_metadata</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata._meta">setuptools._vendor.importlib_metadata._meta</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.context">setuptools._vendor.jaraco.context</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.functools">setuptools._vendor.jaraco.functools</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.more">setuptools._vendor.more_itertools.more</a>
  &#8226;   <a href="#setuptools._vendor.packaging._manylinux">setuptools._vendor.packaging._manylinux</a>
  &#8226;   <a href="#setuptools._vendor.packaging._musllinux">setuptools._vendor.packaging._musllinux</a>
  &#8226;   <a href="#setuptools._vendor.packaging._parser">setuptools._vendor.packaging._parser</a>
@@ -5762,6 +5831,7 @@ imported by:
  &#8226;   <a href="#concurrent.futures._base">concurrent.futures._base</a>
  &#8226;   <a href="#concurrent.futures.process">concurrent.futures.process</a>
  &#8226;   <a href="#concurrent.futures.thread">concurrent.futures.thread</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
  &#8226;   <a href="#minecraft_launcher_lib.install">minecraft_launcher_lib.install</a>
  &#8226;   <a href="#minecraft_launcher_lib.runtime">minecraft_launcher_lib.runtime</a>
  &#8226;   <a href="#setuptools._distutils.command.build_ext">setuptools._distutils.command.build_ext</a>
@@ -5864,6 +5934,7 @@ imports:
   <div class="import">
 imported by:
     <a href="#bottle">bottle</a>
+ &#8226;   <a href="#keyring.core">keyring.core</a>
  &#8226;   <a href="#setuptools._distutils.dist">setuptools._distutils.dist</a>
  &#8226;   <a href="#setuptools.command.setopt">setuptools.command.setopt</a>
  &#8226;   <a href="#setuptools.config.expand">setuptools.config.expand</a>
@@ -5901,6 +5972,14 @@ imported by:
  &#8226;   <a href="#importlib.metadata">importlib.metadata</a>
  &#8226;   <a href="#importlib.resources._adapters">importlib.resources._adapters</a>
  &#8226;   <a href="#importlib.resources._common">importlib.resources._common</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
+ &#8226;   <a href="#keyring.backends.SecretService">keyring.backends.SecretService</a>
+ &#8226;   <a href="#keyring.backends.kwallet">keyring.backends.kwallet</a>
+ &#8226;   <a href="#keyring.backends.macOS.api">keyring.backends.macOS.api</a>
+ &#8226;   <a href="#keyring.testing.util">keyring.testing.util</a>
+ &#8226;   <a href="#keyring.util">keyring.util</a>
+ &#8226;   <a href="#more_itertools.more">more_itertools.more</a>
+ &#8226;   <a href="#more_itertools.recipes">more_itertools.recipes</a>
  &#8226;   <a href="#packaging._manylinux">packaging._manylinux</a>
  &#8226;   <a href="#packaging._tokenizer">packaging._tokenizer</a>
  &#8226;   <a href="#requests.utils">requests.utils</a>
@@ -5913,9 +5992,6 @@ imported by:
  &#8226;   <a href="#setuptools._distutils.version">setuptools._distutils.version</a>
  &#8226;   <a href="#setuptools._path">setuptools._path</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata">setuptools._vendor.importlib_metadata</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.context">setuptools._vendor.jaraco.context</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.more">setuptools._vendor.more_itertools.more</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.recipes">setuptools._vendor.more_itertools.recipes</a>
  &#8226;   <a href="#setuptools._vendor.packaging._manylinux">setuptools._vendor.packaging._manylinux</a>
  &#8226;   <a href="#setuptools._vendor.packaging._tokenizer">setuptools._vendor.packaging._tokenizer</a>
  &#8226;   <a href="#setuptools.archive_util">setuptools.archive_util</a>
@@ -5983,6 +6059,7 @@ imported by:
  &#8226;   <a href="#gettext">gettext</a>
  &#8226;   <a href="#http.cookiejar">http.cookiejar</a>
  &#8226;   <a href="#http.server">http.server</a>
+ &#8226;   <a href="#keyring.backend">keyring.backend</a>
  &#8226;   <a href="#minecraft_launcher_lib.command">minecraft_launcher_lib.command</a>
  &#8226;   <a href="#packaging.requirements">packaging.requirements</a>
  &#8226;   <a href="#pefile">pefile</a>
@@ -6084,6 +6161,7 @@ imported by:
  &#8226;   <a href="#ctypes.macholib">ctypes.macholib</a>
  &#8226;   <a href="#ctypes.util">ctypes.util</a>
  &#8226;   <a href="#ctypes.wintypes">ctypes.wintypes</a>
+ &#8226;   <a href="#keyring.backends.macOS.api">keyring.backends.macOS.api</a>
  &#8226;   <a href="#launcher.py">launcher.py</a>
  &#8226;   <a href="#multiprocessing.sharedctypes">multiprocessing.sharedctypes</a>
  &#8226;   <a href="#packaging._manylinux">packaging._manylinux</a>
@@ -6238,6 +6316,7 @@ imported by:
     <a href="#PyInstaller.compat">PyInstaller.compat</a>
  &#8226;   <a href="#cffi.api">cffi.api</a>
  &#8226;   <a href="#clr_loader.util.find">clr_loader.util.find</a>
+ &#8226;   <a href="#keyring.backends.macOS.api">keyring.backends.macOS.api</a>
 
   </div>
 
@@ -6291,6 +6370,7 @@ imports:
 imported by:
     <a href="#clr_loader.types">clr_loader.types</a>
  &#8226;   <a href="#clr_loader.util.runtime_spec">clr_loader.util.runtime_spec</a>
+ &#8226;   <a href="#more_itertools.recipes">more_itertools.recipes</a>
  &#8226;   <a href="#packaging._tokenizer">packaging._tokenizer</a>
  &#8226;   <a href="#pprint">pprint</a>
  &#8226;   <a href="#pycparser.c_lexer">pycparser.c_lexer</a>
@@ -6339,6 +6419,17 @@ imported by:
  &#8226;   <a href="#webview">webview</a>
  &#8226;   <a href="#win32ctypes.pywin32.pywintypes">win32ctypes.pywin32.pywintypes</a>
  &#8226;   <a href="#xmlrpc.client">xmlrpc.client</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="dbus"></a>
+  <a target="code" href="" type="text/plain"><tt>dbus</tt></a>
+<span class="moduletype">MissingModule</span>  <div class="import">
+imported by:
+    <a href="#keyring.backends.kwallet">keyring.backends.kwallet</a>
 
   </div>
 
@@ -9518,13 +9609,13 @@ imported by:
  &#8226;   <a href="#gettext">gettext</a>
  &#8226;   <a href="#gzip">gzip</a>
  &#8226;   <a href="#http.client">http.client</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
  &#8226;   <a href="#multiprocessing.connection">multiprocessing.connection</a>
  &#8226;   <a href="#multiprocessing.forkserver">multiprocessing.forkserver</a>
  &#8226;   <a href="#multiprocessing.queues">multiprocessing.queues</a>
  &#8226;   <a href="#multiprocessing.shared_memory">multiprocessing.shared_memory</a>
  &#8226;   <a href="#pathlib">pathlib</a>
  &#8226;   <a href="#setuptools._distutils.file_util">setuptools._distutils.file_util</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.context">setuptools._vendor.jaraco.context</a>
  &#8226;   <a href="#shutil">shutil</a>
  &#8226;   <a href="#socket">socket</a>
  &#8226;   <a href="#ssl">ssl</a>
@@ -9696,9 +9787,17 @@ imported by:
  &#8226;   <a href="#importlib.resources._legacy">importlib.resources._legacy</a>
  &#8226;   <a href="#inspect">inspect</a>
  &#8226;   <a href="#ipaddress">ipaddress</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
+ &#8226;   <a href="#jaraco.functools">jaraco.functools</a>
+ &#8226;   <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.backends.macOS">keyring.backends.macOS</a>
+ &#8226;   <a href="#keyring.backends.macOS.api">keyring.backends.macOS.api</a>
+ &#8226;   <a href="#keyring.devpi_client">keyring.devpi_client</a>
  &#8226;   <a href="#launcher.py">launcher.py</a>
  &#8226;   <a href="#linecache">linecache</a>
  &#8226;   <a href="#locale">locale</a>
+ &#8226;   <a href="#more_itertools.more">more_itertools.more</a>
+ &#8226;   <a href="#more_itertools.recipes">more_itertools.recipes</a>
  &#8226;   <a href="#multiprocessing.reduction">multiprocessing.reduction</a>
  &#8226;   <a href="#multiprocessing.shared_memory">multiprocessing.shared_memory</a>
  &#8226;   <a href="#operator">operator</a>
@@ -9728,11 +9827,7 @@ imported by:
  &#8226;   <a href="#setuptools._vendor.importlib_metadata">setuptools._vendor.importlib_metadata</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata._functools">setuptools._vendor.importlib_metadata._functools</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata._typing">setuptools._vendor.importlib_metadata._typing</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.context">setuptools._vendor.jaraco.context</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.functools">setuptools._vendor.jaraco.functools</a>
  &#8226;   <a href="#setuptools._vendor.jaraco.text">setuptools._vendor.jaraco.text</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.more">setuptools._vendor.more_itertools.more</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.recipes">setuptools._vendor.more_itertools.recipes</a>
  &#8226;   <a href="#setuptools._vendor.packaging._manylinux">setuptools._vendor.packaging._manylinux</a>
  &#8226;   <a href="#setuptools._vendor.packaging._musllinux">setuptools._vendor.packaging._musllinux</a>
  &#8226;   <a href="#setuptools._vendor.packaging._ranges">setuptools._vendor.packaging._ranges</a>
@@ -9849,7 +9944,9 @@ imports:
   </div>
   <div class="import">
 imported by:
-    <a href="#urllib.request">urllib.request</a>
+    <a href="#keyring.cli">keyring.cli</a>
+ &#8226;   <a href="#keyring.http">keyring.http</a>
+ &#8226;   <a href="#urllib.request">urllib.request</a>
 
   </div>
 
@@ -9897,7 +9994,8 @@ imported by:
   <a target="code" href="" type="text/plain"><tt>gi</tt></a>
 <span class="moduletype">MissingModule</span>  <div class="import">
 imported by:
-    <a href="#webview.platforms.gtk">webview.platforms.gtk</a>
+    <a href="#keyring.backends.libsecret">keyring.backends.libsecret</a>
+ &#8226;   <a href="#webview.platforms.gtk">webview.platforms.gtk</a>
 
   </div>
 
@@ -10060,9 +10158,9 @@ imported by:
  &#8226;   <a href="#asyncio.queues">asyncio.queues</a>
  &#8226;   <a href="#collections">collections</a>
  &#8226;   <a href="#launcher.py">launcher.py</a>
+ &#8226;   <a href="#more_itertools.more">more_itertools.more</a>
+ &#8226;   <a href="#more_itertools.recipes">more_itertools.recipes</a>
  &#8226;   <a href="#queue">queue</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.more">setuptools._vendor.more_itertools.more</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.recipes">setuptools._vendor.more_itertools.recipes</a>
 
   </div>
 
@@ -10653,6 +10751,7 @@ imported by:
  &#8226;   <a href="#importlib.metadata._itertools">importlib.metadata._itertools</a>
  &#8226;   <a href="#importlib.metadata._meta">importlib.metadata._meta</a>
  &#8226;   <a href="#importlib.metadata._text">importlib.metadata._text</a>
+ &#8226;   <a href="#keyring.compat.py312">keyring.compat.py312</a>
  &#8226;   <a href="#setuptools._importlib">setuptools._importlib</a>
  &#8226;   <a href="#urllib3.http2">urllib3.http2</a>
 
@@ -10811,6 +10910,7 @@ imported by:
  &#8226;   <a href="#importlib.resources._legacy">importlib.resources._legacy</a>
  &#8226;   <a href="#importlib.resources.abc">importlib.resources.abc</a>
  &#8226;   <a href="#importlib.resources.readers">importlib.resources.readers</a>
+ &#8226;   <a href="#keyring.completion">keyring.completion</a>
  &#8226;   <a href="#setuptools._importlib">setuptools._importlib</a>
  &#8226;   <a href="#setuptools._vendor.jaraco.text">setuptools._vendor.jaraco.text</a>
  &#8226;   <a href="#urllib3.contrib.emscripten.fetch">urllib3.contrib.emscripten.fetch</a>
@@ -11002,6 +11102,7 @@ imports:
 imported by:
     <a href="#PyInstaller.compat">PyInstaller.compat</a>
  &#8226;   <a href="#PyInstaller.lib.modulegraph.modulegraph">PyInstaller.lib.modulegraph.modulegraph</a>
+ &#8226;   <a href="#keyring.compat.py312">keyring.compat.py312</a>
 
   </div>
 
@@ -11058,13 +11159,13 @@ imported by:
  &#8226;   <a href="#dataclasses">dataclasses</a>
  &#8226;   <a href="#importlib.metadata">importlib.metadata</a>
  &#8226;   <a href="#importlib.resources._common">importlib.resources._common</a>
+ &#8226;   <a href="#jaraco.functools">jaraco.functools</a>
  &#8226;   <a href="#launcher.py">launcher.py</a>
  &#8226;   <a href="#pkgutil">pkgutil</a>
  &#8226;   <a href="#pydoc">pydoc</a>
  &#8226;   <a href="#pyi_rth_inspect.py">pyi_rth_inspect.py</a>
  &#8226;   <a href="#rlcompleter">rlcompleter</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata">setuptools._vendor.importlib_metadata</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.functools">setuptools._vendor.jaraco.functools</a>
  &#8226;   <a href="#setuptools.config._apply_pyprojecttoml">setuptools.config._apply_pyprojecttoml</a>
  &#8226;   <a href="#setuptools.config._validate_pyproject.extra_validations">setuptools.config._validate_pyproject.extra_validations</a>
  &#8226;   <a href="#setuptools.discovery">setuptools.discovery</a>
@@ -11220,6 +11321,9 @@ imported by:
  &#8226;   <a href="#importlib.resources.abc">importlib.resources.abc</a>
  &#8226;   <a href="#importlib.resources.readers">importlib.resources.readers</a>
  &#8226;   <a href="#inspect">inspect</a>
+ &#8226;   <a href="#jaraco.functools">jaraco.functools</a>
+ &#8226;   <a href="#more_itertools.more">more_itertools.more</a>
+ &#8226;   <a href="#more_itertools.recipes">more_itertools.recipes</a>
  &#8226;   <a href="#multiprocessing.connection">multiprocessing.connection</a>
  &#8226;   <a href="#multiprocessing.pool">multiprocessing.pool</a>
  &#8226;   <a href="#multiprocessing.process">multiprocessing.process</a>
@@ -11235,10 +11339,7 @@ imported by:
  &#8226;   <a href="#setuptools._entry_points">setuptools._entry_points</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata">setuptools._vendor.importlib_metadata</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata._itertools">setuptools._vendor.importlib_metadata._itertools</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.functools">setuptools._vendor.jaraco.functools</a>
  &#8226;   <a href="#setuptools._vendor.jaraco.text">setuptools._vendor.jaraco.text</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.more">setuptools._vendor.more_itertools.more</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.recipes">setuptools._vendor.more_itertools.recipes</a>
  &#8226;   <a href="#setuptools._vendor.zipp">setuptools._vendor.zipp</a>
  &#8226;   <a href="#setuptools.command._requirestxt">setuptools.command._requirestxt</a>
  &#8226;   <a href="#setuptools.command.sdist">setuptools.command.sdist</a>
@@ -11265,19 +11366,154 @@ imported by:
 
 <div class="node">
   <a name="jaraco"></a>
-  <a target="code" href="" type="text/plain"><tt>jaraco</tt></a>
+  <a target="code" href="-" type="text/plain"><tt>jaraco</tt></a>
+<span class="moduletype">NamespacePackage</span>  <div class="import">
+imports:
+    <a href="#jaraco.text">jaraco.text</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#jaraco.classes">jaraco.classes</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
+ &#8226;   <a href="#jaraco.functools">jaraco.functools</a>
+ &#8226;   <a href="#jaraco.text">jaraco.text</a>
+ &#8226;   <a href="#setuptools._reqs">setuptools._reqs</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="jaraco.classes"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/jaraco/classes/__init__.py" type="text/plain"><tt>jaraco.classes</tt></a>
+<span class="moduletype">Package</span>  <div class="import">
+imports:
+    <a href="#jaraco">jaraco</a>
+ &#8226;   <a href="#jaraco.classes.properties">jaraco.classes.properties</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#jaraco.classes.properties">jaraco.classes.properties</a>
+ &#8226;   <a href="#keyring.compat">keyring.compat</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="jaraco.classes.properties"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/jaraco/classes/properties.py" type="text/plain"><tt>jaraco.classes.properties</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#__future__">__future__</a>
+ &#8226;   <a href="#collections.abc">collections.abc</a>
+ &#8226;   <a href="#jaraco.classes">jaraco.classes</a>
+ &#8226;   <a href="#typing">typing</a>
+ &#8226;   <a href="#typing_extensions">typing_extensions</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#jaraco.classes">jaraco.classes</a>
+ &#8226;   <a href="#keyring.compat">keyring.compat</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="jaraco.context"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/jaraco/context/__init__.py" type="text/plain"><tt>jaraco.context</tt></a>
+<span class="moduletype">Package</span>  <div class="import">
+imports:
+    <a href="#__future__">__future__</a>
+ &#8226;   <a href="#_typeshed">_typeshed</a>
+ &#8226;   <a href="#backports">backports</a>
+ &#8226;   <a href="#builtins">builtins</a>
+ &#8226;   <a href="#collections.abc">collections.abc</a>
+ &#8226;   <a href="#contextlib">contextlib</a>
+ &#8226;   <a href="#errno">errno</a>
+ &#8226;   <a href="#functools">functools</a>
+ &#8226;   <a href="#jaraco">jaraco</a>
+ &#8226;   <a href="#operator">operator</a>
+ &#8226;   <a href="#os">os</a>
+ &#8226;   <a href="#platform">platform</a>
+ &#8226;   <a href="#setuptools._vendor.backports.tarfile">setuptools._vendor.backports.tarfile</a>
+ &#8226;   <a href="#shutil">shutil</a>
+ &#8226;   <a href="#stat">stat</a>
+ &#8226;   <a href="#subprocess">subprocess</a>
+ &#8226;   <a href="#sys">sys</a>
+ &#8226;   <a href="#tarfile">tarfile</a>
+ &#8226;   <a href="#tempfile">tempfile</a>
+ &#8226;   <a href="#types">types</a>
+ &#8226;   <a href="#typing">typing</a>
+ &#8226;   <a href="#typing_extensions">typing_extensions</a>
+ &#8226;   <a href="#urllib.request">urllib.request</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.backends.SecretService">keyring.backends.SecretService</a>
+ &#8226;   <a href="#keyring.backends.Windows">keyring.backends.Windows</a>
+ &#8226;   <a href="#keyring.devpi_client">keyring.devpi_client</a>
+ &#8226;   <a href="#setuptools._vendor.jaraco.text">setuptools._vendor.jaraco.text</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="jaraco.functools"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/jaraco/functools/__init__.py" type="text/plain"><tt>jaraco.functools</tt></a>
+<span class="moduletype">Package</span>  <div class="import">
+imports:
+    <a href="#__future__">__future__</a>
+ &#8226;   <a href="#collections.abc">collections.abc</a>
+ &#8226;   <a href="#functools">functools</a>
+ &#8226;   <a href="#inspect">inspect</a>
+ &#8226;   <a href="#itertools">itertools</a>
+ &#8226;   <a href="#jaraco">jaraco</a>
+ &#8226;   <a href="#more_itertools">more_itertools</a>
+ &#8226;   <a href="#operator">operator</a>
+ &#8226;   <a href="#time">time</a>
+ &#8226;   <a href="#types">types</a>
+ &#8226;   <a href="#typing">typing</a>
+ &#8226;   <a href="#warnings">warnings</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#setuptools._distutils._modified">setuptools._distutils._modified</a>
+ &#8226;   <a href="#setuptools._distutils.compilers.C.unix">setuptools._distutils.compilers.C.unix</a>
+ &#8226;   <a href="#setuptools._distutils.sysconfig">setuptools._distutils.sysconfig</a>
+ &#8226;   <a href="#setuptools._distutils.util">setuptools._distutils.util</a>
+ &#8226;   <a href="#setuptools._entry_points">setuptools._entry_points</a>
+ &#8226;   <a href="#setuptools._vendor.jaraco.text">setuptools._vendor.jaraco.text</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="jaraco.text"></a>
+  <a target="code" href="" type="text/plain"><tt>jaraco.text</tt></a>
 <span class="moduletype">AliasNode</span>  <div class="import">
 imports:
-    <a href="#setuptools._vendor.jaraco">setuptools._vendor.jaraco</a>
+    <a href="#jaraco">jaraco</a>
  &#8226;   <a href="#setuptools._vendor.jaraco.text">setuptools._vendor.jaraco.text</a>
 
   </div>
   <div class="import">
 imported by:
-    <a href="#setuptools._reqs">setuptools._reqs</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.context">setuptools._vendor.jaraco.context</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.functools">setuptools._vendor.jaraco.functools</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.text">setuptools._vendor.jaraco.text</a>
+    <a href="#jaraco">jaraco</a>
+ &#8226;   <a href="#setuptools._distutils.dist">setuptools._distutils.dist</a>
+ &#8226;   <a href="#setuptools._entry_points">setuptools._entry_points</a>
+ &#8226;   <a href="#setuptools._reqs">setuptools._reqs</a>
+ &#8226;   <a href="#setuptools.command._requirestxt">setuptools.command._requirestxt</a>
 
   </div>
 
@@ -11356,6 +11592,7 @@ imported by:
  &#8226;   <a href="#json.decoder">json.decoder</a>
  &#8226;   <a href="#json.encoder">json.encoder</a>
  &#8226;   <a href="#json.scanner">json.scanner</a>
+ &#8226;   <a href="#keyring.cli">keyring.cli</a>
  &#8226;   <a href="#launcher.py">launcher.py</a>
  &#8226;   <a href="#minecraft_launcher_lib._helper">minecraft_launcher_lib._helper</a>
  &#8226;   <a href="#minecraft_launcher_lib.command">minecraft_launcher_lib.command</a>
@@ -11443,6 +11680,734 @@ imports:
 imported by:
     <a href="#json">json</a>
  &#8226;   <a href="#json.decoder">json.decoder</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/__init__.py" type="text/plain"><tt>keyring</tt></a>
+<span class="moduletype">Package</span>  <div class="import">
+imports:
+    <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.backends">keyring.backends</a>
+ &#8226;   <a href="#keyring.backends.SecretService">keyring.backends.SecretService</a>
+ &#8226;   <a href="#keyring.backends.Windows">keyring.backends.Windows</a>
+ &#8226;   <a href="#keyring.backends.chainer">keyring.backends.chainer</a>
+ &#8226;   <a href="#keyring.backends.fail">keyring.backends.fail</a>
+ &#8226;   <a href="#keyring.backends.kwallet">keyring.backends.kwallet</a>
+ &#8226;   <a href="#keyring.backends.libsecret">keyring.backends.libsecret</a>
+ &#8226;   <a href="#keyring.backends.macOS">keyring.backends.macOS</a>
+ &#8226;   <a href="#keyring.backends.macOS.api">keyring.backends.macOS.api</a>
+ &#8226;   <a href="#keyring.backends.null">keyring.backends.null</a>
+ &#8226;   <a href="#keyring.cli">keyring.cli</a>
+ &#8226;   <a href="#keyring.completion">keyring.completion</a>
+ &#8226;   <a href="#keyring.core">keyring.core</a>
+ &#8226;   <a href="#keyring.credentials">keyring.credentials</a>
+ &#8226;   <a href="#keyring.errors">keyring.errors</a>
+ &#8226;   <a href="#keyring.util">keyring.util</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.__main__">keyring.__main__</a>
+ &#8226;   <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.backends">keyring.backends</a>
+ &#8226;   <a href="#keyring.backends.SecretService">keyring.backends.SecretService</a>
+ &#8226;   <a href="#keyring.backends.chainer">keyring.backends.chainer</a>
+ &#8226;   <a href="#keyring.backends.libsecret">keyring.backends.libsecret</a>
+ &#8226;   <a href="#keyring.cli">keyring.cli</a>
+ &#8226;   <a href="#keyring.compat">keyring.compat</a>
+ &#8226;   <a href="#keyring.completion">keyring.completion</a>
+ &#8226;   <a href="#keyring.core">keyring.core</a>
+ &#8226;   <a href="#keyring.credentials">keyring.credentials</a>
+ &#8226;   <a href="#keyring.devpi_client">keyring.devpi_client</a>
+ &#8226;   <a href="#keyring.errors">keyring.errors</a>
+ &#8226;   <a href="#keyring.http">keyring.http</a>
+ &#8226;   <a href="#keyring.testing">keyring.testing</a>
+ &#8226;   <a href="#keyring.testing.backend">keyring.testing.backend</a>
+ &#8226;   <a href="#keyring.util">keyring.util</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.__main__"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/__main__.py" type="text/plain"><tt>keyring.__main__</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.cli">keyring.cli</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.backend"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/backend.py" type="text/plain"><tt>keyring.backend</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#__future__">__future__</a>
+ &#8226;   <a href="#abc">abc</a>
+ &#8226;   <a href="#copy">copy</a>
+ &#8226;   <a href="#functools">functools</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
+ &#8226;   <a href="#jaraco.functools">jaraco.functools</a>
+ &#8226;   <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.compat">keyring.compat</a>
+ &#8226;   <a href="#keyring.compat.properties">keyring.compat.properties</a>
+ &#8226;   <a href="#keyring.compat.py312">keyring.compat.py312</a>
+ &#8226;   <a href="#keyring.credentials">keyring.credentials</a>
+ &#8226;   <a href="#keyring.errors">keyring.errors</a>
+ &#8226;   <a href="#keyring.util">keyring.util</a>
+ &#8226;   <a href="#logging">logging</a>
+ &#8226;   <a href="#operator">operator</a>
+ &#8226;   <a href="#os">os</a>
+ &#8226;   <a href="#typing">typing</a>
+ &#8226;   <a href="#warnings">warnings</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.backends.SecretService">keyring.backends.SecretService</a>
+ &#8226;   <a href="#keyring.backends.Windows">keyring.backends.Windows</a>
+ &#8226;   <a href="#keyring.backends.chainer">keyring.backends.chainer</a>
+ &#8226;   <a href="#keyring.backends.fail">keyring.backends.fail</a>
+ &#8226;   <a href="#keyring.backends.kwallet">keyring.backends.kwallet</a>
+ &#8226;   <a href="#keyring.backends.libsecret">keyring.backends.libsecret</a>
+ &#8226;   <a href="#keyring.backends.macOS">keyring.backends.macOS</a>
+ &#8226;   <a href="#keyring.backends.null">keyring.backends.null</a>
+ &#8226;   <a href="#keyring.cli">keyring.cli</a>
+ &#8226;   <a href="#keyring.core">keyring.core</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.backends"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/backends/__init__.py" type="text/plain"><tt>keyring.backends</tt></a>
+<span class="moduletype">Package</span>  <div class="import">
+imports:
+    <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.backends">keyring.backends</a>
+ &#8226;   <a href="#keyring.backends.fail">keyring.backends.fail</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.backends">keyring.backends</a>
+ &#8226;   <a href="#keyring.backends.SecretService">keyring.backends.SecretService</a>
+ &#8226;   <a href="#keyring.backends.Windows">keyring.backends.Windows</a>
+ &#8226;   <a href="#keyring.backends.chainer">keyring.backends.chainer</a>
+ &#8226;   <a href="#keyring.backends.fail">keyring.backends.fail</a>
+ &#8226;   <a href="#keyring.backends.kwallet">keyring.backends.kwallet</a>
+ &#8226;   <a href="#keyring.backends.libsecret">keyring.backends.libsecret</a>
+ &#8226;   <a href="#keyring.backends.macOS">keyring.backends.macOS</a>
+ &#8226;   <a href="#keyring.backends.null">keyring.backends.null</a>
+ &#8226;   <a href="#keyring.core">keyring.core</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.backends.SecretService"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/backends/SecretService.py" type="text/plain"><tt>keyring.backends.SecretService</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#'secretstorage.exceptions'">'secretstorage.exceptions'</a>
+ &#8226;   <a href="#contextlib">contextlib</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
+ &#8226;   <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.backends">keyring.backends</a>
+ &#8226;   <a href="#keyring.compat">keyring.compat</a>
+ &#8226;   <a href="#keyring.compat.properties">keyring.compat.properties</a>
+ &#8226;   <a href="#keyring.credentials">keyring.credentials</a>
+ &#8226;   <a href="#keyring.errors">keyring.errors</a>
+ &#8226;   <a href="#logging">logging</a>
+ &#8226;   <a href="#secretstorage">secretstorage</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring">keyring</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.backends.Windows"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/backends/Windows.py" type="text/plain"><tt>keyring.backends.Windows</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#__future__">__future__</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
+ &#8226;   <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.backends">keyring.backends</a>
+ &#8226;   <a href="#keyring.compat">keyring.compat</a>
+ &#8226;   <a href="#keyring.compat.properties">keyring.compat.properties</a>
+ &#8226;   <a href="#keyring.credentials">keyring.credentials</a>
+ &#8226;   <a href="#keyring.errors">keyring.errors</a>
+ &#8226;   <a href="#logging">logging</a>
+ &#8226;   <a href="#pywintypes">pywintypes</a>
+ &#8226;   <a href="#win32cred">win32cred</a>
+ &#8226;   <a href="#win32ctypes.pywin32">win32ctypes.pywin32</a>
+ &#8226;   <a href="#win32ctypes.pywin32.pywintypes">win32ctypes.pywin32.pywintypes</a>
+ &#8226;   <a href="#win32ctypes.pywin32.win32cred">win32ctypes.pywin32.win32cred</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring">keyring</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.backends.chainer"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/backends/chainer.py" type="text/plain"><tt>keyring.backends.chainer</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.backends">keyring.backends</a>
+ &#8226;   <a href="#keyring.backends.fail">keyring.backends.fail</a>
+ &#8226;   <a href="#keyring.compat">keyring.compat</a>
+ &#8226;   <a href="#keyring.compat.properties">keyring.compat.properties</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring">keyring</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.backends.fail"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/backends/fail.py" type="text/plain"><tt>keyring.backends.fail</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.backends">keyring.backends</a>
+ &#8226;   <a href="#keyring.compat">keyring.compat</a>
+ &#8226;   <a href="#keyring.compat.properties">keyring.compat.properties</a>
+ &#8226;   <a href="#keyring.errors">keyring.errors</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.backends">keyring.backends</a>
+ &#8226;   <a href="#keyring.backends.chainer">keyring.backends.chainer</a>
+ &#8226;   <a href="#keyring.core">keyring.core</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.backends.kwallet"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/backends/kwallet.py" type="text/plain"><tt>keyring.backends.kwallet</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#'dbus.mainloop'">'dbus.mainloop'</a>
+ &#8226;   <a href="#contextlib">contextlib</a>
+ &#8226;   <a href="#dbus">dbus</a>
+ &#8226;   <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.backends">keyring.backends</a>
+ &#8226;   <a href="#keyring.compat">keyring.compat</a>
+ &#8226;   <a href="#keyring.compat.properties">keyring.compat.properties</a>
+ &#8226;   <a href="#keyring.credentials">keyring.credentials</a>
+ &#8226;   <a href="#keyring.errors">keyring.errors</a>
+ &#8226;   <a href="#os">os</a>
+ &#8226;   <a href="#sys">sys</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring">keyring</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.backends.libsecret"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/backends/libsecret.py" type="text/plain"><tt>keyring.backends.libsecret</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#'gi.repository'">'gi.repository'</a>
+ &#8226;   <a href="#gi">gi</a>
+ &#8226;   <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.backends">keyring.backends</a>
+ &#8226;   <a href="#keyring.compat">keyring.compat</a>
+ &#8226;   <a href="#keyring.compat.properties">keyring.compat.properties</a>
+ &#8226;   <a href="#keyring.credentials">keyring.credentials</a>
+ &#8226;   <a href="#keyring.errors">keyring.errors</a>
+ &#8226;   <a href="#logging">logging</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring">keyring</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.backends.macOS"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/backends/macOS/__init__.py" type="text/plain"><tt>keyring.backends.macOS</tt></a>
+<span class="moduletype">Package</span>  <div class="import">
+imports:
+    <a href="#functools">functools</a>
+ &#8226;   <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.backends">keyring.backends</a>
+ &#8226;   <a href="#keyring.backends.macOS">keyring.backends.macOS</a>
+ &#8226;   <a href="#keyring.backends.macOS.api">keyring.backends.macOS.api</a>
+ &#8226;   <a href="#keyring.compat">keyring.compat</a>
+ &#8226;   <a href="#keyring.compat.properties">keyring.compat.properties</a>
+ &#8226;   <a href="#keyring.errors">keyring.errors</a>
+ &#8226;   <a href="#os">os</a>
+ &#8226;   <a href="#platform">platform</a>
+ &#8226;   <a href="#warnings">warnings</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.backends.macOS">keyring.backends.macOS</a>
+ &#8226;   <a href="#keyring.backends.macOS.api">keyring.backends.macOS.api</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.backends.macOS.api"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/backends/macOS/api.py" type="text/plain"><tt>keyring.backends.macOS.api</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#__future__">__future__</a>
+ &#8226;   <a href="#contextlib">contextlib</a>
+ &#8226;   <a href="#ctypes">ctypes</a>
+ &#8226;   <a href="#ctypes.util">ctypes.util</a>
+ &#8226;   <a href="#functools">functools</a>
+ &#8226;   <a href="#keyring.backends.macOS">keyring.backends.macOS</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.backends.macOS">keyring.backends.macOS</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.backends.null"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/backends/null.py" type="text/plain"><tt>keyring.backends.null</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.backends">keyring.backends</a>
+ &#8226;   <a href="#keyring.compat">keyring.compat</a>
+ &#8226;   <a href="#keyring.compat.properties">keyring.compat.properties</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring">keyring</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.cli"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/cli.py" type="text/plain"><tt>keyring.cli</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#__future__">__future__</a>
+ &#8226;   <a href="#argparse">argparse</a>
+ &#8226;   <a href="#getpass">getpass</a>
+ &#8226;   <a href="#json">json</a>
+ &#8226;   <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.completion">keyring.completion</a>
+ &#8226;   <a href="#keyring.core">keyring.core</a>
+ &#8226;   <a href="#keyring.credentials">keyring.credentials</a>
+ &#8226;   <a href="#keyring.util">keyring.util</a>
+ &#8226;   <a href="#keyring.util.platform_">keyring.util.platform_</a>
+ &#8226;   <a href="#sys">sys</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.__main__">keyring.__main__</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.compat"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/compat/__init__.py" type="text/plain"><tt>keyring.compat</tt></a>
+<span class="moduletype">Package</span>  <div class="import">
+imports:
+    <a href="#jaraco.classes">jaraco.classes</a>
+ &#8226;   <a href="#jaraco.classes.properties">jaraco.classes.properties</a>
+ &#8226;   <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.compat">keyring.compat</a>
+ &#8226;   <a href="#keyring.compat.properties">keyring.compat.properties</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.backends.SecretService">keyring.backends.SecretService</a>
+ &#8226;   <a href="#keyring.backends.Windows">keyring.backends.Windows</a>
+ &#8226;   <a href="#keyring.backends.chainer">keyring.backends.chainer</a>
+ &#8226;   <a href="#keyring.backends.fail">keyring.backends.fail</a>
+ &#8226;   <a href="#keyring.backends.kwallet">keyring.backends.kwallet</a>
+ &#8226;   <a href="#keyring.backends.libsecret">keyring.backends.libsecret</a>
+ &#8226;   <a href="#keyring.backends.macOS">keyring.backends.macOS</a>
+ &#8226;   <a href="#keyring.backends.null">keyring.backends.null</a>
+ &#8226;   <a href="#keyring.compat">keyring.compat</a>
+ &#8226;   <a href="#keyring.compat.properties">keyring.compat.properties</a>
+ &#8226;   <a href="#keyring.compat.py312">keyring.compat.py312</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.compat.properties"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/compat/properties.py" type="text/plain"><tt>keyring.compat.properties</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#keyring.compat">keyring.compat</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.backends.SecretService">keyring.backends.SecretService</a>
+ &#8226;   <a href="#keyring.backends.Windows">keyring.backends.Windows</a>
+ &#8226;   <a href="#keyring.backends.chainer">keyring.backends.chainer</a>
+ &#8226;   <a href="#keyring.backends.fail">keyring.backends.fail</a>
+ &#8226;   <a href="#keyring.backends.kwallet">keyring.backends.kwallet</a>
+ &#8226;   <a href="#keyring.backends.libsecret">keyring.backends.libsecret</a>
+ &#8226;   <a href="#keyring.backends.macOS">keyring.backends.macOS</a>
+ &#8226;   <a href="#keyring.backends.null">keyring.backends.null</a>
+ &#8226;   <a href="#keyring.compat">keyring.compat</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.compat.py312"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/compat/py312.py" type="text/plain"><tt>keyring.compat.py312</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#importlib.metadata">importlib.metadata</a>
+ &#8226;   <a href="#importlib_metadata">importlib_metadata</a>
+ &#8226;   <a href="#keyring.compat">keyring.compat</a>
+ &#8226;   <a href="#sys">sys</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.completion"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/completion.py" type="text/plain"><tt>keyring.completion</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#argparse">argparse</a>
+ &#8226;   <a href="#importlib.resources">importlib.resources</a>
+ &#8226;   <a href="#keyring">keyring</a>
+ &#8226;   <a href="#shtab">shtab</a>
+ &#8226;   <a href="#sys">sys</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.cli">keyring.cli</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.core"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/core.py" type="text/plain"><tt>keyring.core</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#__future__">__future__</a>
+ &#8226;   <a href="#configparser">configparser</a>
+ &#8226;   <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.backends">keyring.backends</a>
+ &#8226;   <a href="#keyring.backends.fail">keyring.backends.fail</a>
+ &#8226;   <a href="#keyring.credentials">keyring.credentials</a>
+ &#8226;   <a href="#keyring.util">keyring.util</a>
+ &#8226;   <a href="#keyring.util.platform_">keyring.util.platform_</a>
+ &#8226;   <a href="#logging">logging</a>
+ &#8226;   <a href="#os">os</a>
+ &#8226;   <a href="#sys">sys</a>
+ &#8226;   <a href="#typing">typing</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.cli">keyring.cli</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.credentials"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/credentials.py" type="text/plain"><tt>keyring.credentials</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#__future__">__future__</a>
+ &#8226;   <a href="#abc">abc</a>
+ &#8226;   <a href="#keyring">keyring</a>
+ &#8226;   <a href="#os">os</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.backends.SecretService">keyring.backends.SecretService</a>
+ &#8226;   <a href="#keyring.backends.Windows">keyring.backends.Windows</a>
+ &#8226;   <a href="#keyring.backends.kwallet">keyring.backends.kwallet</a>
+ &#8226;   <a href="#keyring.backends.libsecret">keyring.backends.libsecret</a>
+ &#8226;   <a href="#keyring.cli">keyring.cli</a>
+ &#8226;   <a href="#keyring.core">keyring.core</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.devpi_client"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/devpi_client.py" type="text/plain"><tt>keyring.devpi_client</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#functools">functools</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
+ &#8226;   <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.errors">keyring.errors</a>
+ &#8226;   <a href="#pluggy">pluggy</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.errors"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/errors.py" type="text/plain"><tt>keyring.errors</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#keyring">keyring</a>
+ &#8226;   <a href="#sys">sys</a>
+ &#8226;   <a href="#warnings">warnings</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.backends.SecretService">keyring.backends.SecretService</a>
+ &#8226;   <a href="#keyring.backends.Windows">keyring.backends.Windows</a>
+ &#8226;   <a href="#keyring.backends.fail">keyring.backends.fail</a>
+ &#8226;   <a href="#keyring.backends.kwallet">keyring.backends.kwallet</a>
+ &#8226;   <a href="#keyring.backends.libsecret">keyring.backends.libsecret</a>
+ &#8226;   <a href="#keyring.backends.macOS">keyring.backends.macOS</a>
+ &#8226;   <a href="#keyring.devpi_client">keyring.devpi_client</a>
+ &#8226;   <a href="#keyring.testing.backend">keyring.testing.backend</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.http"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/http.py" type="text/plain"><tt>keyring.http</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#getpass">getpass</a>
+ &#8226;   <a href="#keyring">keyring</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.testing"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/testing/__init__.py" type="text/plain"><tt>keyring.testing</tt></a>
+<span class="moduletype">Package</span>  <div class="import">
+imports:
+    <a href="#keyring">keyring</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring.testing.backend">keyring.testing.backend</a>
+ &#8226;   <a href="#keyring.testing.util">keyring.testing.util</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.testing.backend"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/testing/backend.py" type="text/plain"><tt>keyring.testing.backend</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.errors">keyring.errors</a>
+ &#8226;   <a href="#keyring.testing">keyring.testing</a>
+ &#8226;   <a href="#keyring.testing.util">keyring.testing.util</a>
+ &#8226;   <a href="#os">os</a>
+ &#8226;   <a href="#pytest">pytest</a>
+ &#8226;   <a href="#string">string</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.testing.util"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/testing/util.py" type="text/plain"><tt>keyring.testing.util</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#contextlib">contextlib</a>
+ &#8226;   <a href="#keyring.testing">keyring.testing</a>
+ &#8226;   <a href="#os">os</a>
+ &#8226;   <a href="#random">random</a>
+ &#8226;   <a href="#string">string</a>
+ &#8226;   <a href="#sys">sys</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring.testing.backend">keyring.testing.backend</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.util"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/util/__init__.py" type="text/plain"><tt>keyring.util</tt></a>
+<span class="moduletype">Package</span>  <div class="import">
+imports:
+    <a href="#contextlib">contextlib</a>
+ &#8226;   <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.util.platform_">keyring.util.platform_</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring">keyring</a>
+ &#8226;   <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.cli">keyring.cli</a>
+ &#8226;   <a href="#keyring.core">keyring.core</a>
+ &#8226;   <a href="#keyring.util.platform_">keyring.util.platform_</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="keyring.util.platform_"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/keyring/util/platform_.py" type="text/plain"><tt>keyring.util.platform_</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#keyring.util">keyring.util</a>
+ &#8226;   <a href="#os">os</a>
+ &#8226;   <a href="#pathlib">pathlib</a>
+ &#8226;   <a href="#platform">platform</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#keyring.cli">keyring.cli</a>
+ &#8226;   <a href="#keyring.core">keyring.core</a>
+ &#8226;   <a href="#keyring.util">keyring.util</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
 
   </div>
 
@@ -11553,6 +12518,11 @@ imported by:
  &#8226;   <a href="#concurrent.futures._base">concurrent.futures._base</a>
  &#8226;   <a href="#hashlib">hashlib</a>
  &#8226;   <a href="#http.cookiejar">http.cookiejar</a>
+ &#8226;   <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.backends.SecretService">keyring.backends.SecretService</a>
+ &#8226;   <a href="#keyring.backends.Windows">keyring.backends.Windows</a>
+ &#8226;   <a href="#keyring.backends.libsecret">keyring.backends.libsecret</a>
+ &#8226;   <a href="#keyring.core">keyring.core</a>
  &#8226;   <a href="#multiprocessing.util">multiprocessing.util</a>
  &#8226;   <a href="#packaging.tags">packaging.tags</a>
  &#8226;   <a href="#requests">requests</a>
@@ -11672,11 +12642,11 @@ imported by:
  &#8226;   <a href="#_pydecimal">_pydecimal</a>
  &#8226;   <a href="#asyncio.windows_events">asyncio.windows_events</a>
  &#8226;   <a href="#fractions">fractions</a>
+ &#8226;   <a href="#more_itertools.more">more_itertools.more</a>
+ &#8226;   <a href="#more_itertools.recipes">more_itertools.recipes</a>
  &#8226;   <a href="#pefile">pefile</a>
  &#8226;   <a href="#random">random</a>
  &#8226;   <a href="#selectors">selectors</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.more">setuptools._vendor.more_itertools.more</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.recipes">setuptools._vendor.more_itertools.recipes</a>
  &#8226;   <a href="#statistics">statistics</a>
  &#8226;   <a href="#urllib.parse">urllib.parse</a>
 
@@ -12581,23 +13551,85 @@ imported by:
 
 <div class="node">
   <a name="more_itertools"></a>
-  <a target="code" href="" type="text/plain"><tt>more_itertools</tt></a>
-<span class="moduletype">AliasNode</span>  <div class="import">
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/more_itertools/__init__.py" type="text/plain"><tt>more_itertools</tt></a>
+<span class="moduletype">Package</span>  <div class="import">
 imports:
-    <a href="#setuptools._vendor.more_itertools">setuptools._vendor.more_itertools</a>
+    <a href="#more_itertools.more">more_itertools.more</a>
+ &#8226;   <a href="#more_itertools.recipes">more_itertools.recipes</a>
 
   </div>
   <div class="import">
 imported by:
-    <a href="#setuptools._distutils.compilers.C.base">setuptools._distutils.compilers.C.base</a>
+    <a href="#jaraco.functools">jaraco.functools</a>
+ &#8226;   <a href="#more_itertools.more">more_itertools.more</a>
+ &#8226;   <a href="#more_itertools.recipes">more_itertools.recipes</a>
+ &#8226;   <a href="#setuptools._distutils.compilers.C.base">setuptools._distutils.compilers.C.base</a>
  &#8226;   <a href="#setuptools._entry_points">setuptools._entry_points</a>
  &#8226;   <a href="#setuptools._itertools">setuptools._itertools</a>
  &#8226;   <a href="#setuptools._path">setuptools._path</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.functools">setuptools._vendor.jaraco.functools</a>
  &#8226;   <a href="#setuptools.config.expand">setuptools.config.expand</a>
  &#8226;   <a href="#setuptools.config.pyprojecttoml">setuptools.config.pyprojecttoml</a>
  &#8226;   <a href="#setuptools.dist">setuptools.dist</a>
  &#8226;   <a href="#setuptools.msvc">setuptools.msvc</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="more_itertools.more"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/more_itertools/more.py" type="text/plain"><tt>more_itertools.more</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#collections">collections</a>
+ &#8226;   <a href="#collections.abc">collections.abc</a>
+ &#8226;   <a href="#contextlib">contextlib</a>
+ &#8226;   <a href="#functools">functools</a>
+ &#8226;   <a href="#heapq">heapq</a>
+ &#8226;   <a href="#itertools">itertools</a>
+ &#8226;   <a href="#math">math</a>
+ &#8226;   <a href="#more_itertools">more_itertools</a>
+ &#8226;   <a href="#more_itertools.recipes">more_itertools.recipes</a>
+ &#8226;   <a href="#operator">operator</a>
+ &#8226;   <a href="#queue">queue</a>
+ &#8226;   <a href="#random">random</a>
+ &#8226;   <a href="#sys">sys</a>
+ &#8226;   <a href="#threading">threading</a>
+ &#8226;   <a href="#time">time</a>
+ &#8226;   <a href="#types">types</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#more_itertools">more_itertools</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="more_itertools.recipes"></a>
+  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/more_itertools/recipes.py" type="text/plain"><tt>more_itertools.recipes</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#bisect">bisect</a>
+ &#8226;   <a href="#collections">collections</a>
+ &#8226;   <a href="#contextlib">contextlib</a>
+ &#8226;   <a href="#dataclasses">dataclasses</a>
+ &#8226;   <a href="#functools">functools</a>
+ &#8226;   <a href="#heapq">heapq</a>
+ &#8226;   <a href="#itertools">itertools</a>
+ &#8226;   <a href="#math">math</a>
+ &#8226;   <a href="#more_itertools">more_itertools</a>
+ &#8226;   <a href="#operator">operator</a>
+ &#8226;   <a href="#random">random</a>
+ &#8226;   <a href="#sys">sys</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#more_itertools">more_itertools</a>
+ &#8226;   <a href="#more_itertools.more">more_itertools.more</a>
 
   </div>
 
@@ -13560,7 +14592,12 @@ imported by:
  &#8226;   <a href="#importlib.metadata">importlib.metadata</a>
  &#8226;   <a href="#importlib.resources.readers">importlib.resources.readers</a>
  &#8226;   <a href="#inspect">inspect</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
+ &#8226;   <a href="#jaraco.functools">jaraco.functools</a>
+ &#8226;   <a href="#keyring.backend">keyring.backend</a>
  &#8226;   <a href="#launcher.py">launcher.py</a>
+ &#8226;   <a href="#more_itertools.more">more_itertools.more</a>
+ &#8226;   <a href="#more_itertools.recipes">more_itertools.recipes</a>
  &#8226;   <a href="#packaging.markers">packaging.markers</a>
  &#8226;   <a href="#packaging.tags">packaging.tags</a>
  &#8226;   <a href="#random">random</a>
@@ -13568,10 +14605,6 @@ imported by:
  &#8226;   <a href="#setuptools._distutils.versionpredicate">setuptools._distutils.versionpredicate</a>
  &#8226;   <a href="#setuptools._entry_points">setuptools._entry_points</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata">setuptools._vendor.importlib_metadata</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.context">setuptools._vendor.jaraco.context</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.functools">setuptools._vendor.jaraco.functools</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.more">setuptools._vendor.more_itertools.more</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.recipes">setuptools._vendor.more_itertools.recipes</a>
  &#8226;   <a href="#setuptools._vendor.packaging.markers">setuptools._vendor.packaging.markers</a>
  &#8226;   <a href="#setuptools._vendor.packaging.tags">setuptools._vendor.packaging.tags</a>
  &#8226;   <a href="#statistics">statistics</a>
@@ -13730,6 +14763,15 @@ imported by:
  &#8226;   <a href="#importlib.resources._legacy">importlib.resources._legacy</a>
  &#8226;   <a href="#importlib.resources.abc">importlib.resources.abc</a>
  &#8226;   <a href="#inspect">inspect</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
+ &#8226;   <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.backends.kwallet">keyring.backends.kwallet</a>
+ &#8226;   <a href="#keyring.backends.macOS">keyring.backends.macOS</a>
+ &#8226;   <a href="#keyring.core">keyring.core</a>
+ &#8226;   <a href="#keyring.credentials">keyring.credentials</a>
+ &#8226;   <a href="#keyring.testing.backend">keyring.testing.backend</a>
+ &#8226;   <a href="#keyring.testing.util">keyring.testing.util</a>
+ &#8226;   <a href="#keyring.util.platform_">keyring.util.platform_</a>
  &#8226;   <a href="#launcher.py">launcher.py</a>
  &#8226;   <a href="#linecache">linecache</a>
  &#8226;   <a href="#locale">locale</a>
@@ -13824,7 +14866,6 @@ imported by:
  &#8226;   <a href="#setuptools._vendor.importlib_metadata">setuptools._vendor.importlib_metadata</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata._meta">setuptools._vendor.importlib_metadata._meta</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata.compat.py311">setuptools._vendor.importlib_metadata.compat.py311</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.context">setuptools._vendor.jaraco.context</a>
  &#8226;   <a href="#setuptools._vendor.packaging._elffile">setuptools._vendor.packaging._elffile</a>
  &#8226;   <a href="#setuptools._vendor.packaging._manylinux">setuptools._vendor.packaging._manylinux</a>
  &#8226;   <a href="#setuptools._vendor.packaging.markers">setuptools._vendor.packaging.markers</a>
@@ -14420,6 +15461,7 @@ imported by:
  &#8226;   <a href="#importlib.resources._legacy">importlib.resources._legacy</a>
  &#8226;   <a href="#importlib.resources.abc">importlib.resources.abc</a>
  &#8226;   <a href="#importlib.resources.readers">importlib.resources.readers</a>
+ &#8226;   <a href="#keyring.util.platform_">keyring.util.platform_</a>
  &#8226;   <a href="#launcher.py">launcher.py</a>
  &#8226;   <a href="#minecraft_launcher_lib.utils">minecraft_launcher_lib.utils</a>
  &#8226;   <a href="#pythonnet">pythonnet</a>
@@ -14563,6 +15605,10 @@ imports:
 imported by:
     <a href="#PyInstaller.compat">PyInstaller.compat</a>
  &#8226;   <a href="#clr_loader.util.find">clr_loader.util.find</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
+ &#8226;   <a href="#keyring.backends.macOS">keyring.backends.macOS</a>
+ &#8226;   <a href="#keyring.util.platform_">keyring.util.platform_</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
  &#8226;   <a href="#minecraft_launcher_lib._helper">minecraft_launcher_lib._helper</a>
  &#8226;   <a href="#minecraft_launcher_lib.java_utils">minecraft_launcher_lib.java_utils</a>
  &#8226;   <a href="#minecraft_launcher_lib.natives">minecraft_launcher_lib.natives</a>
@@ -14573,7 +15619,6 @@ imported by:
  &#8226;   <a href="#pydoc">pydoc</a>
  &#8226;   <a href="#setuptools._distutils.compilers.platform.macos">setuptools._distutils.compilers.platform.macos</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata._compat">setuptools._vendor.importlib_metadata._compat</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.context">setuptools._vendor.jaraco.context</a>
  &#8226;   <a href="#setuptools._vendor.packaging.markers">setuptools._vendor.packaging.markers</a>
  &#8226;   <a href="#setuptools._vendor.packaging.tags">setuptools._vendor.packaging.tags</a>
  &#8226;   <a href="#setuptools.monkey">setuptools.monkey</a>
@@ -14585,6 +15630,17 @@ imported by:
  &#8226;   <a href="#webview.platforms.winforms">webview.platforms.winforms</a>
  &#8226;   <a href="#webview.util">webview.util</a>
  &#8226;   <a href="#wsgiref.simple_server">wsgiref.simple_server</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="pluggy"></a>
+  <a target="code" href="" type="text/plain"><tt>pluggy</tt></a>
+<span class="moduletype">MissingModule</span>  <div class="import">
+imported by:
+    <a href="#keyring.devpi_client">keyring.devpi_client</a>
 
   </div>
 
@@ -14947,6 +16003,17 @@ imported by:
 </div>
 
 <div class="node">
+  <a name="pytest"></a>
+  <a target="code" href="" type="text/plain"><tt>pytest</tt></a>
+<span class="moduletype">MissingModule</span>  <div class="import">
+imported by:
+    <a href="#keyring.testing.backend">keyring.testing.backend</a>
+
+  </div>
+
+</div>
+
+<div class="node">
   <a name="pythonnet"></a>
   <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/pythonnet/__init__.py" type="text/plain"><tt>pythonnet</tt></a>
 <span class="moduletype">Package</span>  <div class="import">
@@ -14962,6 +16029,17 @@ imports:
   <div class="import">
 imported by:
     <a href="#clr">clr</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="pywintypes"></a>
+  <a target="code" href="" type="text/plain"><tt>pywintypes</tt></a>
+<span class="moduletype">MissingModule</span>  <div class="import">
+imported by:
+    <a href="#keyring.backends.Windows">keyring.backends.Windows</a>
 
   </div>
 
@@ -14995,12 +16073,12 @@ imports:
 imported by:
     <a href="#concurrent.futures.process">concurrent.futures.process</a>
  &#8226;   <a href="#concurrent.futures.thread">concurrent.futures.thread</a>
+ &#8226;   <a href="#more_itertools.more">more_itertools.more</a>
  &#8226;   <a href="#multiprocessing.dummy">multiprocessing.dummy</a>
  &#8226;   <a href="#multiprocessing.dummy.connection">multiprocessing.dummy.connection</a>
  &#8226;   <a href="#multiprocessing.managers">multiprocessing.managers</a>
  &#8226;   <a href="#multiprocessing.pool">multiprocessing.pool</a>
  &#8226;   <a href="#multiprocessing.queues">multiprocessing.queues</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.more">setuptools._vendor.more_itertools.more</a>
  &#8226;   <a href="#urllib3.connectionpool">urllib3.connectionpool</a>
 
   </div>
@@ -15052,10 +16130,11 @@ imported by:
     <a href="#altgraph.GraphUtil">altgraph.GraphUtil</a>
  &#8226;   <a href="#email.generator">email.generator</a>
  &#8226;   <a href="#email.utils">email.utils</a>
+ &#8226;   <a href="#keyring.testing.util">keyring.testing.util</a>
  &#8226;   <a href="#minecraft_launcher_lib.utils">minecraft_launcher_lib.utils</a>
+ &#8226;   <a href="#more_itertools.more">more_itertools.more</a>
+ &#8226;   <a href="#more_itertools.recipes">more_itertools.recipes</a>
  &#8226;   <a href="#secrets">secrets</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.more">setuptools._vendor.more_itertools.more</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.recipes">setuptools._vendor.more_itertools.recipes</a>
  &#8226;   <a href="#statistics">statistics</a>
  &#8226;   <a href="#tempfile">tempfile</a>
  &#8226;   <a href="#urllib3.util.retry">urllib3.util.retry</a>
@@ -15992,6 +17071,17 @@ imported by:
 </div>
 
 <div class="node">
+  <a name="secretstorage"></a>
+  <a target="code" href="" type="text/plain"><tt>secretstorage</tt></a>
+<span class="moduletype">MissingModule</span>  <div class="import">
+imported by:
+    <a href="#keyring.backends.SecretService">keyring.backends.SecretService</a>
+
+  </div>
+
+</div>
+
+<div class="node">
   <a name="select"></a>
   <tt>select</tt> <span class="moduletype"><tt>C:\Users\Olly\AppData\Local\Programs\Python\Python312\DLLs\select.pyd</tt></span>  <div class="import">
 imported by:
@@ -16278,10 +17368,10 @@ imports:
  &#8226;   <a href="#collections.abc">collections.abc</a>
  &#8226;   <a href="#distutils">distutils</a>
  &#8226;   <a href="#functools">functools</a>
+ &#8226;   <a href="#jaraco.functools">jaraco.functools</a>
  &#8226;   <a href="#os.path">os.path</a>
  &#8226;   <a href="#setuptools._distutils">setuptools._distutils</a>
  &#8226;   <a href="#setuptools._distutils.errors">setuptools._distutils.errors</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.functools">setuptools._vendor.jaraco.functools</a>
  &#8226;   <a href="#typing">typing</a>
 
   </div>
@@ -16826,6 +17916,7 @@ imports:
     <a href="#__future__">__future__</a>
  &#8226;   <a href="#collections.abc">collections.abc</a>
  &#8226;   <a href="#itertools">itertools</a>
+ &#8226;   <a href="#jaraco.functools">jaraco.functools</a>
  &#8226;   <a href="#os">os</a>
  &#8226;   <a href="#re">re</a>
  &#8226;   <a href="#setuptools._distutils.compilers.C">setuptools._distutils.compilers.C</a>
@@ -16835,7 +17926,6 @@ imports:
  &#8226;   <a href="#setuptools._distutils.compilers.logging">setuptools._distutils.compilers.logging</a>
  &#8226;   <a href="#setuptools._distutils.compilers.platform">setuptools._distutils.compilers.platform</a>
  &#8226;   <a href="#setuptools._distutils.compilers.platform.macos">setuptools._distutils.compilers.platform.macos</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.functools">setuptools._vendor.jaraco.functools</a>
  &#8226;   <a href="#shlex">shlex</a>
  &#8226;   <a href="#subprocess">subprocess</a>
  &#8226;   <a href="#sys">sys</a>
@@ -17131,6 +18221,7 @@ imports:
  &#8226;   <a href="#contextlib">contextlib</a>
  &#8226;   <a href="#distutils">distutils</a>
  &#8226;   <a href="#email">email</a>
+ &#8226;   <a href="#jaraco.text">jaraco.text</a>
  &#8226;   <a href="#logging">logging</a>
  &#8226;   <a href="#os">os</a>
  &#8226;   <a href="#packaging.utils">packaging.utils</a>
@@ -17148,7 +18239,6 @@ imports:
  &#8226;   <a href="#setuptools._distutils.fancy_getopt">setuptools._distutils.fancy_getopt</a>
  &#8226;   <a href="#setuptools._distutils.util">setuptools._distutils.util</a>
  &#8226;   <a href="#setuptools._distutils.versionpredicate">setuptools._distutils.versionpredicate</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.text">setuptools._vendor.jaraco.text</a>
  &#8226;   <a href="#sys">sys</a>
  &#8226;   <a href="#typing">typing</a>
  &#8226;   <a href="#warnings">warnings</a>
@@ -17392,6 +18482,7 @@ imports:
     <a href="#__future__">__future__</a>
  &#8226;   <a href="#distutils">distutils</a>
  &#8226;   <a href="#functools">functools</a>
+ &#8226;   <a href="#jaraco.functools">jaraco.functools</a>
  &#8226;   <a href="#os">os</a>
  &#8226;   <a href="#pathlib">pathlib</a>
  &#8226;   <a href="#re">re</a>
@@ -17400,7 +18491,6 @@ imports:
  &#8226;   <a href="#setuptools._distutils.errors">setuptools._distutils.errors</a>
  &#8226;   <a href="#setuptools._distutils.text_file">setuptools._distutils.text_file</a>
  &#8226;   <a href="#setuptools._distutils.util">setuptools._distutils.util</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.functools">setuptools._vendor.jaraco.functools</a>
  &#8226;   <a href="#sys">sys</a>
  &#8226;   <a href="#sysconfig">sysconfig</a>
  &#8226;   <a href="#typing">typing</a>
@@ -17449,6 +18539,7 @@ imports:
  &#8226;   <a href="#distutils">distutils</a>
  &#8226;   <a href="#functools">functools</a>
  &#8226;   <a href="#importlib.util">importlib.util</a>
+ &#8226;   <a href="#jaraco.functools">jaraco.functools</a>
  &#8226;   <a href="#os">os</a>
  &#8226;   <a href="#pathlib">pathlib</a>
  &#8226;   <a href="#pwd">pwd</a>
@@ -17462,7 +18553,6 @@ imports:
  &#8226;   <a href="#setuptools._distutils.compilers.platform.macos">setuptools._distutils.compilers.platform.macos</a>
  &#8226;   <a href="#setuptools._distutils.errors">setuptools._distutils.errors</a>
  &#8226;   <a href="#setuptools._distutils.spawn">setuptools._distutils.spawn</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.functools">setuptools._vendor.jaraco.functools</a>
  &#8226;   <a href="#string">string</a>
  &#8226;   <a href="#subprocess">subprocess</a>
  &#8226;   <a href="#sys">sys</a>
@@ -17543,13 +18633,13 @@ imported by:
 imports:
     <a href="#functools">functools</a>
  &#8226;   <a href="#itertools">itertools</a>
+ &#8226;   <a href="#jaraco.functools">jaraco.functools</a>
+ &#8226;   <a href="#jaraco.text">jaraco.text</a>
  &#8226;   <a href="#more_itertools">more_itertools</a>
  &#8226;   <a href="#operator">operator</a>
  &#8226;   <a href="#setuptools">setuptools</a>
  &#8226;   <a href="#setuptools._importlib">setuptools._importlib</a>
  &#8226;   <a href="#setuptools._itertools">setuptools._itertools</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.functools">setuptools._vendor.jaraco.functools</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.text">setuptools._vendor.jaraco.text</a>
  &#8226;   <a href="#setuptools.errors">setuptools.errors</a>
 
   </div>
@@ -17691,9 +18781,9 @@ imports:
  &#8226;   <a href="#collections.abc">collections.abc</a>
  &#8226;   <a href="#functools">functools</a>
  &#8226;   <a href="#jaraco">jaraco</a>
+ &#8226;   <a href="#jaraco.text">jaraco.text</a>
  &#8226;   <a href="#packaging.requirements">packaging.requirements</a>
  &#8226;   <a href="#setuptools">setuptools</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.text">setuptools._vendor.jaraco.text</a>
  &#8226;   <a href="#typing">typing</a>
 
   </div>
@@ -17771,7 +18861,6 @@ imported by:
     <a href="#setuptools._vendor.backports">setuptools._vendor.backports</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata">setuptools._vendor.importlib_metadata</a>
  &#8226;   <a href="#setuptools._vendor.jaraco">setuptools._vendor.jaraco</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools">setuptools._vendor.more_itertools</a>
  &#8226;   <a href="#setuptools._vendor.packaging">setuptools._vendor.packaging</a>
  &#8226;   <a href="#setuptools._vendor.tomli">setuptools._vendor.tomli</a>
  &#8226;   <a href="#setuptools._vendor.wheel">setuptools._vendor.wheel</a>
@@ -17827,8 +18916,8 @@ imports:
   <div class="import">
 imported by:
     <a href="#backports">backports</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
  &#8226;   <a href="#setuptools._vendor.backports.tarfile.compat">setuptools._vendor.backports.tarfile.compat</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.context">setuptools._vendor.jaraco.context</a>
 
   </div>
 
@@ -18167,73 +19256,7 @@ imports:
   </div>
   <div class="import">
 imported by:
-    <a href="#jaraco">jaraco</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.text">setuptools._vendor.jaraco.text</a>
-
-  </div>
-
-</div>
-
-<div class="node">
-  <a name="setuptools._vendor.jaraco.context"></a>
-  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/setuptools/_vendor/jaraco/context/__init__.py" type="text/plain"><tt>setuptools._vendor.jaraco.context</tt></a>
-<span class="moduletype">Package</span>  <div class="import">
-imports:
-    <a href="#__future__">__future__</a>
- &#8226;   <a href="#backports">backports</a>
- &#8226;   <a href="#collections.abc">collections.abc</a>
- &#8226;   <a href="#contextlib">contextlib</a>
- &#8226;   <a href="#errno">errno</a>
- &#8226;   <a href="#functools">functools</a>
- &#8226;   <a href="#jaraco">jaraco</a>
- &#8226;   <a href="#operator">operator</a>
- &#8226;   <a href="#os">os</a>
- &#8226;   <a href="#platform">platform</a>
- &#8226;   <a href="#setuptools._vendor.backports.tarfile">setuptools._vendor.backports.tarfile</a>
- &#8226;   <a href="#shutil">shutil</a>
- &#8226;   <a href="#stat">stat</a>
- &#8226;   <a href="#subprocess">subprocess</a>
- &#8226;   <a href="#sys">sys</a>
- &#8226;   <a href="#tarfile">tarfile</a>
- &#8226;   <a href="#tempfile">tempfile</a>
- &#8226;   <a href="#urllib.request">urllib.request</a>
-
-  </div>
-  <div class="import">
-imported by:
     <a href="#setuptools._vendor.jaraco.text">setuptools._vendor.jaraco.text</a>
-
-  </div>
-
-</div>
-
-<div class="node">
-  <a name="setuptools._vendor.jaraco.functools"></a>
-  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/setuptools/_vendor/jaraco/functools/__init__.py" type="text/plain"><tt>setuptools._vendor.jaraco.functools</tt></a>
-<span class="moduletype">Package</span>  <div class="import">
-imports:
-    <a href="#__future__">__future__</a>
- &#8226;   <a href="#collections.abc">collections.abc</a>
- &#8226;   <a href="#functools">functools</a>
- &#8226;   <a href="#inspect">inspect</a>
- &#8226;   <a href="#itertools">itertools</a>
- &#8226;   <a href="#jaraco">jaraco</a>
- &#8226;   <a href="#more_itertools">more_itertools</a>
- &#8226;   <a href="#operator">operator</a>
- &#8226;   <a href="#time">time</a>
- &#8226;   <a href="#types">types</a>
- &#8226;   <a href="#typing">typing</a>
- &#8226;   <a href="#warnings">warnings</a>
-
-  </div>
-  <div class="import">
-imported by:
-    <a href="#setuptools._distutils._modified">setuptools._distutils._modified</a>
- &#8226;   <a href="#setuptools._distutils.compilers.C.unix">setuptools._distutils.compilers.C.unix</a>
- &#8226;   <a href="#setuptools._distutils.sysconfig">setuptools._distutils.sysconfig</a>
- &#8226;   <a href="#setuptools._distutils.util">setuptools._distutils.util</a>
- &#8226;   <a href="#setuptools._entry_points">setuptools._entry_points</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.text">setuptools._vendor.jaraco.text</a>
 
   </div>
 
@@ -18248,100 +19271,17 @@ imports:
  &#8226;   <a href="#importlib.resources">importlib.resources</a>
  &#8226;   <a href="#importlib_resources">importlib_resources</a>
  &#8226;   <a href="#itertools">itertools</a>
- &#8226;   <a href="#jaraco">jaraco</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
+ &#8226;   <a href="#jaraco.functools">jaraco.functools</a>
  &#8226;   <a href="#re">re</a>
  &#8226;   <a href="#setuptools._vendor.jaraco">setuptools._vendor.jaraco</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.context">setuptools._vendor.jaraco.context</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.functools">setuptools._vendor.jaraco.functools</a>
  &#8226;   <a href="#textwrap">textwrap</a>
  &#8226;   <a href="#typing">typing</a>
 
   </div>
   <div class="import">
 imported by:
-    <a href="#jaraco">jaraco</a>
- &#8226;   <a href="#jaraco.text">jaraco.text</a>
- &#8226;   <a href="#setuptools._distutils.dist">setuptools._distutils.dist</a>
- &#8226;   <a href="#setuptools._entry_points">setuptools._entry_points</a>
- &#8226;   <a href="#setuptools._reqs">setuptools._reqs</a>
- &#8226;   <a href="#setuptools.command._requirestxt">setuptools.command._requirestxt</a>
-
-  </div>
-
-</div>
-
-<div class="node">
-  <a name="setuptools._vendor.more_itertools"></a>
-  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/setuptools/_vendor/more_itertools/__init__.py" type="text/plain"><tt>setuptools._vendor.more_itertools</tt></a>
-<span class="moduletype">Package</span>  <div class="import">
-imports:
-    <a href="#setuptools._vendor">setuptools._vendor</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.more">setuptools._vendor.more_itertools.more</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.recipes">setuptools._vendor.more_itertools.recipes</a>
-
-  </div>
-  <div class="import">
-imported by:
-    <a href="#more_itertools">more_itertools</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.more">setuptools._vendor.more_itertools.more</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.recipes">setuptools._vendor.more_itertools.recipes</a>
-
-  </div>
-
-</div>
-
-<div class="node">
-  <a name="setuptools._vendor.more_itertools.more"></a>
-  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/setuptools/_vendor/more_itertools/more.py" type="text/plain"><tt>setuptools._vendor.more_itertools.more</tt></a>
-<span class="moduletype">SourceModule</span>  <div class="import">
-imports:
-    <a href="#collections">collections</a>
- &#8226;   <a href="#collections.abc">collections.abc</a>
- &#8226;   <a href="#contextlib">contextlib</a>
- &#8226;   <a href="#functools">functools</a>
- &#8226;   <a href="#heapq">heapq</a>
- &#8226;   <a href="#itertools">itertools</a>
- &#8226;   <a href="#math">math</a>
- &#8226;   <a href="#operator">operator</a>
- &#8226;   <a href="#queue">queue</a>
- &#8226;   <a href="#random">random</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools">setuptools._vendor.more_itertools</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.recipes">setuptools._vendor.more_itertools.recipes</a>
- &#8226;   <a href="#sys">sys</a>
- &#8226;   <a href="#time">time</a>
- &#8226;   <a href="#warnings">warnings</a>
-
-  </div>
-  <div class="import">
-imported by:
-    <a href="#setuptools._vendor.more_itertools">setuptools._vendor.more_itertools</a>
-
-  </div>
-
-</div>
-
-<div class="node">
-  <a name="setuptools._vendor.more_itertools.recipes"></a>
-  <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/setuptools/_vendor/more_itertools/recipes.py" type="text/plain"><tt>setuptools._vendor.more_itertools.recipes</tt></a>
-<span class="moduletype">SourceModule</span>  <div class="import">
-imports:
-    <a href="#bisect">bisect</a>
- &#8226;   <a href="#collections">collections</a>
- &#8226;   <a href="#contextlib">contextlib</a>
- &#8226;   <a href="#functools">functools</a>
- &#8226;   <a href="#heapq">heapq</a>
- &#8226;   <a href="#itertools">itertools</a>
- &#8226;   <a href="#math">math</a>
- &#8226;   <a href="#operator">operator</a>
- &#8226;   <a href="#random">random</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools">setuptools._vendor.more_itertools</a>
- &#8226;   <a href="#sys">sys</a>
-
-  </div>
-  <div class="import">
-imported by:
-    <a href="#setuptools._vendor.more_itertools">setuptools._vendor.more_itertools</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.more">setuptools._vendor.more_itertools.more</a>
+    <a href="#jaraco.text">jaraco.text</a>
 
   </div>
 
@@ -19076,10 +20016,10 @@ imports:
  &#8226;   <a href="#collections.abc">collections.abc</a>
  &#8226;   <a href="#io">io</a>
  &#8226;   <a href="#itertools">itertools</a>
+ &#8226;   <a href="#jaraco.text">jaraco.text</a>
  &#8226;   <a href="#packaging.requirements">packaging.requirements</a>
  &#8226;   <a href="#setuptools">setuptools</a>
  &#8226;   <a href="#setuptools._reqs">setuptools._reqs</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.text">setuptools._vendor.jaraco.text</a>
  &#8226;   <a href="#setuptools.command">setuptools.command</a>
  &#8226;   <a href="#typing">typing</a>
 
@@ -20176,6 +21116,17 @@ imported by:
 </div>
 
 <div class="node">
+  <a name="shtab"></a>
+  <a target="code" href="" type="text/plain"><tt>shtab</tt></a>
+<span class="moduletype">MissingModule</span>  <div class="import">
+imported by:
+    <a href="#keyring.completion">keyring.completion</a>
+
+  </div>
+
+</div>
+
+<div class="node">
   <a name="shutil"></a>
   <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/shutil.py" type="text/plain"><tt>shutil</tt></a>
 <span class="moduletype">SourceModule</span>  <div class="import">
@@ -20209,6 +21160,7 @@ imported by:
  &#8226;   <a href="#clr_loader.util.find">clr_loader.util.find</a>
  &#8226;   <a href="#ctypes.util">ctypes.util</a>
  &#8226;   <a href="#http.server">http.server</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
  &#8226;   <a href="#launcher.py">launcher.py</a>
  &#8226;   <a href="#minecraft_launcher_lib._helper">minecraft_launcher_lib._helper</a>
  &#8226;   <a href="#minecraft_launcher_lib.install">minecraft_launcher_lib.install</a>
@@ -20217,7 +21169,6 @@ imported by:
  &#8226;   <a href="#multiprocessing.util">multiprocessing.util</a>
  &#8226;   <a href="#setuptools._distutils.compilers.C.base">setuptools._distutils.compilers.C.base</a>
  &#8226;   <a href="#setuptools._vendor.backports.tarfile">setuptools._vendor.backports.tarfile</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.context">setuptools._vendor.jaraco.context</a>
  &#8226;   <a href="#setuptools.archive_util">setuptools.archive_util</a>
  &#8226;   <a href="#setuptools.command.bdist_wheel">setuptools.command.bdist_wheel</a>
  &#8226;   <a href="#setuptools.compat.py311">setuptools.compat.py311</a>
@@ -20347,6 +21298,7 @@ imported by:
  &#8226;   <a href="#ftplib">ftplib</a>
  &#8226;   <a href="#http.client">http.client</a>
  &#8226;   <a href="#http.server">http.server</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
  &#8226;   <a href="#multiprocessing.connection">multiprocessing.connection</a>
  &#8226;   <a href="#multiprocessing.forkserver">multiprocessing.forkserver</a>
  &#8226;   <a href="#multiprocessing.reduction">multiprocessing.reduction</a>
@@ -20522,6 +21474,7 @@ imported by:
  &#8226;   <a href="#asyncio.unix_events">asyncio.unix_events</a>
  &#8226;   <a href="#genericpath">genericpath</a>
  &#8226;   <a href="#glob">glob</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
  &#8226;   <a href="#launcher.py">launcher.py</a>
  &#8226;   <a href="#netrc">netrc</a>
  &#8226;   <a href="#ntpath">ntpath</a>
@@ -20532,7 +21485,6 @@ imported by:
  &#8226;   <a href="#setuptools._distutils.file_util">setuptools._distutils.file_util</a>
  &#8226;   <a href="#setuptools._shutil">setuptools._shutil</a>
  &#8226;   <a href="#setuptools._vendor.backports.tarfile">setuptools._vendor.backports.tarfile</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.context">setuptools._vendor.jaraco.context</a>
  &#8226;   <a href="#setuptools._vendor.wheel.wheelfile">setuptools._vendor.wheel.wheelfile</a>
  &#8226;   <a href="#setuptools._vendor.zipp">setuptools._vendor.zipp</a>
  &#8226;   <a href="#shutil">shutil</a>
@@ -20587,6 +21539,8 @@ imported by:
  &#8226;   <a href="#email._header_value_parser">email._header_value_parser</a>
  &#8226;   <a href="#email.quoprimime">email.quoprimime</a>
  &#8226;   <a href="#http.cookies">http.cookies</a>
+ &#8226;   <a href="#keyring.testing.backend">keyring.testing.backend</a>
+ &#8226;   <a href="#keyring.testing.util">keyring.testing.util</a>
  &#8226;   <a href="#logging">logging</a>
  &#8226;   <a href="#ntpath">ntpath</a>
  &#8226;   <a href="#nturl2path">nturl2path</a>
@@ -20636,6 +21590,7 @@ imported by:
  &#8226;   <a href="#ctypes.util">ctypes.util</a>
  &#8226;   <a href="#gettext">gettext</a>
  &#8226;   <a href="#gzip">gzip</a>
+ &#8226;   <a href="#launcher.py">launcher.py</a>
  &#8226;   <a href="#multiprocessing.connection">multiprocessing.connection</a>
  &#8226;   <a href="#multiprocessing.forkserver">multiprocessing.forkserver</a>
  &#8226;   <a href="#multiprocessing.shared_memory">multiprocessing.shared_memory</a>
@@ -20704,6 +21659,7 @@ imported by:
  &#8226;   <a href="#ctypes._aix">ctypes._aix</a>
  &#8226;   <a href="#ctypes.util">ctypes.util</a>
  &#8226;   <a href="#http.server">http.server</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
  &#8226;   <a href="#launcher.py">launcher.py</a>
  &#8226;   <a href="#minecraft_launcher_lib._helper">minecraft_launcher_lib._helper</a>
  &#8226;   <a href="#minecraft_launcher_lib.fabric">minecraft_launcher_lib.fabric</a>
@@ -20730,7 +21686,6 @@ imported by:
  &#8226;   <a href="#setuptools._distutils.compilers.C.zos">setuptools._distutils.compilers.C.zos</a>
  &#8226;   <a href="#setuptools._distutils.spawn">setuptools._distutils.spawn</a>
  &#8226;   <a href="#setuptools._distutils.util">setuptools._distutils.util</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.context">setuptools._vendor.jaraco.context</a>
  &#8226;   <a href="#setuptools._vendor.packaging._musllinux">setuptools._vendor.packaging._musllinux</a>
  &#8226;   <a href="#setuptools._vendor.packaging.tags">setuptools._vendor.packaging.tags</a>
  &#8226;   <a href="#setuptools.installer">setuptools.installer</a>
@@ -20826,12 +21781,22 @@ imported by:
  &#8226;   <a href="#importlib.metadata">importlib.metadata</a>
  &#8226;   <a href="#importlib.util">importlib.util</a>
  &#8226;   <a href="#inspect">inspect</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
+ &#8226;   <a href="#keyring.backends.kwallet">keyring.backends.kwallet</a>
+ &#8226;   <a href="#keyring.cli">keyring.cli</a>
+ &#8226;   <a href="#keyring.compat.py312">keyring.compat.py312</a>
+ &#8226;   <a href="#keyring.completion">keyring.completion</a>
+ &#8226;   <a href="#keyring.core">keyring.core</a>
+ &#8226;   <a href="#keyring.errors">keyring.errors</a>
+ &#8226;   <a href="#keyring.testing.util">keyring.testing.util</a>
  &#8226;   <a href="#launcher.py">launcher.py</a>
  &#8226;   <a href="#linecache">linecache</a>
  &#8226;   <a href="#locale">locale</a>
  &#8226;   <a href="#logging">logging</a>
  &#8226;   <a href="#mimetypes">mimetypes</a>
  &#8226;   <a href="#minecraft_launcher_lib._helper">minecraft_launcher_lib._helper</a>
+ &#8226;   <a href="#more_itertools.more">more_itertools.more</a>
+ &#8226;   <a href="#more_itertools.recipes">more_itertools.recipes</a>
  &#8226;   <a href="#multiprocessing">multiprocessing</a>
  &#8226;   <a href="#multiprocessing.connection">multiprocessing.connection</a>
  &#8226;   <a href="#multiprocessing.context">multiprocessing.context</a>
@@ -20904,9 +21869,6 @@ imported by:
  &#8226;   <a href="#setuptools._vendor.importlib_metadata">setuptools._vendor.importlib_metadata</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata._compat">setuptools._vendor.importlib_metadata._compat</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata.compat.py311">setuptools._vendor.importlib_metadata.compat.py311</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.context">setuptools._vendor.jaraco.context</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.more">setuptools._vendor.more_itertools.more</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.recipes">setuptools._vendor.more_itertools.recipes</a>
  &#8226;   <a href="#setuptools._vendor.packaging._manylinux">setuptools._vendor.packaging._manylinux</a>
  &#8226;   <a href="#setuptools._vendor.packaging._musllinux">setuptools._vendor.packaging._musllinux</a>
  &#8226;   <a href="#setuptools._vendor.packaging.markers">setuptools._vendor.packaging.markers</a>
@@ -21056,8 +22018,8 @@ imports:
   </div>
   <div class="import">
 imported by:
-    <a href="#setuptools._distutils.archive_util">setuptools._distutils.archive_util</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.context">setuptools._vendor.jaraco.context</a>
+    <a href="#jaraco.context">jaraco.context</a>
+ &#8226;   <a href="#setuptools._distutils.archive_util">setuptools._distutils.archive_util</a>
  &#8226;   <a href="#setuptools.archive_util">setuptools.archive_util</a>
  &#8226;   <a href="#shutil">shutil</a>
 
@@ -21092,6 +22054,7 @@ imported by:
  &#8226;   <a href="#clr_loader">clr_loader</a>
  &#8226;   <a href="#ctypes.util">ctypes.util</a>
  &#8226;   <a href="#importlib.resources._common">importlib.resources._common</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
  &#8226;   <a href="#minecraft_launcher_lib.fabric">minecraft_launcher_lib.fabric</a>
  &#8226;   <a href="#minecraft_launcher_lib.forge">minecraft_launcher_lib.forge</a>
  &#8226;   <a href="#minecraft_launcher_lib.mod_loader._fabric">minecraft_launcher_lib.mod_loader._fabric</a>
@@ -21109,7 +22072,6 @@ imported by:
  &#8226;   <a href="#setuptools._distutils.compilers.C.base">setuptools._distutils.compilers.C.base</a>
  &#8226;   <a href="#setuptools._distutils.compilers.C.msvc">setuptools._distutils.compilers.C.msvc</a>
  &#8226;   <a href="#setuptools._distutils.util">setuptools._distutils.util</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.context">setuptools._vendor.jaraco.context</a>
  &#8226;   <a href="#setuptools.installer">setuptools.installer</a>
  &#8226;   <a href="#urllib.request">urllib.request</a>
  &#8226;   <a href="#urllib.response">urllib.response</a>
@@ -21210,6 +22172,7 @@ imported by:
  &#8226;   <a href="#importlib.util">importlib.util</a>
  &#8226;   <a href="#launcher.py">launcher.py</a>
  &#8226;   <a href="#logging">logging</a>
+ &#8226;   <a href="#more_itertools.more">more_itertools.more</a>
  &#8226;   <a href="#multiprocessing.context">multiprocessing.context</a>
  &#8226;   <a href="#multiprocessing.dummy">multiprocessing.dummy</a>
  &#8226;   <a href="#multiprocessing.forkserver">multiprocessing.forkserver</a>
@@ -21280,8 +22243,10 @@ imported by:
  &#8226;   <a href="#http.cookiejar">http.cookiejar</a>
  &#8226;   <a href="#http.cookies">http.cookies</a>
  &#8226;   <a href="#http.server">http.server</a>
+ &#8226;   <a href="#jaraco.functools">jaraco.functools</a>
  &#8226;   <a href="#launcher.py">launcher.py</a>
  &#8226;   <a href="#logging">logging</a>
+ &#8226;   <a href="#more_itertools.more">more_itertools.more</a>
  &#8226;   <a href="#multiprocessing.connection">multiprocessing.connection</a>
  &#8226;   <a href="#multiprocessing.managers">multiprocessing.managers</a>
  &#8226;   <a href="#multiprocessing.pool">multiprocessing.pool</a>
@@ -21295,8 +22260,6 @@ imported by:
  &#8226;   <a href="#requests.cookies">requests.cookies</a>
  &#8226;   <a href="#requests.sessions">requests.sessions</a>
  &#8226;   <a href="#setuptools._vendor.backports.tarfile">setuptools._vendor.backports.tarfile</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.functools">setuptools._vendor.jaraco.functools</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.more">setuptools._vendor.more_itertools.more</a>
  &#8226;   <a href="#setuptools._vendor.wheel.wheelfile">setuptools._vendor.wheel.wheelfile</a>
  &#8226;   <a href="#setuptools.command.egg_info">setuptools.command.egg_info</a>
  &#8226;   <a href="#socketserver">socketserver</a>
@@ -21620,8 +22583,11 @@ imported by:
  &#8226;   <a href="#importlib.resources._legacy">importlib.resources._legacy</a>
  &#8226;   <a href="#importlib.util">importlib.util</a>
  &#8226;   <a href="#inspect">inspect</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
+ &#8226;   <a href="#jaraco.functools">jaraco.functools</a>
  &#8226;   <a href="#launcher.py">launcher.py</a>
  &#8226;   <a href="#logging">logging</a>
+ &#8226;   <a href="#more_itertools.more">more_itertools.more</a>
  &#8226;   <a href="#multiprocessing.managers">multiprocessing.managers</a>
  &#8226;   <a href="#multiprocessing.pool">multiprocessing.pool</a>
  &#8226;   <a href="#multiprocessing.queues">multiprocessing.queues</a>
@@ -21637,7 +22603,6 @@ imported by:
  &#8226;   <a href="#setuptools._vendor.importlib_metadata">setuptools._vendor.importlib_metadata</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata._functools">setuptools._vendor.importlib_metadata._functools</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata.compat.py311">setuptools._vendor.importlib_metadata.compat.py311</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.functools">setuptools._vendor.jaraco.functools</a>
  &#8226;   <a href="#setuptools._vendor.packaging._manylinux">setuptools._vendor.packaging._manylinux</a>
  &#8226;   <a href="#setuptools._vendor.tomli._parser">setuptools._vendor.tomli._parser</a>
  &#8226;   <a href="#setuptools._vendor.zipp.compat.overlay">setuptools._vendor.zipp.compat.overlay</a>
@@ -21706,6 +22671,11 @@ imported by:
  &#8226;   <a href="#importlib.resources._common">importlib.resources._common</a>
  &#8226;   <a href="#importlib.resources._legacy">importlib.resources._legacy</a>
  &#8226;   <a href="#importlib.resources.abc">importlib.resources.abc</a>
+ &#8226;   <a href="#jaraco.classes.properties">jaraco.classes.properties</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
+ &#8226;   <a href="#jaraco.functools">jaraco.functools</a>
+ &#8226;   <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.core">keyring.core</a>
  &#8226;   <a href="#minecraft_launcher_lib._helper">minecraft_launcher_lib._helper</a>
  &#8226;   <a href="#minecraft_launcher_lib._internal_types.forge_types">minecraft_launcher_lib._internal_types.forge_types</a>
  &#8226;   <a href="#minecraft_launcher_lib._internal_types.helper_types">minecraft_launcher_lib._internal_types.helper_types</a>
@@ -21785,7 +22755,6 @@ imported by:
  &#8226;   <a href="#setuptools._vendor.importlib_metadata._meta">setuptools._vendor.importlib_metadata._meta</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata._typing">setuptools._vendor.importlib_metadata._typing</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata.compat.py39">setuptools._vendor.importlib_metadata.compat.py39</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.functools">setuptools._vendor.jaraco.functools</a>
  &#8226;   <a href="#setuptools._vendor.jaraco.text">setuptools._vendor.jaraco.text</a>
  &#8226;   <a href="#setuptools._vendor.packaging._elffile">setuptools._vendor.packaging._elffile</a>
  &#8226;   <a href="#setuptools._vendor.packaging._manylinux">setuptools._vendor.packaging._manylinux</a>
@@ -21910,7 +22879,9 @@ imports:
   </div>
   <div class="import">
 imported by:
-    <a href="#packaging.requirements">packaging.requirements</a>
+    <a href="#jaraco.classes.properties">jaraco.classes.properties</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
+ &#8226;   <a href="#packaging.requirements">packaging.requirements</a>
  &#8226;   <a href="#packaging.specifiers">packaging.specifiers</a>
  &#8226;   <a href="#packaging.version">packaging.version</a>
  &#8226;   <a href="#requests._types">requests._types</a>
@@ -22122,9 +23093,9 @@ imported by:
     <a href="#PyInstaller.lib.modulegraph.modulegraph">PyInstaller.lib.modulegraph.modulegraph</a>
  &#8226;   <a href="#clr_loader.util.coreclr_errors">clr_loader.util.coreclr_errors</a>
  &#8226;   <a href="#http.cookiejar">http.cookiejar</a>
+ &#8226;   <a href="#jaraco.context">jaraco.context</a>
  &#8226;   <a href="#launcher.py">launcher.py</a>
  &#8226;   <a href="#requests.compat">requests.compat</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.context">setuptools._vendor.jaraco.context</a>
  &#8226;   <a href="#setuptools.config._validate_pyproject.formats">setuptools.config._validate_pyproject.formats</a>
  &#8226;   <a href="#xml.sax.saxutils">xml.sax.saxutils</a>
 
@@ -23419,6 +24390,10 @@ imported by:
  &#8226;   <a href="#importlib.metadata._adapters">importlib.metadata._adapters</a>
  &#8226;   <a href="#importlib.resources._common">importlib.resources._common</a>
  &#8226;   <a href="#importlib.resources._legacy">importlib.resources._legacy</a>
+ &#8226;   <a href="#jaraco.functools">jaraco.functools</a>
+ &#8226;   <a href="#keyring.backend">keyring.backend</a>
+ &#8226;   <a href="#keyring.backends.macOS">keyring.backends.macOS</a>
+ &#8226;   <a href="#keyring.errors">keyring.errors</a>
  &#8226;   <a href="#launcher.py">launcher.py</a>
  &#8226;   <a href="#locale">locale</a>
  &#8226;   <a href="#logging">logging</a>
@@ -23454,8 +24429,6 @@ imported by:
  &#8226;   <a href="#setuptools._distutils.util">setuptools._distutils.util</a>
  &#8226;   <a href="#setuptools._distutils.version">setuptools._distutils.version</a>
  &#8226;   <a href="#setuptools._vendor.backports.tarfile">setuptools._vendor.backports.tarfile</a>
- &#8226;   <a href="#setuptools._vendor.jaraco.functools">setuptools._vendor.jaraco.functools</a>
- &#8226;   <a href="#setuptools._vendor.more_itertools.more">setuptools._vendor.more_itertools.more</a>
  &#8226;   <a href="#setuptools._vendor.packaging._manylinux">setuptools._vendor.packaging._manylinux</a>
  &#8226;   <a href="#setuptools._vendor.packaging.version">setuptools._vendor.packaging.version</a>
  &#8226;   <a href="#setuptools._vendor.tomli._parser">setuptools._vendor.tomli._parser</a>
@@ -24773,6 +25746,17 @@ imported by:
 </div>
 
 <div class="node">
+  <a name="win32cred"></a>
+  <a target="code" href="" type="text/plain"><tt>win32cred</tt></a>
+<span class="moduletype">MissingModule</span>  <div class="import">
+imported by:
+    <a href="#keyring.backends.Windows">keyring.backends.Windows</a>
+
+  </div>
+
+</div>
+
+<div class="node">
   <a name="win32ctypes"></a>
   <a target="code" href="///C:/Users/Olly/AppData/Local/Programs/Python/Python312/Lib/site-packages/win32ctypes/__init__.py" type="text/plain"><tt>win32ctypes</tt></a>
 <span class="moduletype">Package</span>  <div class="import">
@@ -25327,6 +26311,7 @@ imports:
   <div class="import">
 imported by:
     <a href="#PyInstaller.compat">PyInstaller.compat</a>
+ &#8226;   <a href="#keyring.backends.Windows">keyring.backends.Windows</a>
  &#8226;   <a href="#win32ctypes.pywin32">win32ctypes.pywin32</a>
  &#8226;   <a href="#win32ctypes.pywin32.pywintypes">win32ctypes.pywin32.pywintypes</a>
  &#8226;   <a href="#win32ctypes.pywin32.win32api">win32ctypes.pywin32.win32api</a>
@@ -25351,6 +26336,7 @@ imports:
   <div class="import">
 imported by:
     <a href="#PyInstaller.compat">PyInstaller.compat</a>
+ &#8226;   <a href="#keyring.backends.Windows">keyring.backends.Windows</a>
  &#8226;   <a href="#win32ctypes.pywin32">win32ctypes.pywin32</a>
  &#8226;   <a href="#win32ctypes.pywin32.win32api">win32ctypes.pywin32.win32api</a>
  &#8226;   <a href="#win32ctypes.pywin32.win32cred">win32ctypes.pywin32.win32cred</a>
@@ -25398,7 +26384,8 @@ imports:
   </div>
   <div class="import">
 imported by:
-    <a href="#win32ctypes.pywin32">win32ctypes.pywin32</a>
+    <a href="#keyring.backends.Windows">keyring.backends.Windows</a>
+ &#8226;   <a href="#win32ctypes.pywin32">win32ctypes.pywin32</a>
 
   </div>
 
