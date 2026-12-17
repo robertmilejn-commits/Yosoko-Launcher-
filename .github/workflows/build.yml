@@ -1,0 +1,27 @@
+name: Sbor Yosoko
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  sbor:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --upgrade pip
+      - run: pip install pywebview minecraft-launcher-lib keyring pyinstaller
+      - name: Sobiraem exe
+        working-directory: YosokoLauncher
+        run: pyinstaller YosokoLauncher.spec --noconfirm
+      - name: Upakovyvaem v zip
+        working-directory: YosokoLauncher
+        run: Compress-Archive -Path dist\* -DestinationPath YosokoLauncher_win.zip -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YosokoLauncher-Windows
+          path: YosokoLauncher/YosokoLauncher_win.zip
