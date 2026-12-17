@@ -83,6 +83,11 @@ def offline_uuid(nick):
     return str(uuid.UUID(bytes=hashlib.md5(("OfflinePlayer:" + nick).encode()).digest(), version=3))
 
 
+def banana_id(nick):
+    h = hashlib.md5(("banana:" + (nick or "Player")).encode()).hexdigest()
+    return "Banana#" + h[:4].upper()
+
+
 MASK = "[СКРЫТО]"
 
 
@@ -576,6 +581,7 @@ class Api:
         c["secure"] = bool(self._secure)
         c["notice"] = self._notice
         c["friends"] = self._friends()
+        c["banana_id"] = banana_id(c.get("account", {}).get("nick", "Player"))
         return c
 
     def _versions(self, snaps):
@@ -2085,6 +2091,57 @@ class Api:
             self._js("onCrash(%s)" % json.dumps({"rc": None, "cause": "Не удалось запустить игру", "detail": msg[:200], "has_crash": False}))
         finally:
             self._busy = False
+
+    # ---- Banana ID
+    def banana_open_settings(self):
+        self._js("view('set')")
+        return {"ok": True}
+
+    def banana_open_mods(self):
+        self._js("view('mods')")
+        return {"ok": True}
+
+    def banana_analyze(self, name):
+        """Расширенный анализ логов для Banana ID."""
+        try:
+            gdir = self._gamedir(name)
+            latest = self._read_tail(gdir / "logs" / "latest.log", 400000)
+            crash = self._newest_crash(gdir)
+            full = crash + "\n" + latest + "\n" + "\n".join(self._logbuf[-2000:])
+            issues = []
+            score = 100
+            checks = [
+                (r"OutOfMemoryError|Java heap space", -30, "RAM",
+                 "Нехватка оперативной памяти",
+                 "Увеличь выделенную память в Настройки -> Игра -> Память."),
+                (r"UnsupportedClassVersionError|class file version", -25, "JVM",
+                 "Неподходящая версия Java",
+                 "Лаунчер может скачать нужную Java автоматически в Настройках."),
+                (r"ModResolutionException|Missing or unsupported mandatory dependencies|Could not find required mod", -20, "MOD",
+                 "Конфликт или нехватка модов",
+                 "Проверь список модов во вкладке Моды -> Установлено."),
+                (r"MixinApplyError|InvalidMixinException|Mixin apply failed", -15, "MIX",
+                 "Ошибка совместимости модов (Mixin)",
+                 "Обнови моды или удали конфликтующие."),
+                (r"EXCEPTION_ACCESS_VIOLATION|Pixel format not accelerated|GLFW error", -20, "GPU",
+                 "Проблема с графическим драйвером или OpenGL",
+                 "Обнови драйвер видеокарты и запусти игру снова."),
+                (r"NoClassDefFoundError|ClassNotFoundException", -15, "LIB",
+                 "Отсутствует библиотека",
+                 "Какой-то мод не может найти нужный класс. Возможно, мод устарел или повреждён."),
+                (r"Connection refused|ConnectException|UnknownHostException", -10, "NET",
+                 "Проблема с сетью",
+                 "Проверь интернет или адрес сервера."),
+            ]
+            for rx, delta, icon, title, desc in checks:
+                if re.search(rx, full, re.I):
+                    score += delta
+                    issues.append({"icon": icon, "title": title, "desc": desc, "score": delta})
+            score = max(0, min(100, score))
+            return {"ok": True, "score": score, "issues": issues, "banana_id": banana_id(self._cfg.get("account", {}).get("nick", "Player"))}
+        except Exception as e:
+            log_err(e)
+            return {"ok": False, "msg": str(e)[:100], "score": 0, "issues": []}
 
 
 def main():
