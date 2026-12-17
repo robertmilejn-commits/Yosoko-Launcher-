@@ -3,14 +3,27 @@ from PyInstaller.utils.hooks import collect_data_files
 from PyInstaller.utils.hooks import collect_submodules
 from PyInstaller.utils.hooks import collect_all
 
-datas = [('ui', 'ui'), ('yosoko.ico', '.')]
+# Явно указываем все файлы
+datas = [
+    ('ui/index.html', 'ui'),
+    ('ui/bg.jpg', 'ui'),
+    ('ui/three.min.js', 'ui'),
+    ('yosoko.ico', '.'),
+]
 binaries = []
 hiddenimports = ['keyring.backends.Windows']
-datas += collect_data_files('minecraft_launcher_lib')
-hiddenimports += collect_submodules('keyring')
-tmp_ret = collect_all('webview')
-datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 
+# Собираем данные из minecraft_launcher_lib
+datas += collect_data_files('minecraft_launcher_lib')
+
+# Собираем все подмодули keyring
+hiddenimports += collect_submodules('keyring')
+
+# Собираем всё из webview (pywebview)
+tmp_ret = collect_all('webview')
+datas += tmp_ret[0]
+binaries += tmp_ret[1]
+hiddenimports += tmp_ret[2]
 
 a = Analysis(
     ['launcher.py'],
@@ -25,6 +38,7 @@ a = Analysis(
     noarchive=False,
     optimize=0,
 )
+
 pyz = PYZ(a.pure)
 
 exe = EXE(
@@ -47,4 +61,6 @@ exe = EXE(
     codesign_identity=None,
     entitlements_file=None,
     icon=['yosoko.ico'],
+    # Метаданные для свойств exe
+    version='3.0.0.0',
 )
