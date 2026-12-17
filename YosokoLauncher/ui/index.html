@@ -95,7 +95,6 @@ input[type=range]{padding:0;accent-color:#fff}
   .body{grid-template-columns:1fr}.inspector{border-left:0;border-top:1px solid var(--line)}
   #logpre{height:320px}.status{flex-wrap:wrap;height:auto;padding:6px 12px}
 }
-
 [hidden]{display:none!important}
 .upd{display:flex;align-items:center;gap:10px;border:1px solid #2f4f86;background:#14213a;border-radius:10px;padding:10px 14px;margin-bottom:12px}.upd .sp{flex:1}
 .hbar{display:flex;gap:10px;margin-bottom:12px}.hbar input{flex:1}.hbar select{width:230px}
@@ -103,7 +102,6 @@ input[type=range]{padding:0;accent-color:#fff}
 .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.shots .sh{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0f0f0f}
 .shots img{width:100%;height:140px;object-fit:cover;display:block;cursor:pointer}.shots .sh div{padding:6px 8px;font-size:12px;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:6px}.shots .px{padding:2px 9px}
 .mview{margin-bottom:10px}
-
 #selglow{display:none}
 html[data-theme="glass"]{--line:rgba(255,255,255,.18);--bg:#0b0b24;--panel:rgba(255,255,255,.07);--panel2:rgba(255,255,255,.09);--mute:#b9bde0}
 html[data-theme="glass"] body{background:#0b0b24;text-shadow:0 1px 2px rgba(0,0,0,.45)}
@@ -153,13 +151,38 @@ html[data-theme="glass"] ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.
 @media (prefers-reduced-motion:reduce){html[data-theme="glass"] body::before,html[data-theme="glass"] .mbox{animation:none!important}}
 @media (max-width:900px){html[data-theme="glass"] .app{grid-template-rows:auto auto auto}}
 
+/* ===== BANANA THEME 🍌 ===== */
+html[data-theme="banana"]{--line:rgba(245,211,0,.22);--bg:#1a1400;--panel:rgba(245,211,0,.08);--panel2:rgba(245,211,0,.12);--mute:#d4b44a;--sel:#f5d300;--selbg:#2a2000}
+html[data-theme="banana"] body{background:#1a1400}
+html[data-theme="banana"] .launch{background:linear-gradient(135deg,#f5d300,#d4a800);color:#1a1400}
+html[data-theme="banana"] .launch:hover:not(:disabled){background:linear-gradient(135deg,#ffe040,#f5d300)}
+html[data-theme="banana"] .launch small{color:#5a4800}
+html[data-theme="banana"] .px.on{background:#f5d300;color:#1a1400;border-color:#f5d300}
+html[data-theme="banana"] .px.on:hover:not(:disabled){background:#ffe040}
+html[data-theme="banana"] .inst.sel{border-color:#f5d300;background:#2a2000}
+html[data-theme="banana"] .inst:hover{border-color:rgba(245,211,0,.4)}
+html[data-theme="banana"] .seldot{background:#f5d300;box-shadow:0 0 10px #f5d300}
+html[data-theme="banana"] .tb.on{background:rgba(245,211,0,.15);border-color:#f5d300}
+html[data-theme="banana"] .bar i{background:#f5d300}
+html[data-theme="banana"] input:focus,html[data-theme="banana"] select:focus,html[data-theme="banana"] textarea:focus{border-color:#f5d300}
+html[data-theme="banana"] ::-webkit-scrollbar-thumb{background:#5a4800}
+.banana-rain{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;display:none}
+html[data-theme="banana"] .banana-rain{display:block}
+.banana-rain span{position:absolute;top:-40px;font-size:24px;animation:bfall linear infinite;opacity:.6}
+@keyframes bfall{to{transform:translateY(110vh) rotate(360deg)}}
+.banana-issue{background:var(--panel);border:1px solid var(--line);border-left:3px solid;border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.banana-issue b{display:block;margin-bottom:4px;font-size:14px}
+.banana-issue p{margin:0 0 8px;color:var(--mute);font-size:13px}
+.banana-score{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden;margin-top:8px}
+.banana-score i{display:block;height:100%;background:linear-gradient(90deg,#f5d300,#d4a800);transition:width .5s}
 </style>
 </head>
 <body data-view="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lg" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.013" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div class="banana-rain" id="bananaRain"></div>
 <div class="app">
   <header class="toolbar">
-    <button class="brand" id="tb-home" title="К сборкам"><img class="logo" src="data:image/png;base64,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" alt="Y"><span>Yosoko Launcher</span></button>
+    <button class="brand" id="tb-home" title="К сборкам"><img class="logo" src="data:image/png;base64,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" alt="Y"><span>Yosoko Launcher</span></button>
     <nav class="tbtns">
       <button class="tb" id="tb-add">+ Добавить сборку</button>
       <button class="tb" data-v="mods">Моды</button>
@@ -167,6 +190,7 @@ html[data-theme="glass"] ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.
       <button class="tb" data-v="shots">Скриншоты</button>
       <button class="tb" data-v="set">Настройки</button>
       <button class="tb" data-v="logs">Логи</button>
+      <button class="tb" data-v="banana">🍌 Banana ID</button>
     </nav>
     <button class="acct" id="acct" title="Аккаунт и скин"><canvas id="head" width="8" height="8"></canvas><span id="accn">Player</span><span class="mute">·</span><span class="mute" id="accs">Офлайн</span><span class="mute">▾</span></button>
   </header>
@@ -174,131 +198,144 @@ html[data-theme="glass"] ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.
     <main class="center">
       <div class="upd" id="updbar" hidden><span id="updtxt"></span><span class="sp"></span><button class="px on" id="updgo">Скачать</button><button class="px" id="updlater">Позже</button></div>
       <div class="pane on" id="p-home"><div id="selglow"></div><div class="hbar"><input id="isearch" placeholder="Поиск сборок" aria-label="Поиск сборок"><select id="isort" aria-label="Сортировка"><option value="name">По названию</option><option value="last">По последнему запуску</option><option value="ver">По версии</option></select></div><div id="grid-wrap"></div><p class="empty" id="empty" hidden>Сборок пока нет. Нажми «+ Добавить сборку».</p></div>
-
-    <div class="pane" id="p-mods">
-      <h2>Моды</h2>
-      <p id="minfo" class="msgline"></p>
-      <div class="seg mview" id="mview"><button class="px on" data-m="search">Поиск</button><button class="px" data-m="installed">Установлено</button><button class="px" data-m="worlds">Миры и копии</button></div>
-      <div class="seg" id="mkind"><button class="px on" data-k="mod">Моды</button><button class="px" data-k="resourcepack">Ресурспаки</button><button class="px" data-k="shader">Шейдеры</button><button class="px" data-k="world">Карты</button><button class="px" data-k="modpack">Модпаки</button></div>
-      <div id="mv-search">
-      <div class="seg" id="msrc"><button class="px on" data-s="mr">Modrinth</button><button class="px" data-s="cf">CurseForge</button></div>
-      <select id="msort" aria-label="Сортировка"><option value="downloads">Сначала популярные</option><option value="newest">Сначала новые</option><option value="updated">Недавно обновлённые</option></select>
-      <br><br>
-      <input id="q" placeholder="Поиск" aria-label="Поиск модов">
-      <p id="mstat" class="msgline"></p>
-      <div id="list"></div>
-      </div>
-      <div id="mv-inst" hidden>
-        <div class="row" style="margin-bottom:10px"><span id="instinfo" class="msgline"></span><button class="px" id="updcheck">Проверить обновления модов</button></div>
-        <div class="card" id="updres" hidden></div>
-        <div id="instlist"></div>
-      </div>
-      <div id="mv-worlds" hidden>
-        <h3 class="sec">Миры</h3><div id="wlist"></div>
-        <h3 class="sec">Резервные копии</h3><div id="blist"></div>
-        <p class="msgline" id="wmsg"></p>
-      </div>
-    </div>
-    <div class="pane" id="p-fr">
-      <h2>Друзья</h2>
-      <h3 class="sec">Поделиться сборкой</h3>
-      <div class="card">
-        <p class="msgline" id="frinfo"></p>
-        <label class="fld" for="fraddr">Адрес твоего мира (IP:порт), если друг будет заходить</label><input id="fraddr" placeholder="Например, 123.45.67.89:25565">
-        <br><button class="px on" id="frmake">Создать код</button>
-        <textarea id="frcode" rows="3" readonly hidden></textarea>
-        <br><button class="px" id="frcopy" hidden>Копировать код</button>
-        <p class="msgline" id="frmsg"></p>
-      </div>
-      <h3 class="sec">Добавить друга</h3>
-      <div class="card">
-        <label class="fld" for="frname">Имя друга</label><input id="frname" placeholder="Например, Саша">
-        <label class="fld" for="frin">Код от друга</label><textarea id="frin" rows="3" placeholder="YOSOKO1:..."></textarea>
-        <br><button class="px on" id="fradd">Добавить</button>
-        <p class="msgline" id="fraddmsg"></p>
-      </div>
-      <h3 class="sec">Мои друзья</h3>
-      <div id="frlist"></div>
-    </div>
-    <div class="pane" id="p-shots">
-      <div class="vh"><h2>Скриншоты</h2><button class="px" id="shotdir">Открыть папку</button></div>
-      <p class="msgline" id="shotinfo"></p>
-      <div class="shots" id="shotgrid"></div>
-    </div>
-    <div class="pane" id="p-serv">
-      <div class="vh"><h2>Серверы</h2><button class="px" id="srefresh">Обновить статус</button></div>
-      <div class="card">
-        <label class="fld" for="sn">Название</label><input id="sn" placeholder="Мой сервер">
-        <label class="fld" for="sa">Адрес</label><input id="sa" placeholder="play.example.com">
-        <br><button class="px on" id="sadd">Добавить</button>
-      </div>
-      <div id="slist"></div>
-    </div>
-    <div class="pane" id="p-set">
-      <h2>Настройки</h2>
-      <h3 class="sec">Аккаунт</h3>
-      <div class="card">
-        <div class="seg" id="acc"><button class="px" data-a="offline">Офлайн</button><button class="px" data-a="microsoft">Microsoft</button><button class="px" data-a="ely">Ely.by</button></div>
-        <label class="fld" for="nick">Ник (для офлайна)</label><input id="nick" value="Player">
-        <p class="msgline" id="secnote"></p>
-        <div id="elybox" hidden>
-          <label class="fld" for="elyl">Логин или e-mail Ely.by</label><input id="elyl" autocomplete="off">
-          <label class="fld" for="elyp">Пароль</label><input id="elyp" type="password" autocomplete="off">
-          <label class="fld" for="elyc">Код 2FA (если включён)</label><input id="elyc" autocomplete="off">
-          <br><button class="px on" id="elygo">Войти</button>
-          <p class="msgline" id="elystat">Бесплатный аккаунт на ely.by. Работает на серверах с поддержкой Ely.by или без проверки лицензии. Пароль не сохраняется.</p>
+      <div class="pane" id="p-mods">
+        <h2>Моды</h2>
+        <p id="minfo" class="msgline"></p>
+        <div class="seg mview" id="mview"><button class="px on" data-m="search">Поиск</button><button class="px" data-m="installed">Установлено</button><button class="px" data-m="worlds">Миры и копии</button></div>
+        <div class="seg" id="mkind"><button class="px on" data-k="mod">Моды</button><button class="px" data-k="resourcepack">Ресурспаки</button><button class="px" data-k="shader">Шейдеры</button><button class="px" data-k="world">Карты</button><button class="px" data-k="modpack">Модпаки</button></div>
+        <div id="mv-search">
+        <div class="seg" id="msrc"><button class="px on" data-s="mr">Modrinth</button><button class="px" data-s="cf">CurseForge</button></div>
+        <select id="msort" aria-label="Сортировка"><option value="downloads">Сначала популярные</option><option value="newest">Сначала новые</option><option value="updated">Недавно обновлённые</option></select>
+        <br><br>
+        <input id="q" placeholder="Поиск" aria-label="Поиск модов">
+        <p id="mstat" class="msgline"></p>
+        <div id="list"></div>
         </div>
-        <div id="msbox" hidden>
-          <label class="fld" for="cid">Azure Client ID</label><input id="cid" placeholder="Вставь Client ID из Azure">
-          <br><button class="px" id="msgo">1. Открыть вход Microsoft</button>
-          <label class="fld" for="mslink">Адрес из браузера после входа</label><input id="mslink" placeholder="https://login.live.com/oauth20_desktop.srf?code=...">
-          <br><button class="px on" id="msok">2. Подтвердить</button>
-          <p class="msgline" id="msstat"></p>
+        <div id="mv-inst" hidden>
+          <div class="row" style="margin-bottom:10px"><span id="instinfo" class="msgline"></span><button class="px" id="updcheck">Проверить обновления модов</button></div>
+          <div class="card" id="updres" hidden></div>
+          <div id="instlist"></div>
+        </div>
+        <div id="mv-worlds" hidden>
+          <h3 class="sec">Миры</h3><div id="wlist"></div>
+          <h3 class="sec">Резервные копии</h3><div id="blist"></div>
+          <p class="msgline" id="wmsg"></p>
         </div>
       </div>
-      <h3 class="sec">Скин</h3>
-      <div class="card skin">
-        <div class="cv" id="cv" aria-label="3D-модель персонажа"></div>
-        <div class="tag" id="tag">Player</div>
-        <div class="sk"><button class="px" id="upl">Загрузить скин</button><button class="px" id="rst">Сбросить</button><input type="file" id="file" accept="image/png" hidden></div>
-        <div class="seg" id="sm" style="margin:8px 0 0"><button class="px on">Обычный</button><button class="px">Узкие руки</button></div>
-        <small id="skn"></small>
+      <div class="pane" id="p-fr">
+        <h2>Друзья</h2>
+        <h3 class="sec">Поделиться сборкой</h3>
+        <div class="card">
+          <p class="msgline" id="frinfo"></p>
+          <label class="fld" for="fraddr">Адрес твоего мира (IP:порт), если друг будет заходить</label><input id="fraddr" placeholder="Например, 123.45.67.89:25565">
+          <br><button class="px on" id="frmake">Создать код</button>
+          <textarea id="frcode" rows="3" readonly hidden></textarea>
+          <br><button class="px" id="frcopy" hidden>Копировать код</button>
+          <p class="msgline" id="frmsg"></p>
+        </div>
+        <h3 class="sec">Добавить друга</h3>
+        <div class="card">
+          <label class="fld" for="frname">Имя друга</label><input id="frname" placeholder="Например, Саша">
+          <label class="fld" for="frin">Код от друга</label><textarea id="frin" rows="3" placeholder="YOSOKO1:..."></textarea>
+          <br><button class="px on" id="fradd">Добавить</button>
+          <p class="msgline" id="fraddmsg"></p>
+        </div>
+        <h3 class="sec">Мои друзья</h3>
+        <div id="frlist"></div>
       </div>
-      <h3 class="sec">Игра</h3>
-      <div class="card">
-        <label class="fld" for="ram">Память: <b id="ramv">4</b> ГБ</label>
-        <input type="range" id="ram" min="1" max="16" value="4" style="padding:0">
-        <p class="msgline" id="ramwarn"></p>
-        <label class="fld" for="res">Окно игры</label>
-        <select id="res"><option>854×480</option><option>1280×720</option><option>1920×1080</option></select>
-        <label class="fld" for="jv">Путь к Java (пусто = авто)</label><input id="jv" placeholder="Автоматически">
-        <label class="fld" for="ja">Аргументы JVM</label><input id="ja" value="-XX:+UseG1GC">
-        <label class="fld" for="gd">Папка лаунчера</label><input id="gd" readonly>
-        <div class="tg"><span>Закрывать лаунчер после запуска</span><button class="px tog" data-k="close">Выкл</button></div>
-        <div class="tg"><span>Открывать лог при запуске игры</span><button class="px tog" data-k="console">Выкл</button></div>
-        <div class="tg"><span>Копировать миры перед обновлением модов</span><button class="px tog on" data-k="backup">Вкл</button></div>
-        <div class="tg"><span>Проверять файлы перед запуском</span><button class="px tog on" data-k="verify">Вкл</button></div>
+      <div class="pane" id="p-shots">
+        <div class="vh"><h2>Скриншоты</h2><button class="px" id="shotdir">Открыть папку</button></div>
+        <p class="msgline" id="shotinfo"></p>
+        <div class="shots" id="shotgrid"></div>
       </div>
-      <h3 class="sec">Лаунчер</h3>
-      <div class="card">
-        <label class="fld" for="thm">Тема</label><select id="thm"><option value="prism">Prism</option><option value="glass">Liquid Glass</option></select>
-        <div class="tg"><span>Усиленные эффекты стекла (преломление, живой фон)</span><button class="px tog on" data-k="fx">Вкл</button></div>
-        <label class="fld" for="lng">Язык</label><select id="lng"><option>Русский</option><option>English</option></select>
-        <label class="fld" for="cfk">CurseForge API-ключ (для вкладки Моды)</label><input id="cfk" type="password" placeholder="Ключ с console.curseforge.com">
-        <br><button class="px" id="cfchk">Проверить ключ</button>
-        <p class="msgline" id="cfstat"></p>
-        <div class="tg"><span>Проверять обновления при запуске</span><button class="px tog on" data-k="upd">Вкл</button></div>
-        <label class="fld" for="updrepo">Репозиторий GitHub для обновлений (владелец/репозиторий)</label><input id="updrepo" placeholder="myname/yosoko-launcher">
-        <br><button class="px" id="updchk">Проверить обновления</button><p class="msgline" id="updstat"></p>
-        <div class="tg"><span>Показывать снапшоты и старые бета-версии</span><button class="px tog" data-k="snaps">Выкл</button></div>
+      <div class="pane" id="p-serv">
+        <div class="vh"><h2>Серверы</h2><button class="px" id="srefresh">Обновить статус</button></div>
+        <div class="card">
+          <label class="fld" for="sn">Название</label><input id="sn" placeholder="Мой сервер">
+          <label class="fld" for="sa">Адрес</label><input id="sa" placeholder="play.example.com">
+          <br><button class="px on" id="sadd">Добавить</button>
+        </div>
+        <div id="slist"></div>
       </div>
-    </div>
-    <div class="pane" id="p-logs">
-      <div class="vh"><h2>Лог игры</h2><div class="seg" id="lgtab" style="margin:0"><button class="px on" data-k="console">Консоль</button><button class="px" data-k="latest">latest.log</button><button class="px" data-k="crash">Отчёт о вылете</button></div></div>
-      <div class="crash" id="crashbox" hidden><b>Возможная причина вылета</b><p id="crashcause"></p><small id="crashdetail"></small></div>
-      <pre id="logpre"></pre>
-      <div class="lgbar"><button class="px on" id="lgcopy">Скопировать лог</button><button class="px" id="lgsave">Сохранить в файл</button><button class="px" id="lgclear">Очистить</button><button class="px" id="dgcopy">Отчёт: скопировать</button><button class="px" id="dgsave">Отчёт: сохранить</button><span class="msgline" id="lgmsg"></span></div>
-    </div>
+      <div class="pane" id="p-set">
+        <h2>Настройки</h2>
+        <h3 class="sec">Аккаунт</h3>
+        <div class="card">
+          <div class="seg" id="acc"><button class="px" data-a="offline">Офлайн</button><button class="px" data-a="microsoft">Microsoft</button><button class="px" data-a="ely">Ely.by</button></div>
+          <label class="fld" for="nick">Ник (для офлайна)</label><input id="nick" value="Player">
+          <p class="msgline" id="secnote"></p>
+          <div id="elybox" hidden>
+            <label class="fld" for="elyl">Логин или e-mail Ely.by</label><input id="elyl" autocomplete="off">
+            <label class="fld" for="elyp">Пароль</label><input id="elyp" type="password" autocomplete="off">
+            <label class="fld" for="elyc">Код 2FA (если включён)</label><input id="elyc" autocomplete="off">
+            <br><button class="px on" id="elygo">Войти</button>
+            <p class="msgline" id="elystat">Бесплатный аккаунт на ely.by. Работает на серверах с поддержкой Ely.by или без проверки лицензии. Пароль не сохраняется.</p>
+          </div>
+          <div id="msbox" hidden>
+            <label class="fld" for="cid">Azure Client ID</label><input id="cid" placeholder="Вставь Client ID из Azure">
+            <br><button class="px" id="msgo">1. Открыть вход Microsoft</button>
+            <label class="fld" for="mslink">Адрес из браузера после входа</label><input id="mslink" placeholder="https://login.live.com/oauth20_desktop.srf?code=...">
+            <br><button class="px on" id="msok">2. Подтвердить</button>
+            <p class="msgline" id="msstat"></p>
+          </div>
+        </div>
+        <h3 class="sec">Скин</h3>
+        <div class="card skin">
+          <div class="cv" id="cv" aria-label="3D-модель персонажа"></div>
+          <div class="tag" id="tag">Player</div>
+          <div class="sk"><button class="px" id="upl">Загрузить скин</button><button class="px" id="rst">Сбросить</button><input type="file" id="file" accept="image/png" hidden></div>
+          <div class="seg" id="sm" style="margin:8px 0 0"><button class="px on">Обычный</button><button class="px">Узкие руки</button></div>
+          <small id="skn"></small>
+        </div>
+        <h3 class="sec">Игра</h3>
+        <div class="card">
+          <label class="fld" for="ram">Память: <b id="ramv">4</b> ГБ</label>
+          <input type="range" id="ram" min="1" max="16" value="4" style="padding:0">
+          <p class="msgline" id="ramwarn"></p>
+          <label class="fld" for="res">Окно игры</label>
+          <select id="res"><option>854×480</option><option>1280×720</option><option>1920×1080</option></select>
+          <label class="fld" for="jv">Путь к Java (пусто = авто)</label><input id="jv" placeholder="Автоматически">
+          <label class="fld" for="ja">Аргументы JVM</label><input id="ja" value="-XX:+UseG1GC">
+          <label class="fld" for="gd">Папка лаунчера</label><input id="gd" readonly>
+          <div class="tg"><span>Закрывать лаунчер после запуска</span><button class="px tog" data-k="close">Выкл</button></div>
+          <div class="tg"><span>Открывать лог при запуске игры</span><button class="px tog" data-k="console">Выкл</button></div>
+          <div class="tg"><span>Копировать миры перед обновлением модов</span><button class="px tog on" data-k="backup">Вкл</button></div>
+          <div class="tg"><span>Проверять файлы перед запуском</span><button class="px tog on" data-k="verify">Вкл</button></div>
+        </div>
+        <h3 class="sec">Лаунчер</h3>
+        <div class="card">
+          <label class="fld" for="thm">Тема</label><select id="thm"><option value="prism">Prism</option><option value="glass">Liquid Glass</option><option value="banana">🍌 Banana</option></select>
+          <div class="tg"><span>Усиленные эффекты стекла (преломление, живой фон)</span><button class="px tog on" data-k="fx">Вкл</button></div>
+          <label class="fld" for="lng">Язык</label><select id="lng"><option>Русский</option><option>English</option></select>
+          <label class="fld" for="cfk">CurseForge API-ключ (для вкладки Моды)</label><input id="cfk" type="password" placeholder="Ключ с console.curseforge.com">
+          <br><button class="px" id="cfchk">Проверить ключ</button>
+          <p class="msgline" id="cfstat"></p>
+          <div class="tg"><span>Проверять обновления при запуске</span><button class="px tog on" data-k="upd">Вкл</button></div>
+          <label class="fld" for="updrepo">Репозиторий GitHub для обновлений (владелец/репозиторий)</label><input id="updrepo" placeholder="myname/yosoko-launcher">
+          <br><button class="px" id="updchk">Проверить обновления</button><p class="msgline" id="updstat"></p>
+          <div class="tg"><span>Показывать снапшоты и старые бета-версии</span><button class="px tog" data-k="snaps">Выкл</button></div>
+        </div>
+      </div>
+      <div class="pane" id="p-logs">
+        <div class="vh"><h2>Лог игры</h2><div class="seg" id="lgtab" style="margin:0"><button class="px on" data-k="console">Консоль</button><button class="px" data-k="latest">latest.log</button><button class="px" data-k="crash">Отчёт о вылете</button></div></div>
+        <div class="crash" id="crashbox" hidden><b>Возможная причина вылета</b><p id="crashcause"></p><small id="crashdetail"></small></div>
+        <pre id="logpre"></pre>
+        <div class="lgbar"><button class="px on" id="lgcopy">Скопировать лог</button><button class="px" id="lgsave">Сохранить в файл</button><button class="px" id="lgclear">Очистить</button><button class="px" id="dgcopy">Отчёт: скопировать</button><button class="px" id="dgsave">Отчёт: сохранить</button><span class="msgline" id="lgmsg"></span></div>
+      </div>
+      <div class="pane" id="p-banana">
+        <h2>🍌 Banana ID Анализатор</h2>
+        <div class="card">
+          <p class="msgline" id="binfo">Выбери сборку и нажми «Анализировать»</p>
+          <button class="px on" id="banalyze">🔍 Анализировать логи</button>
+          <div id="bresults" hidden style="margin-top:14px">
+            <div style="margin-bottom:14px">
+              <b>Banana Score: <span id="bscore" style="color:#f5d300;font-size:20px">-</span> 🍌</b>
+              <div class="banana-score"><i id="bscorebar" style="width:0%"></i></div>
+            </div>
+            <div id="bissues"></div>
+          </div>
+        </div>
+      </div>
     </main>
     <aside class="inspector">
       <button class="launch" id="launch"><b id="lt">Запустить</b><small id="ls">Играть</small></button>
@@ -343,8 +380,8 @@ const RX=[
  [/Подключиться к «([^»]+)»\?/g,'Connect to “{1}”?'],
  [/«([^»]+)» будет убрана из списка\./g,'“{1}” will be removed from the list.'],
  [/Нужен код двухфакторной защиты: впиши его в поле «Код 2FA» и нажми «Войти» ещё раз/g,'A two-factor code is required: enter it in the “2FA code” field and click “Sign in” again'],
-  [/Скачано файлов: (\d+) из (\d+)/g,'Files downloaded: {1} of {2}'],
-  [/Мир восстановлен как «([^»]+)»\. Старый мир не тронут\./g,'The world was restored as “{1}”. The old world was not touched.'],
+ [/Скачано файлов: (\d+) из (\d+)/g,'Files downloaded: {1} of {2}'],
+ [/Мир восстановлен как «([^»]+)»\. Старый мир не тронут\./g,'The world was restored as “{1}”. The old world was not touched.'],
 ];
 const FR=[
  ['+ Добавить сборку','+ Add instance'],['Сборок пока нет. Нажми «+ Добавить сборку».','No instances yet. Click “+ Add instance”.'],
@@ -479,8 +516,6 @@ function dur(s){s=s||0;const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return
 function mcv(v){const m=/^1\.(\d+)(?:\.(\d+))?/.exec(v);return m?[+m[1],+(m[2]||0)]:null}
 function loaderOk(v,l){const x=mcv(v);if(!x||l==='Vanilla')return true;if(l==='Fabric')return x[0]>=14;if(l==='NeoForge')return x[0]>20||(x[0]===20&&x[1]>=2);return true}
 function javaFor(v){const m=/^1\.(\d+)(?:\.(\d+))?/.exec(v);if(!m)return 21;const mi=+m[1],pa=+(m[2]||0);if(mi>=21||(mi===20&&pa>=5))return 21;if(mi>=18)return 17;if(mi===17)return 16;return 8}
-
-/* ---------- навигация ---------- */
 function view(v){
   document.body.dataset.view=v;
   $$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+v));
@@ -496,8 +531,6 @@ function view(v){
 $$('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
 $('#tb-home').onclick=()=>view('home');
 $('#acct').onclick=()=>view('set');
-
-/* ---------- сборки, инспектор, статус ---------- */
 function vcmp(a,b){const x=(a.match(/\d+/g)||[]).map(Number),y=(b.match(/\d+/g)||[]).map(Number);for(let i=0;i<4;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
 function instCard(p){
   const b=mk('button','inst'+(p.name===S.cfg.selected?' sel':''));
@@ -546,7 +579,13 @@ function positionGlow(){
   const a=sel.getBoundingClientRect(),b=home.getBoundingClientRect();
   g.style.left=(a.left-b.left-3)+'px';g.style.top=(a.top-b.top-3)+'px';g.style.width=(a.width+6)+'px';g.style.height=(a.height+6)+'px';g.style.opacity=1;
 }
-function applyTheme(){const s=S.cfg.settings;document.documentElement.dataset.theme=s.theme==='glass'?'glass':'prism';document.body.classList.toggle('fx',s.fx!==false);requestAnimationFrame(positionGlow)}
+function applyTheme(){const s=S.cfg.settings;document.documentElement.dataset.theme=s.theme==='glass'?'glass':s.theme==='banana'?'banana':'prism';document.body.classList.toggle('fx',s.fx!==false);requestAnimationFrame(positionGlow);
+  const logo=document.querySelector('.brand span');
+  const title=document.querySelector('title');
+  if(s.theme==='banana'){if(logo)logo.textContent='Banana Launcher';if(title)title.textContent='Banana Launcher';bananaRain()}
+  else if(s.theme==='glass'){if(logo)logo.textContent='Liquid Yosoko Launcher';if(title)title.textContent='Liquid Yosoko Launcher'}
+  else{if(logo)logo.textContent='Yosoko Launcher';if(title)title.textContent='Yosoko Launcher'}
+}
 window.addEventListener('resize',positionGlow);
 $('.center').addEventListener('scroll',positionGlow,{passive:true});
 document.addEventListener('pointermove',e=>{
@@ -555,8 +594,6 @@ document.addEventListener('pointermove',e=>{
   const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');
 },{passive:true});
 function renderAll(){renderGrid();renderInspector();renderStatus();minfo();requestAnimationFrame(positionGlow)}
-
-/* ---------- окна ---------- */
 function openModal(node){const b=$('#mbox');b.innerHTML='';b.appendChild(node);$('#modal').hidden=false}
 function closeModal(){$('#modal').hidden=true;if(window._mc){const f=window._mc;window._mc=null;f()}}
 $('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
@@ -636,8 +673,6 @@ $('#i-export').onclick=openExport;
 $('#i-dir').onclick=async()=>{const p=cur();if(p&&API){await flush();API.open_folder(p.name)}};
 $('#i-log').onclick=()=>view('logs');
 $('#i-del').onclick=openDelete;
-
-/* ---------- запуск и события игры ---------- */
 async function play(server){
   if(busy||running||!S.cfg)return;const p=cur();if(!p)return;
   busy=true;killed=false;crashInfo=null;logLines=[];gstatus='Подготовка…';$('#fill').style.width='0';
@@ -665,8 +700,6 @@ window.onCrash=async info=>{
   const p=cur();if(p&&API){const r=await API.log_get('console',p.name);logLines=(r.text||'').split('\n')}
   logTab='console';renderInspector();renderStatus();view('logs');
 };
-
-/* ---------- логи ---------- */
 function renderLog(){
   if(logTab!=='console'||logRaf)return;
   logRaf=requestAnimationFrame(()=>{logRaf=0;if(logTab!=='console')return;const pre=$('#logpre');
@@ -698,8 +731,6 @@ $('#lgsave').onclick=async()=>{const p=cur();if(!p)return;const r=await API.log_
 $('#dgcopy').onclick=async()=>{const p=cur();if(!p)return;const r=await API.diag_get(p.name);const ok=await copyText(r.text||'');$('#lgmsg').textContent=ok?'Отчёт скопирован. Вставь его в сообщение (токены скрыты).':'Не удалось скопировать'};
 $('#dgsave').onclick=async()=>{const p=cur();if(!p)return;const r=await API.diag_save(p.name);$('#lgmsg').textContent=r.msg||''};
 $('#lgclear').onclick=()=>{logLines=[];crashInfo=null;showCrash();if(logTab==='console')renderLog()};
-
-/* ---------- скин и аккаунт ---------- */
 function drawHead(url){
   const x=$('#head').getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,8,8);
   const def=()=>{x.clearRect(0,0,8,8);x.fillStyle='#7d55a8';x.fillRect(0,0,8,8);x.fillStyle='#101010';x.fillRect(1,3,6,2);x.fillStyle='#e56b9a';x.fillRect(2,3,1,1);x.fillRect(5,3,1,1)};
@@ -713,8 +744,6 @@ window.onSkinReset=()=>{drawHead(null);API.clear_skin()};
 function chip(){const a=S.cfg.account;const n=(a.type==='microsoft'&&a.ms_name)?a.ms_name:(a.type==='ely'&&a.ely_name)?a.ely_name:a.nick;
   $('#accn').textContent=n;$('#tag').textContent=n;$('#accs').textContent=a.type==='microsoft'?'Microsoft':a.type==='ely'?'Ely.by':'Офлайн'}
 function accUI(){const a=S.cfg.account;$$('#acc .px[data-a]').forEach(b=>b.classList.toggle('on',b.dataset.a===a.type));$('#msbox').hidden=a.type!=='microsoft';$('#elybox').hidden=a.type!=='ely';chip()}
-
-/* ---------- друзья ---------- */
 function renderFriends(){
   const l=$('#frlist');l.innerHTML='';const fs=S.cfg.friends||[];
   fs.forEach(f=>{
@@ -756,8 +785,6 @@ function askFriend(f,d){
 $('#frmake').onclick=async()=>{const p=cur();if(!p)return;$('#frmsg').textContent='Собираю список модов...';await flush();const r=await API.friend_code(p.name,$('#fraddr').value.trim());$('#frmsg').textContent=r.msg;if(r.ok){const t=$('#frcode');t.value=r.code;t.hidden=false;$('#frcopy').hidden=false}};
 $('#frcopy').onclick=async()=>{const ok=await copyText($('#frcode').value);$('#frmsg').textContent=ok?'Код скопирован. Отправь его другу в любом мессенджере.':'Не удалось скопировать'};
 $('#fradd').onclick=async()=>{const r=await API.friend_add($('#frname').value.trim(),$('#frin').value.trim());$('#fraddmsg').textContent=r.msg;if(r.ok){S.cfg.friends=r.friends;renderFriends();$('#frin').value='';$('#frname').value=''}};
-
-/* ---------- серверы ---------- */
 let sstat={};
 async function refreshServers(){
   if(!S.cfg||!S.cfg.servers.length)return;await flush();
@@ -779,8 +806,6 @@ function renderServers(){
   });
 }
 $('#sadd').onclick=()=>{const a=$('#sa').value.trim();if(!a)return;S.cfg.servers.push({name:$('#sn').value.trim(),addr:a});$('#sn').value='';$('#sa').value='';save();renderServers()};
-
-/* ---------- моды ---------- */
 let mt,mdone='',msrc='mr',mkind='mod';
 async function msearch(){
   const p=cur(),l=$('#list');l.innerHTML='';
@@ -873,13 +898,9 @@ async function loadShots(){
 $('#shotdir').onclick=()=>{const p=cur();if(p)API.open_subfolder(p.name,'screenshots')};
 $('#msort').onchange=()=>{mdone='';msearch()};
 $('#q').oninput=()=>{clearTimeout(mt);mt=setTimeout(msearch,500)};
-
-/* ---------- обновления ---------- */
 function showUpd(r){$('#updtxt').textContent='Доступна новая версия '+r.version;$('#updbar').hidden=false;$('#updgo').onclick=()=>API.open_url(r.url);$('#updlater').onclick=()=>{$('#updbar').hidden=true}}
 $('#updrepo').oninput=e=>{S.cfg.settings.update_repo=e.target.value.trim();save()};
 $('#updchk').onclick=async()=>{$('#updstat').textContent='Проверяю...';await flush();const r=await API.check_update(true);if(r.new){showUpd(r);$('#updstat').textContent='Доступна версия '+r.version}else $('#updstat').textContent=r.msg||''};
-
-/* ---------- настройки ---------- */
 $('#lng').addEventListener('change',e=>I18N.setLang(e.target.value==='English'?'en':'ru'));
 $('#thm').onchange=e=>{S.cfg.settings.theme=e.target.value;save();applyTheme()};
 $('#nick').oninput=e=>{S.cfg.account.nick=e.target.value||'Player';chip();save()};
@@ -900,8 +921,6 @@ $('#msok').onclick=async()=>{
   const r=await API.ms_finish($('#mslink').value.trim());$('#msstat').textContent=r.msg;
   if(r.ok){S.cfg.account.ms_name=r.name;S.cfg.account.type='microsoft';accUI();save();refreshSkin()}
 };
-
-/* ---------- запуск приложения ---------- */
 function hydrate(){
   const c=S.cfg,s=c.settings,a=c.account;
   $('#nick').value=a.nick;$('#cid').value=a.client_id||'';
@@ -910,13 +929,13 @@ function hydrate(){
   $$('.tog').forEach(b=>{b.classList.toggle('on',!!s[b.dataset.k]);b.textContent=s[b.dataset.k]?'Вкл':'Выкл'});
   if(!c.profiles.length){const dn=s.lang==='English'?'Clean game':'Чистая игра';c.profiles.push({name:dn,version:S.versions[0]||'1.21.1',loader:'Vanilla'});c.selected=dn;save()}
   $('#secnote').textContent=c.secure?'Токены хранятся в защищённом хранилище Windows.':'Внимание: защищённое хранилище недоступно, токены лежат в config.json.';accUI();renderAll();renderServers();renderFriends();$('#cfk').value=s.cf_key||'';drawHead(null);refreshSkin();if(c.notice)$('#st-msg').textContent=c.notice;
-  $('#updrepo').value=s.update_repo||'';$('#isort').value=s.sort||'name';$('#thm').value=s.theme==='glass'?'glass':'prism';applyTheme();renderGrid();positionGlow();
+  $('#updrepo').value=s.update_repo||'';$('#isort').value=s.sort||'name';$('#thm').value=s.theme==='glass'?'glass':s.theme==='banana'?'banana':'prism';applyTheme();renderGrid();positionGlow();
   if(s.upd!==false)API.check_update(false).then(r=>{if(r&&r.new)showUpd(r)}).catch(()=>{});$('#ramwarn').textContent=ramWarn(s.ram);
 }
 const DEMO=[['Yosoko Vanilla','1.21.1','Vanilla'],['Fabric Fresh','1.21.4','Fabric'],['Forge Adventures','1.20.1','Forge'],['Create: Optimized','1.21.1','Forge'],['Modded SMP Season 2','1.20.4','Fabric'],['Hardcore Skyblock','1.21.1','Fabric'],['Vanilla Test 1.21.4','1.21.4','Vanilla'],['Speedrun Practice','1.16.5','Vanilla']];
 let mockLog=[],mockTimers=[];
 const mock={
-  async init(){const demo=location.hash==='#demo';return{cfg:{account:{type:demo?'ely':'offline',nick:'Player',client_id:'',ms_name:'',ely_name:demo?'Charlie_isKING':''},settings:{theme:location.hash.includes('glass')?'glass':'prism',fx:true,ram:4,res:'854×480',java:'',jvm:'-XX:+UseG1GC',close:false,console:false,verify:true,lang:location.hash.includes('en')?'English':'Русский',snaps:false},profiles:demo?DEMO.map((d,i)=>({name:d[0],version:d[1],loader:d[2],last:i==1?Math.floor(Date.now()/1000)-7200:0,play:i==1?42*3600+900:0})):[],selected:demo?'Fabric Fresh':'',servers:[],friends:[],secure:true},versions:['1.21.4','1.21.1','1.20.1','1.16.5','1.12.2'],root:'(демо) ~/.yosoko',sys:{ram_gb:16}}},
+  async init(){const demo=location.hash==='#demo';return{cfg:{account:{type:demo?'ely':'offline',nick:'Player',client_id:'',ms_name:'',ely_name:demo?'Charlie_isKING':''},settings:{theme:location.hash.includes('glass')?'glass':location.hash.includes('banana')?'banana':'prism',fx:true,ram:4,res:'854×480',java:'',jvm:'-XX:+UseG1GC',close:false,console:false,verify:true,lang:location.hash.includes('en')?'English':'Русский',snaps:false},profiles:demo?DEMO.map((d,i)=>({name:d[0],version:d[1],loader:d[2],last:i==1?Math.floor(Date.now()/1000)-7200:0,play:i==1?42*3600+900:0})):[],selected:demo?'Fabric Fresh':'',servers:[],friends:[],secure:true},versions:['1.21.4','1.21.1','1.20.1','1.16.5','1.12.2'],root:'(демо) ~/.yosoko',sys:{ram_gb:16}}},
   async save(){return true},async versions(){return['1.21.4','1.21.1','1.20.1']},
   async play(name){
     mockLog=[];let n=0;const crash=/crash/i.test(name);mockTimers.forEach(clearInterval);
@@ -962,6 +981,76 @@ const iv=setInterval(()=>{const a=realApi();
   if(a&&!started){clearInterval(iv);start(a)}
   else if(!started&&++tries>48){clearInterval(iv);start(mock);setInterval(()=>{if(realApi())location.reload()},500)}
 },250);
+
+/* ===== BANANA ID ===== */
+(function(){
+  function bananaRain(){
+    const r=document.querySelector('.banana-rain');if(!r){const d=document.createElement('div');d.className='banana-rain';document.body.appendChild(d)}
+    const rain=document.querySelector('.banana-rain');if(rain.dataset.built)return;
+    for(let i=0;i<14;i++){const s=document.createElement('span');s.textContent='🍌';
+      s.style.left=Math.random()*100+'vw';
+      s.style.animationDuration=(4+Math.random()*6)+'s';
+      s.style.animationDelay=-Math.random()*8+'s';
+      s.style.fontSize=(16+Math.random()*20)+'px';
+      rain.appendChild(s);}
+    rain.dataset.built='1';
+  }
+  window.bananaRain=bananaRain;
+  const patterns=[
+    {rx:/OutOfMemoryError|Java heap space/i, score:-30, color:'#ff6b6b', icon:'💾',
+     title:'Нехватка оперативной памяти',
+     desc:'Игра вылетела из-за недостатка RAM. Увеличь выделенную память в настройках.'},
+    {rx:/UnsupportedClassVersionError|class file version/i, score:-25, color:'#ff9f43', icon:'☕',
+     title:'Неподходящая версия Java',
+     desc:'Моды требуют другую версию Java. Лаунчер может скачать нужную автоматически.'},
+    {rx:/ModResolutionException|Missing or unsupported mandatory dependencies|Could not find required mod/i, score:-20, color:'#ffa502', icon:'🧩',
+     title:'Конфликт или нехватка модов',
+     desc:'Некоторые моды конфликтуют или не хватает зависимостей. Проверь список модов.'},
+    {rx:/MixinApplyError|InvalidMixinException|Mixin apply failed/i, score:-15, color:'#ff6348', icon:'⚠️',
+     title:'Ошибка совместимости модов (Mixin)',
+     desc:'Моды используют несовместимые версии Mixin. Обнови моды или удали конфликтующие.'},
+    {rx:/EXCEPTION_ACCESS_VIOLATION|Pixel format not accelerated|GLFW error/i, score:-20, color:'#ff4757', icon:'🎮',
+     title:'Проблема с графическим драйвером',
+     desc:'Обнови драйвер видеокарты или проверь настройки OpenGL.'},
+    {rx:/NoClassDefFoundError|ClassNotFoundException/i, score:-15, color:'#ff9f43', icon:'📦',
+     title:'Отсутствует библиотека',
+     desc:'Какой-то мод не может найти нужный класс. Возможно, мод устарел или повреждён.'},
+    {rx:/Connection refused|ConnectException/i, score:-10, color:'#70a1ff', icon:'🌐',
+     title:'Проблема с сетью',
+     desc:'Лаунчер не может соединиться с сервером. Проверь интернет или адрес сервера.'}
+  ];
+  function analyzeBanana(log){
+    let score=100; const issues=[];
+    patterns.forEach(p=>{if(p.rx.test(log)){score+=p.score;issues.push(p)}});
+    score=Math.max(0,Math.min(100,score));
+    return {score,issues};
+  }
+  function renderBanana(result){
+    $('#bscore').textContent=result.score;
+    $('#bscorebar').style.width=result.score+'%';
+    const box=$('#bissues');box.innerHTML='';
+    if(!result.issues.length){box.innerHTML='<p style="color:#59d36b">✅ Проблем не найдено! Сборка здорова 🍌</p>';return}
+    result.issues.forEach(iss=>{
+      const d=document.createElement('div');d.className='banana-issue';
+      d.style.borderLeftColor=iss.color;
+      let html='<b style="color:'+iss.color+'">'+iss.icon+' '+iss.title+'</b><p>'+iss.desc+'</p>';
+      if(/памят|RAM|Java/i.test(iss.title))html+='<button class="px" onclick="view(\'set\')">Открыть настройки</button>';
+      else if(/мод|Mixin|библиотек/i.test(iss.title))html+='<button class="px" onclick="view(\'mods\')">Открыть моды</button>';
+      else if(/драйвер|GPU|OpenGL/i.test(iss.title))html+='<button class="px" onclick="window.open(\'https://www.nvidia.com/Download/index.aspx\',\'_blank\')">Скачать драйвер NVIDIA</button>';
+      d.innerHTML=html;box.appendChild(d);
+    });
+  }
+  $('#banalyze').onclick=async()=>{
+    const p=cur();if(!p){$('#binfo').textContent='Сначала выбери сборку';return}
+    $('#binfo').textContent='Анализирую...';$('#bresults').hidden=false;
+    try{
+      const r=await API.log_get('console',p.name);
+      const log=r.text||'';
+      renderBanana(analyzeBanana(log));
+      $('#binfo').textContent='Анализ завершён: '+p.name;
+    }catch(e){$('#binfo').textContent='Ошибка: '+e.message}
+  };
+})();
 
 (function(){
   const el=$('#cv');
