@@ -3,7 +3,6 @@ from PyInstaller.utils.hooks import collect_data_files
 from PyInstaller.utils.hooks import collect_submodules
 from PyInstaller.utils.hooks import collect_all
 
-# Явно указываем все файлы
 datas = [
     ('ui/index.html', 'ui'),
     ('ui/bg.jpg', 'ui'),
@@ -13,13 +12,9 @@ datas = [
 binaries = []
 hiddenimports = ['keyring.backends.Windows']
 
-# Собираем данные из minecraft_launcher_lib
 datas += collect_data_files('minecraft_launcher_lib')
-
-# Собираем все подмодули keyring
 hiddenimports += collect_submodules('keyring')
 
-# Собираем всё из webview (pywebview)
 tmp_ret = collect_all('webview')
 datas += tmp_ret[0]
 binaries += tmp_ret[1]
@@ -61,6 +56,4 @@ exe = EXE(
     codesign_identity=None,
     entitlements_file=None,
     icon=['yosoko.ico'],
-    # Метаданные для свойств exe
-    version='3.0.0.0',
 )
