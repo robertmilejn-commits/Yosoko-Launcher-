@@ -1,0 +1,152 @@
+Requirement already satisfied: pywebview in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (6.2.1)
+Requirement already satisfied: minecraft-launcher-lib>=6.0 in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (8.0)
+Requirement already satisfied: keyring in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (25.7.0)
+Requirement already satisfied: pyinstaller in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (6.22.3)
+Requirement already satisfied: pythonnet in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (from pywebview) (3.2.1)
+Requirement already satisfied: proxy_tools in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (from pywebview) (0.1.0)
+Requirement already satisfied: bottle in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (from pywebview) (0.13.5)
+Requirement already satisfied: typing_extensions in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (from pywebview) (4.16.0)
+Requirement already satisfied: requests in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (from minecraft-launcher-lib>=6.0) (2.34.2)
+Requirement already satisfied: pywin32-ctypes>=0.2.0 in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (from keyring) (0.2.3)
+Requirement already satisfied: jaraco.classes in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (from keyring) (3.4.0)
+Requirement already satisfied: jaraco.functools in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (from keyring) (4.6.0)
+Requirement already satisfied: jaraco.context in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (from keyring) (6.1.2)
+Requirement already satisfied: altgraph in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (from pyinstaller) (0.17.5)
+Requirement already satisfied: packaging>=22.0 in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (from pyinstaller) (26.4)
+Requirement already satisfied: pefile>=2022.5.30 in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (from pyinstaller) (2024.8.26)
+Requirement already satisfied: pyinstaller-hooks-contrib>=2026.7 in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (from pyinstaller) (2026.11)
+Requirement already satisfied: setuptools>=42.0.0 in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (from pyinstaller) (84.2.1)
+Requirement already satisfied: more-itertools in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (from jaraco.classes->keyring) (11.2.1)
+Requirement already satisfied: clr_loader<0.4.0,>=0.3.1 in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (from pythonnet->pywebview) (0.3.1)
+Requirement already satisfied: cffi>=1.17 in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (from clr_loader<0.4.0,>=0.3.1->pythonnet->pywebview) (2.1.1)
+Requirement already satisfied: pycparser in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (from cffi>=1.17->clr_loader<0.4.0,>=0.3.1->pythonnet->pywebview) (3.12)
+Requirement already satisfied: charset_normalizer<4,>=2 in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (from requests->minecraft-launcher-lib>=6.0) (3.5.3)
+Requirement already satisfied: idna<4,>=2.5 in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (from requests->minecraft-launcher-lib>=6.0) (3.21)
+Requirement already satisfied: urllib3<3,>=1.26 in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (from requests->minecraft-launcher-lib>=6.0) (2.8.0)
+Requirement already satisfied: certifi>=2023.5.7 in C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages (from requests->minecraft-launcher-lib>=6.0) (2026.11.20)
+242 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+243 INFO: Python: 3.12.10
+277 INFO: Platform: Windows-11-10.0.22621-SP0
+277 INFO: Python environment: C:\Users\Olly\AppData\Local\Programs\Python\Python312
+278 INFO: wrote C:\Users\Olly\Downloads\YosokoLauncher_V1.0.3\YosokoLauncher\YosokoLauncher.spec
+281 INFO: Removing temporary files and cleaning cache in C:\Users\Olly\AppData\Local\pyinstaller
+231 WARNING: Failed to collect submodules for 'webview.platforms.android' because importing 'webview.platforms.android' raised: ModuleNotFoundError: No module named 'android'
+2302 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\Olly\\Downloads\\YosokoLauncher_V1.0.3\\YosokoLauncher',
+ 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip',
+ 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\DLLs',
+ 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib',
+ 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312',
+ 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages',
+ 'C:\\Users\\Olly\\Downloads\\YosokoLauncher_V1.0.3\\YosokoLauncher']
+2824 INFO: Appending 'binaries' from .spec
+2825 INFO: Appending 'datas' from .spec
+2833 INFO: checking Analysis
+2834 INFO: Building Analysis because Analysis-00.toc is non existent
+2834 INFO: Looking for Python shared library...
+2834 INFO: Using Python shared library: C:\Users\Olly\AppData\Local\Programs\Python\Python312\python312.dll
+2834 INFO: Running Analysis Analysis-00.toc
+2834 INFO: Target bytecode optimization level: 0
+2834 INFO: Initializing module dependency graph...
+2837 INFO: Initializing module graph hook caches...
+2886 INFO: Analyzing modules for base_library.zip ...
+4909 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks'
+5540 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks'
+7420 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks'
+9213 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks'
+9786 INFO: Caching module dependency graph...
+9850 INFO: Analyzing C:\Users\Olly\Downloads\YosokoLauncher_V1.0.3\YosokoLauncher\launcher.py
+10127 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks'
+10159 INFO: Processing standard module hook 'hook-webbrowser.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks'
+10687 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks'
+10809 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks'
+11164 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks'
+11217 INFO: Processing standard module hook 'hook-webview.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\webview\\__pyinstaller'
+12427 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+12430 INFO: SetuptoolsInfo: initializing cached setuptools info...
+13795 INFO: Processing pre-safe-import-module hook 'hook-gi.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+13984 INFO: Processing standard module hook 'hook-clr.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pythonnet\\_pyinstaller'
+14018 INFO: Processing standard module hook 'hook-clr_loader.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+14184 INFO: Processing standard module hook 'hook-pycparser.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+14452 INFO: Processing standard module hook 'hook-setuptools.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks'
+14470 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+14573 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks'
+14580 INFO: Processing pre-safe-import-module hook 'hook-jaraco.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+14581 INFO: Setuptools: 'jaraco' appears to be a partial setuptools-vendored copy - extending search paths to ['C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\jaraco', 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\setuptools\\_vendor\\jaraco']!
+14582 INFO: Processing pre-safe-import-module hook 'hook-jaraco.functools.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+14598 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+14796 INFO: Processing standard module hook 'hook-_osx_support.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks'
+14819 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+15203 INFO: Processing pre-safe-import-module hook 'hook-jaraco.text.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+15204 INFO: Setuptools: 'jaraco.text' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco.text'!
+15224 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks'
+15227 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+15229 INFO: Processing pre-safe-import-module hook 'hook-jaraco.context.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+15243 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+15244 INFO: Setuptools: 'backports' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.backports'!
+15956 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+15958 INFO: Setuptools: 'tomli' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.tomli'!
+16810 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+16811 INFO: Setuptools: 'wheel' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.wheel'!
+17477 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks'
+17587 INFO: Processing standard module hook 'hook-minecraft_launcher_lib.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+17684 INFO: Processing standard module hook 'hook-urllib3.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+18514 INFO: Processing standard module hook 'hook-certifi.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+18584 INFO: Processing standard module hook 'hook-charset_normalizer.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+19063 INFO: Processing standard module hook 'hook-keyring.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks'
+19874 INFO: Processing pre-safe-import-module hook 'hook-importlib_metadata.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+19875 INFO: Setuptools: 'importlib_metadata' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.importlib_metadata'!
+19908 INFO: Processing standard module hook 'hook-setuptools._vendor.importlib_metadata.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks'
+19944 INFO: Processing pre-safe-import-module hook 'hook-zipp.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+19946 INFO: Setuptools: 'zipp' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.zipp'!
+20003 INFO: Processing standard module hook 'hook-win32ctypes.core.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks'
+21253 INFO: Analyzing hidden import 'keyring.__main__'
+21268 INFO: Analyzing hidden import 'keyring.backends.SecretService'
+21275 INFO: Analyzing hidden import 'keyring.backends.chainer'
+21279 INFO: Analyzing hidden import 'keyring.backends.kwallet'
+21288 INFO: Analyzing hidden import 'keyring.backends.libsecret'
+21296 INFO: Analyzing hidden import 'keyring.backends.macOS'
+21308 INFO: Analyzing hidden import 'keyring.backends.null'
+21310 INFO: Analyzing hidden import 'keyring.devpi_client'
+21312 INFO: Analyzing hidden import 'keyring.http'
+21315 INFO: Analyzing hidden import 'keyring.testing'
+21315 INFO: Analyzing hidden import 'keyring.testing.backend'
+21330 INFO: Analyzing hidden import 'webview.__pyinstaller'
+21331 INFO: Analyzing hidden import 'webview.__pyinstaller.hook-webview'
+21974 INFO: Analyzing hidden import 'webview._version'
+21976 INFO: Processing module hooks (post-graph stage)...
+21976 WARNING: Hidden import "pycparser.lextab" not found!
+21977 WARNING: Hidden import "pycparser.yacctab" not found!
+22152 INFO: Performing binary vs. data reclassification (100 entries)
+22206 INFO: Looking for ctypes DLLs
+22330 INFO: Analyzing run-time hooks ...
+22337 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+22342 INFO: Including run-time hook 'pyi_rth_setuptools.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+22344 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+22348 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\Olly\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+22368 INFO: Creating base_library.zip...
+22398 INFO: Looking for dynamic libraries
+23502 INFO: Extra DLL search directories (AddDllDirectory): []
+23502 INFO: Extra DLL search directories (PATH): []
+24131 INFO: Warnings written to C:\Users\Olly\Downloads\YosokoLauncher_V1.0.3\YosokoLauncher\build\YosokoLauncher\warn-YosokoLauncher.txt
+24228 INFO: Graph cross-reference written to C:\Users\Olly\Downloads\YosokoLauncher_V1.0.3\YosokoLauncher\build\YosokoLauncher\xref-YosokoLauncher.html
+24280 INFO: checking PYZ
+24281 INFO: Building PYZ because PYZ-00.toc is non existent
+24281 INFO: Building PYZ (ZlibArchive) C:\Users\Olly\Downloads\YosokoLauncher_V1.0.3\YosokoLauncher\build\YosokoLauncher\PYZ-00.pyz
+24920 INFO: Building PYZ (ZlibArchive) C:\Users\Olly\Downloads\YosokoLauncher_V1.0.3\YosokoLauncher\build\YosokoLauncher\PYZ-00.pyz completed successfully.
+24954 INFO: checking PKG
+24954 INFO: Building PKG because PKG-00.toc is non existent
+24954 INFO: Building PKG (CArchive) YosokoLauncher.pkg
+28359 INFO: Building PKG (CArchive) YosokoLauncher.pkg completed successfully.
+28367 INFO: Bootloader C:\Users\Olly\AppData\Local\Programs\Python\Python312\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+28367 INFO: checking EXE
+28367 INFO: Building EXE because EXE-00.toc is non existent
+28367 INFO: Building EXE from EXE-00.toc
+28367 INFO: Copying bootloader EXE to C:\Users\Olly\Downloads\YosokoLauncher_V1.0.3\YosokoLauncher\dist\YosokoLauncher.exe
+28459 INFO: Copying icon to EXE
+28506 INFO: Copying 0 resources to EXE
+28506 INFO: Embedding manifest in EXE
+28553 INFO: Appending PKG archive to EXE
+28649 INFO: Fixing EXE headers
+29015 INFO: Building EXE from EXE-00.toc completed successfully.
+29022 INFO: Build complete! The results are available in: C:\Users\Olly\Downloads\YosokoLauncher_V1.0.3\YosokoLauncher\dist

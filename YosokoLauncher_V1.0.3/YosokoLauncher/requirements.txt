@@ -1,0 +1,3 @@
+pywebview
+minecraft-launcher-lib>=6.0
+keyring
